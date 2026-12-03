@@ -374,7 +374,8 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 /* ===== TEACHER SETTINGS ===== */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx8Ifp7ZQJeiRkpQNoEzxE_rVpGkiiCJadXHVufxfRIggrzjvnd3QUl8S178cpDM9ghnA/exec';
 const LESSON = 'L8';
-const MIRO_URL = 'https://miro.com/app/board/uXjVEHaSm6Q=/';
+const MIRO_URL = 'https://miro.com/app/board/uXjVEHaSm6Q=/';          // Southall
+const MIRO_BY_CAMPUS = {Ealing:'https://miro.com/app/board/uXjVEG1K41Q=/'};
 /* ============================ */
 const KEY='u11-l8-stations-v2';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
@@ -517,6 +518,7 @@ function tier(){const d=n=>!!S.steps[n];
   return all&&g>=1?'Gold':all?'Silver':bronze?'Bronze':'Working';}
 
 function render(){
+  $('miroBtn').href=MIRO_BY_CAMPUS[S.campus]||MIRO_URL;
   const en=!!S.entry, ex=!!S.exit;
   document.body.classList.toggle('entry-locked',!en);
   $('entryBadge').textContent=en?('✓ '+S.entry.score+'/'+S.entry.total):'Not done';
