@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part A · Lesson 1: Tables, validation & testing</title><style>
+:root{
+  --green:#1F7A4D; --green-d:#14583A; --green-l:#E8F5EE;
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#f6f7f9;
+  --yellow:#FFF9DB; --orange:#FFE3C2; --amber:#B45309; --red:#B91C1C; --blue:#1d4ed8;
+  --xl:#217346;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+header{background:var(--green);color:#fff;padding:28px 20px 22px}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:30px}
+header p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:99px;font-size:13px;margin-bottom:10px}
+.progress{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}
+.progress .wrap{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:12px;background:#e7ebf0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.progress b{font-size:14px;white-space:nowrap}
+main{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h2{margin:0 0 10px;font-size:22px}
+h3{margin:18px 0 6px;font-size:18px}
+.target{border-left:6px solid var(--green)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.tier{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.tier h4{margin:0 0 4px}
+.bronze{background:#fbf1e8}.silver{background:#f1f3f6}.gold{background:#fff7d6}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.word{background:var(--green-l);border-radius:10px;padding:10px 12px}
+.word b{display:block;color:var(--green-d)}
+.big-idea{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.box{border:2px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;background:#fff;min-width:150px}
+.box.y{background:var(--yellow)}.box.o{background:var(--orange)}.box.g{background:var(--green-l)}
+.arrow{font-size:26px;color:var(--muted)}
+/* steps */
+.step{position:relative;border-left:6px solid var(--line);transition:border-color .2s}
+.step.done{border-left-color:var(--green)}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
+.step.done .num{background:#9ca3af}
+.step-head h2{margin-top:6px}
+ol.do{padding-left:22px;margin:8px 0}
+ol.do li{margin:6px 0}
+kbd{background:#f1f3f6;border:1px solid #c9cfd8;border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.9em}
+code{background:#f1f3f6;padding:1px 6px;border-radius:5px;font-size:.95em}
+.why{background:#eef4ff;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.why b{color:var(--blue)}
+.warn{background:#fdecec;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.warn b{color:var(--red)}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--green-l);cursor:pointer;font-weight:600;user-select:none}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+details{margin-top:10px;border:1px dashed #c9cfd8;border-radius:10px;padding:8px 12px;background:#fcfcfd}
+summary{cursor:pointer;font-weight:600;color:var(--amber)}
+/* excel mockups */
+.xl{border:1px solid #c8c8c8;border-radius:8px;overflow:hidden;margin:12px 0;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.xl .tabs{display:flex;background:var(--xl);color:#fff;font-size:13px}
+.xl .tabs span{padding:6px 12px}
+.xl .tabs span.on{background:#fff;color:var(--xl);font-weight:700}
+.xl .ribbon{display:flex;gap:6px;padding:8px;background:#f3f3f3;border-bottom:1px solid #ddd;flex-wrap:wrap;align-items:flex-start}
+.btn{border:1px solid #ccc;background:#fff;border-radius:4px;padding:6px 10px;font-size:13px}
+.hl{outline:3px solid #f59e0b;outline-offset:2px;border-radius:4px;position:relative;background:#fff7e0}
+.menu{border:1px solid #bbb;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);width:200px;font-size:13px}
+.menu div{padding:5px 12px}
+.menu div.hl{outline:none;background:#fde68a;font-weight:700}
+.menu hr{border:none;border-top:1px solid #eee;margin:2px 0}
+.grid{border-collapse:collapse;width:100%;font-size:13px}
+.grid td,.grid th{border:1px solid #d4d4d4;padding:4px 8px;height:26px;white-space:nowrap}
+.grid th{background:#efefef;font-weight:400;color:#555;width:34px;text-align:center}
+.grid th.colh{width:auto}
+.grid .hd{background:var(--green);color:#fff;font-weight:700}
+.grid .y{background:var(--yellow)}.grid .o{background:var(--orange)}.grid .g{background:#ededed}
+.grid .new{background:#dcfce7;font-weight:600}
+.grid .sel{outline:2px solid var(--xl);outline-offset:-2px}
+.sheets{display:flex;gap:2px;background:#f3f3f3;border-top:1px solid #ddd;padding:4px 8px;font-size:12px}
+.sheets span{padding:3px 12px;border-radius:3px}
+.sheets span.on{background:#fff;color:var(--xl);font-weight:700;border-bottom:2px solid var(--xl)}
+.dialog{max-width:380px;border:1px solid #999;border-radius:6px;background:#fff;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.15);font-size:14px}
+.dialog .t{background:#f3f3f3;padding:6px 12px;border-bottom:1px solid #ddd;font-weight:600}
+.dialog .b{padding:12px}
+.field{border:1px solid #888;padding:4px 8px;margin:4px 0 10px;border-radius:3px}
+.dialog .ok{display:flex;justify-content:flex-end;gap:8px}
+.status{display:flex;justify-content:space-between;align-items:center;background:#f3f3f3;border-top:1px solid #ddd;padding:4px 10px;font-size:12px;color:#444}
+.stopsq{display:inline-block;width:12px;height:12px;border:2px solid #444;vertical-align:middle;margin-left:6px}
+.pastebox{display:inline-flex;gap:6px;margin-top:6px}
+.pastebox span{border:1px solid #bbb;width:34px;height:30px;display:grid;place-items:center;font-size:12px;border-radius:3px;background:#fff}
+.pastebox span.hl{background:#fde68a;font-weight:700}
+.shape{display:inline-block;background:#2563eb;color:#fff;font-weight:700;padding:10px 22px;border-radius:12px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+table.test{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+table.test td,table.test th{border:1px solid var(--line);padding:8px;text-align:left}
+table.test th{background:var(--green-l)}
+/* quiz */
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:16px;cursor:pointer}
+.q button:hover{background:#f6f7f9}
+.q button.right{background:#dcfce7;border-color:#16a34a}
+.q button.wrong{background:#fee2e2;border-color:#dc2626}
+.fb{font-size:15px;margin-top:6px}
+.score{font-size:20px;font-weight:700;color:var(--green-d)}
+.reset{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
+
+.gate{display:none}
+body.started .gate{display:block}
+body:not(.entry-locked) #lockNote{display:none}
+body.started #startCard{display:none}
+body.entry-locked .after-entry{display:none !important}
+.lockmsg{background:#fff7d6;border-radius:10px;padding:10px 14px;font-weight:600}
+input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid #cfd5de;border-radius:8px;width:100%;margin:4px 0 12px}
+.go{background:var(--green);color:#fff;border:none;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+.go:disabled{background:#9ca3af;cursor:not-allowed}
+.who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.stuck{margin-top:8px;background:#fff;border:1px solid #f59e0b;color:#92400e;border-radius:8px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.stuck.on{background:#f59e0b;color:#fff;font-weight:700}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:14px;background:#e7ebf0}
+.badge.bronze{background:#f3d9c2}.badge.silver{background:#e5e7eb}.badge.gold{background:#fde68a}
+.sync{font-size:12px;color:var(--muted)}
+.gold-list label{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.gold-list input{width:20px;height:20px;margin-top:4px;accent-color:#ca8a04}
+.conf{display:flex;gap:8px;margin:6px 0 14px}
+.conf button{flex:1;padding:10px 0;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:20px;cursor:pointer}
+.conf button.on{background:var(--green-l);border-color:var(--green)}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.result div{background:var(--green-l);border-radius:10px;padding:12px;text-align:center}
+.result b{display:block;font-size:26px;color:var(--green-d)}
+.routine{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.routine span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+.routine span.done{background:#fff;color:var(--green-d);font-weight:700}
+
+
+.fig1{border-collapse:collapse;font-size:12.5px;width:100%;margin-top:8px}
+.fig1 td,.fig1 th{border:1px solid #c8ced8;padding:3px 5px;text-align:center}
+.fig1 th{background:var(--green-l);font-size:11.5px}
+.scroll{overflow-x:auto}
+.res a{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px;margin:8px 0;text-decoration:none;color:var(--ink);background:#fafbfc;font-weight:600}
+.res a:hover{background:var(--green-l)}
+.time{width:100%;border-collapse:collapse;font-size:15px}.time td,.time th{border:1px solid var(--line);padding:6px 10px;text-align:left}.time th{background:var(--green-l)}
+.decode{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.decode td,.decode th{border:1px solid var(--line);padding:6px 9px;text-align:left}.decode th{background:#f1f3f6}
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.marks label{background:#fff7d6;border-radius:10px;padding:10px 12px;font-weight:600}
+.marks input{width:70px;display:inline-block;margin:4px 6px 0 0}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:#e7ebf0;margin-left:6px;vertical-align:middle}
+
+</style></head>
+<body class="entry-locked">
+<header><div class="wrap">
+<span class="tag">Unit 2 · Creating Systems to Manage Information · Level 3</span>
+<h1>Part A · Lesson 1: Tables, validation & testing</h1><p>Activities 1, 2 and 4 on the Kingsmere Removals paper. Keep this page open all lesson.</p>
+<div class="routine"><span data-r="entry">1 · Entry quiz</span><span data-r="steps">2 · Build &amp; mark</span><span data-r="exit">3 · Exit quiz</span></div>
+</div></header>
+<div class="progress gate"><div class="wrap">
+<b>Progress</b><div class="bar"><i id="barFill"></i></div><b id="barText">0 steps</b><span class="badge" id="tierBadge">Working…</span>
+</div><div class="wrap who" style="max-width:900px;margin:6px auto 0"><span id="who"></span><span class="sync" id="sync"></span></div></div>
+<main>
+<section class="card" id="startCard"><h2>👋 Start here</h2><p id="loadMsg">Loading your class list…</p>
+<div id="startForm" style="display:none">
+<label><b>Your campus</b><select id="sGroup"><option value="">Choose…</option></select></label>
+<label><b>Your name</b><select id="sName" disabled><option value="">Choose your campus first</option></select></label>
+<label id="typedWrap" style="display:none"><b>Type your full name</b><input type="text" id="sTyped" placeholder="First name and surname" autocomplete="off"></label>
+<button class="go" id="startBtn" disabled>Start the lesson ➜</button></div></section>
+
+<section class="card target gate"><h2>🎯 Today's target</h2><p><b>By the end of this lesson</b> you can turn Figure 1 into 4 linked tables, set the right validation for every requirement, and prove it works with a test log.</p>
+<div class="tiers"><div class="tier bronze"><h4>🥉 Bronze – everyone</h4>4 correct tables and relationships with 1 and ∞ (Steps 1–3).</div>
+<div class="tier silver"><h4>🥈 Silver – most</h4>All 6 validation requirements set and tested with normal, erroneous and extreme data (Steps 1–8).</div>
+<div class="tier gold"><h4>🥇 Gold – push yourself</h4>Everything, plus at least one Gold challenge at the bottom.</div></div>
+<h3>How to get there</h3><ol class="do"><li>Entry quiz: shows what you already know.</li><li>Follow Steps 1–8. Tick each one when done. Press <b>🙋 I'm stuck</b> if you need help: your teacher sees it.</li><li>Mark your work with the mark cards, then fix it.</li><li>Exit quiz: same skills, new business.</li></ol></section>
+
+<section class="card gate"><h2>⏱ Lesson plan (90 minutes)</h2><table class="time"><tr><th>Min</th><th>What you do</th></tr>
+<tr><td>0–8</td><td>Entry quiz</td></tr><tr><td>8–30</td><td>Activity 1: tables + relationships (Steps 1–3), then mark a partner's A1</td></tr>
+<tr><td>30–65</td><td>Activity 2: data types + validation + data (Steps 4–6)</td></tr><tr><td>65–80</td><td>Activity 4: test log (Step 7)</td></tr><tr><td>80–90</td><td>Self-marks + exit quiz</td></tr></table></section>
+<section class="card gate"><h2>🚚 The scenario: Kingsmere Removals Ltd</h2>
+<p>The company moves furniture and boxes for customers. Each job is called a <b>move</b>.</p>
+<ul><li>Each move is overseen by a <b>team leader</b>.</li><li>Each move has a <b>planned move date</b> and a record of the <b>actual move date</b>.</li>
+<li>Each move has a <b>move type</b>, e.g. house.</li><li>Each move needs between <b>two and six porters</b>.</li></ul>
+<details><summary>Show Figure 1 (the data)</summary><div class='scroll'><table class='fig1'><tr><th>Move ID</th><th>Team Leader Surname</th><th>Move Type ID</th><th>Customer ID</th><th>Move Type</th><th>Planned Move Date</th><th>Actual Move Date</th><th>Customer First Name</th><th>Team Leader ID</th><th>Customer Mobile</th><th>Porters Needed</th><th>Customer Surname</th></tr><tr><td>1</td><td>Osei</td><td>1</td><td>1</td><td>House</td><td>05/03/2024</td><td>05/03/2024</td><td>Megan</td><td>1</td><td>07700 914201</td><td>3</td><td>Lyle</td></tr><tr><td>2</td><td>Hargreaves</td><td>2</td><td>2</td><td>Office</td><td>17/06/2024</td><td>24/06/2024</td><td>Arjun</td><td>2</td><td>07700 918334</td><td>5</td><td>Mehta</td></tr><tr><td>3</td><td>Osei</td><td>1</td><td>3</td><td>House</td><td>22/08/2024</td><td>22/08/2024</td><td>Fiona</td><td>1</td><td>07700 921557</td><td>2</td><td>Doyle</td></tr><tr><td>4</td><td>Kowalski</td><td>3</td><td>4</td><td>Storage</td><td>09/11/2024</td><td>15/11/2024</td><td>Tariq</td><td>3</td><td>07700 905672</td><td>2</td><td>Hussain</td></tr><tr><td>5</td><td>Osei</td><td>1</td><td>5</td><td>House</td><td>14/01/2025</td><td>21/01/2025</td><td>Grace</td><td>1</td><td>07700 930118</td><td>4</td><td>Nwosu</td></tr><tr><td>6</td><td>Byrne</td><td>1</td><td>1</td><td>House</td><td>20/01/2025</td><td>20/01/2025</td><td>Megan</td><td>4</td><td>07700 914201</td><td>3</td><td>Lyle</td></tr><tr><td>7</td><td>Rahman</td><td>2</td><td>6</td><td>Office</td><td>11/02/2025</td><td>11/02/2025</td><td>Liam</td><td>5</td><td>07700 912905</td><td>6</td><td>Carver</td></tr><tr><td>8</td><td>Osei</td><td>3</td><td>7</td><td>Storage</td><td>03/03/2025</td><td>03/03/2025</td><td>Sofia</td><td>1</td><td>07700 926441</td><td>2</td><td>Rossi</td></tr><tr><td>9</td><td>Hargreaves</td><td>1</td><td>2</td><td>House</td><td>18/04/2025</td><td>25/04/2025</td><td>Arjun</td><td>2</td><td>07700 918334</td><td>3</td><td>Mehta</td></tr><tr><td>10</td><td>Kowalski</td><td>1</td><td>8</td><td>House</td><td>26/04/2025</td><td>26/04/2025</td><td>Daniel</td><td>3</td><td>07700 908763</td><td>4</td><td>Okeke</td></tr><tr><td>11</td><td>Osei</td><td>1</td><td>3</td><td>House</td><td>08/05/2025</td><td>16/05/2025</td><td>Fiona</td><td>1</td><td>07700 921557</td><td>3</td><td>Doyle</td></tr><tr><td>12</td><td>Byrne</td><td>2</td><td>5</td><td>Office</td><td>30/05/2025</td><td>30/05/2025</td><td>Grace</td><td>4</td><td>07700 930118</td><td>4</td><td>Nwosu</td></tr></table></div></details></section>
+<section class="card gate"><h2>📂 Your files for today</h2><div class="res">
+<a href="partA/Kingsmere_PartA_Paper.pdf" target="_blank">📄 Kingsmere Removals – Part A paper (Figure 1 + all activities)</a>
+<a href="partA/PartA_Templates_and_Mark_Cards.pdf" target="_blank">🧾 Templates &amp; mark cards (test log, evaluation frame, mark cards)</a>
+
+</div><p class="sync">Save your PDFs with the exam names: <code>activity1_…</code>, <code>activity2_…</code> and so on.</p></section>
+<section class="card gate" id="entryCard"><h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2><p id="entryIntro"></p><div id="entryQuiz"></div></section>
+<p class="lockmsg gate" id="lockNote">🔒 Finish the entry quiz to unlock the steps.</p>
+<section class="card step gate after-entry" data-step="1"><div class="step-head"><div class="num">1</div><div>
+<h2>Find the tables (on paper first) <span class='pill'>⏱ 8 min</span></h2><ol class="do"><li>Open Figure 1 above. <b>Circle every ID column.</b> How many are there?</li>
+<li>Each ID becomes a table: <code>tblTeamLeader</code>, <code>tblMoveType</code>, <code>tblCustomer</code>, <code>tblMove</code>.</li>
+<li>Write every other column under the table it describes. Ask: "is this about the team leader, the move type, the customer, or the move?"</li></ol>
+<details><summary>Need a hint?</summary>Customer first name, surname and mobile describe the <b>customer</b>. Dates and porters describe the <b>move</b>. tblMove also keeps TeamLeaderID, MoveTypeID and CustomerID as <b>foreign keys</b>.</details>
+<div class="warn"><b>Trap:</b> Megan Lyle, Arjun Mehta, Fiona Doyle and Grace Nwosu each appear twice. Their details must be stored <b>once</b>.</div></div></div><label class="check"><input type="checkbox"> I have 4 tables on paper, with every field in one place</label></section><section class="card step gate after-entry" data-step="2"><div class="step-head"><div class="num">2</div><div>
+<h2>Build the 4 tables in Access <span class='pill'>⏱ 8 min</span></h2><ol class="do"><li>Create each table in <b>Design View</b>. Names: <code>tbl…</code>, no spaces (e.g. <code>CustomerSurname</code>).</li>
+<li>Set the <b>primary key</b> 🔑 in each table.</li>
+<li>Data types: IDs = <b>Number</b> · dates = <b>Date/Time</b> · porters = <b>Number</b> · mobile = <b>Short Text</b> (it starts with 0).</li></ol></div></div><label class="check"><input type="checkbox"> All 4 tables are built with keys and data types</label></section><section class="card step gate after-entry" data-step="3"><div class="step-head"><div class="num">3</div><div>
+<h2>Relationships window → Activity 1 PDF <span class='pill'>⏱ 6 min</span></h2><ol class="do"><li><b>Database Tools → Relationships.</b> Add all 4 tables.</li>
+<li>Drag each ID from its own table onto the same field in tblMove. Tick <b>Enforce Referential Integrity</b> → Create.</li>
+<li>Check: 3 lines, each with <b>1</b> and <b>∞</b>. Screenshot → save as <code>activity1_…</code> PDF.</li>
+<li>Swap with a partner. Mark it with the <b>Activity 1 mark card</b>. Write one strength and one fix.</li></ol>
+<div class="why"><b>Why?</b> The 1 and ∞ show the examiner you enforced data integrity. No 1/∞ = lost marks.</div></div></div><label class="check"><input type="checkbox"> My Activity 1 PDF is saved and marked by a partner</label></section><section class="card step gate after-entry" data-step="4"><div class="step-head"><div class="num">4</div><div>
+<h2>Decode the 6 requirements <span class='pill'>⏱ 5 min</span></h2><p>Match each line in Activity 2 to the right check.</p><table class="decode"><tr><th>The paper says…</th><th>Check</th><th>Set it here</th></tr>
+<tr><td>surname is not present</td><td>Presence</td><td>Validation Rule <code>Is Not Null</code> + Validation Text</td></tr>
+<tr><td>mobile number not in the correct format</td><td>Format</td><td>Input Mask <code>00000 000000</code></td></tr>
+<tr><td>move type ID / customer ID is invalid</td><td>Table lookup</td><td>Lookup Wizard on the <b>foreign key</b>, Limit To List = <b>Yes</b></td></tr>
+<tr><td>porters below / above the range</td><td>Range</td><td>Validation Rule <code>Between 2 And 6</code> + text</td></tr>
+<tr><td>(not listed, but you need one)</td><td>Length</td><td>Field Size, e.g. 25</td></tr></table></div></div><label class="check"><input type="checkbox"> I know which check each requirement needs</label></section><section class="card step gate after-entry" data-step="5"><div class="step-head"><div class="num">5</div><div>
+<h2>Set the validation → Activity 2 PDF <span class='pill'>⏱ 20 min</span></h2><ol class="do"><li>Set all 6 requirements from the table above.</li>
+<li>Screenshot <b>design view of each table</b> (field names + data types).</li>
+<li>Take <b>one screenshot per check</b>, with the field name showing: presence · length · range · table lookup · format.</li>
+<li>Paste them into the activity2 template → save as <code>activity2_…</code> PDF.</li></ol>
+<div class="warn"><b>Datasheet view hides data types.</b> Use Design View for the structure screenshots.</div></div></div><label class="check"><input type="checkbox"> All 5 checks are set and my Activity 2 PDF is saved</label></section><section class="card step gate after-entry" data-step="6"><div class="step-head"><div class="num">6</div><div>
+<h2>Enter the data from Figure 1 <span class='pill'>⏱ 10 min</span></h2><ol class="do"><li>Fill <b>tblTeamLeader</b>, <b>tblMoveType</b> and <b>tblCustomer</b> first.</li><li>Then fill <b>tblMove</b>. (Why last? Its foreign keys must already exist.)</li></ol></div></div><label class="check"><input type="checkbox"> All 12 moves are in my database</label></section><section class="card step gate after-entry" data-step="7"><div class="step-head"><div class="num">7</div><div>
+<h2>Activity 4: test log <span class='pill'>⏱ 15 min</span></h2><ol class="do"><li>Open the <b>test log</b> in the Templates pack. The test data is already suggested.</li>
+<li>Type each test into your table. Screenshot the error message or the saved record.</li>
+<li><b>Expected result</b> = your Validation Text, <b>word for word</b>.</li>
+<li>Test both edges: porters <b>2 and 6 accepted</b>, <b>1 and 7 rejected</b>.</li></ol></div></div><label class="check"><input type="checkbox"> My test log is done and saved as activity4_… PDF</label></section><section class="card step gate after-entry" data-step="8"><div class="step-head"><div class="num">8</div><div>
+<h2>Checkpoint: show your evidence <span class='pill'>⏱ 3 min</span></h2><ol class="do"><li>Paste your Activity 1, 2 and 4 screenshots into your <b>evidence Google Doc</b> under today's objectives.</li>
+<li>Type your marks into the boxes below (use the mark cards).</li></ol></div></div><label class="check"><input type="checkbox"> My evidence doc is updated and my marks are entered</label></section>
+<section class="card gate after-entry" style="border-left:6px solid #eab308"><h2>✍️ My marks today (from the mark cards)</h2>
+<p class="sync">Use the mark card. Be honest: your teacher compares these with your PDFs.</p><div class="marks"><label>Activity 1 <input type="number" min="0" max="8" data-mark="A1">/ 8</label><label>Activity 2 <input type="number" min="0" max="8" data-mark="A2">/ 8</label><label>Activity 4 <input type="number" min="0" max="6" data-mark="A4">/ 6</label></div></section>
+<section class="card gate after-entry" style="border-left:6px solid #eab308"><h2>🥇 Gold challenges</h2><div class="gold-list"><label><input type="checkbox" data-gold="1"><span>I can explain why <b>MoveTypeID</b> needs a table lookup but <b>PortersNeeded</b> needs a range check.</span></label>
+<label><input type="checkbox" data-gold="2"><span>I added an extra rule: the actual move date can't be before the planned date (a <b>table</b> validation rule), and tested it.</span></label>
+<label><input type="checkbox" data-gold="3"><span>I marked a partner's Activity 2 with the mark card and they agreed with my mark.</span></label></div></section>
+<section class="card gate after-entry" id="exitCard"><h2>🏁 Exit quiz <span class="badge" id="exitBadge">Not done</span></h2>
+<p class="sync">Do this when your teacher says. It uses a NEW business, so it shows what <b>you</b> learned.</p><p id="exitIntro"></p><div id="exitQuiz"></div>
+<div id="resultBox" style="display:none"><h3>📈 My progress today</h3><div class="result">
+<div><b id="rEntry">–</b>Entry quiz</div><div><b id="rExit">–</b>Exit quiz</div><div><b id="rSteps">–</b>Steps done</div><div><b id="rTier">–</b>Level reached</div></div>
+<p id="rMsg" style="font-weight:600"></p></div></section>
+</main>
+<footer>Unit 2 · Part A Lesson 1 · Kingsmere Removals</footer>
+<script>
+/* ===== TEACHER SETTINGS ===== */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwcEl-th4Zhh6vDKO51fke-X4nTdj-zVd49UeA-IYNKLWRMxH3zoeRJ2mU720XOQXcF/exec';
+const LESSON = 'PA1';
+const BRONZE = [1,2,3];
+/* ============================ */
+const KEY='u2-pa1-kingsmere-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load(); S.steps=S.steps||{}; S.stuck=S.stuck||{}; S.gold=S.gold||{};
+let API=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function setSync(t){$('sync').textContent=t;}
+/* ---------- read aloud ---------- */
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.95;speechSynthesis.speak(u);}catch(e){}}
+
+/* ---------- talking to the sheet ---------- */
+async function post(body){
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  return r.json();
+}
+function who(){return {name:S.name,typedName:S.typed||'',campus:S.campus};}
+let progTimer=null;
+function sendProgress(){
+  clearTimeout(progTimer);
+  progTimer=setTimeout(()=>{
+    const stepsDone=Object.values(S.steps).filter(Boolean).length;
+    const lastStep=Math.max(0,...Object.keys(S.steps).filter(k=>S.steps[k]).map(Number))||'';
+    const stuck=Object.keys(S.stuck).filter(k=>S.stuck[k]).map(k=>'Step '+k).join(', ');
+    post(Object.assign({action:'progress',lesson:LESSON,stepsDone,lastStep,stuck,gold:Object.values(S.gold).filter(Boolean).length,
+      tier:tier(),stepsTotal:steps.length,selfMarks:selfMarks(),entry:S.entry?S.entry.score:'',exit:S.exit?S.exit.score:''},who()))
+      .then(r=>setSync(r&&r.ok?'Saved ✓ '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Not saved – tell your teacher'))
+      .catch(()=>setSync('Offline – will save on your next tick'));
+  },600);
+}
+
+/* ---------- start: names come from the Students tab ---------- */
+async function boot(){
+  try{
+    const r=await fetch(ENDPOINT+'?lesson='+LESSON);API=await r.json();
+    if(!API.ok)throw new Error(API.error);
+  }catch(e){$('loadMsg').textContent='Could not load the class list. Refresh the page. If it still fails, tell your teacher.';return;}
+  $('loadMsg').style.display='none';$('startForm').style.display='block';
+  API.campuses.forEach(c=>$('sGroup').insertAdjacentHTML('beforeend','<option>'+esc(c)+'</option>'));
+  $('entryIntro').textContent=API.entry.intro;$('exitIntro').textContent=API.exit.intro;
+  if(S.name){begin();}
+}
+$('sGroup').onchange=()=>{
+  const c=$('sGroup').value,sel=$('sName');
+  sel.innerHTML='<option value="">Choose your name…</option>';
+  API.students.filter(s=>s.campus===c).map(s=>s.name).sort().forEach(n=>sel.insertAdjacentHTML('beforeend','<option>'+esc(n)+'</option>'));
+  sel.insertAdjacentHTML('beforeend','<option>'+esc(API.notListed)+'</option>');
+  sel.disabled=!c;okStart();
+};
+$('sName').onchange=()=>{$('typedWrap').style.display=$('sName').value===API.notListed?'block':'none';okStart();};
+$('sTyped').oninput=okStart;
+function okStart(){
+  const n=$('sName').value, notL=n===API.notListed;
+  $('startBtn').disabled=!($('sGroup').value&&n&&(!notL||$('sTyped').value.trim().split(/\s+/).length>=2));
+}
+$('startBtn').onclick=()=>{
+  S.campus=$('sGroup').value;S.name=$('sName').value;S.typed=S.name===API.notListed?$('sTyped').value.trim():'';
+  save();begin();sendProgress();
+};
+function shownName(){return S.typed||S.name;}
+function begin(){
+  document.body.classList.add('started');
+  $('who').innerHTML='👤 <b>'+esc(shownName())+'</b> · '+esc(S.campus)+' <button class="reset" onclick="notMe()">Not you?</button>';
+  drawQuiz('entry');drawQuiz('exit');render();
+}
+function notMe(){if(confirm('Clear this page for a different student?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload();}}
+
+/* ---------- role ---------- */
+document.querySelectorAll('input[name=role]').forEach(r=>r.addEventListener('change',()=>{S.role=r.value;save();sendProgress();}));
+
+/* ---------- quizzes (marked by the sheet) ---------- */
+function drawQuiz(kind){
+  const R=API[kind],box=$(kind+'Quiz');
+  if(S[kind]){box.innerHTML=feedbackHTML(kind);return;}
+  let h='';
+  R.questions.forEach((q,i)=>{
+    h+='<div class="q" data-i="'+i+'"><div class="qtop"><span class="topic">'+esc(q.topic)+'</span>'+
+      '<button type="button" class="say" data-say="'+i+'">🔊 Read aloud</button></div>'+
+      (q.says?'<div class="says">'+esc(q.says)+'</div>':'')+
+      '<p>'+(i+1)+'. '+esc(q.ask)+'</p>'+
+      '<div class="opts">'+q.options.map((o,j)=>'<button type="button" data-j="'+j+'">'+'ABCD'[j]+'. '+esc(o)+'</button>').join('')+'</div>'+
+      (q.hint?'<details><summary>Need a hint?</summary>'+esc(q.hint)+'</details>':'')+'</div>';
+  });
+  h+='<h3>How sure were you about your answers?</h3><div class="conf" data-conf>'+
+    API.conf.map(c=>'<button type="button" style="font-size:15px">'+esc(c)+'</button>').join('')+'</div>';
+  if(R.objectives){
+    h+='<h3>Tick each target you achieved today. Be honest: your teacher compares this with your score.</h3><div class="gold-list">'+
+      R.objectives.map(o=>'<label><input type="checkbox" data-obj="'+esc(o.split(':')[0])+'"><span>'+esc(o)+'</span></label>').join('')+'</div>';
+  }
+  h+='<button class="go" data-submit disabled>Submit</button> <span class="sync" data-msg></span>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const q=R.questions[+b.dataset.say];
+    speak((q.says?q.says+'. ':'')+q.ask+'. '+q.options.map((o,j)=>'ABCD'[j]+': '+o).join('. '));});
+  const ans=new Array(R.questions.length).fill(null);let conf='';
+  box.querySelectorAll('.q').forEach(qd=>qd.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    qd.querySelectorAll('.opts button').forEach(x=>x.classList.remove('picked'));
+    b.classList.add('picked');ans[+qd.dataset.i]=+b.dataset.j;check();}));
+  box.querySelectorAll('[data-conf] button').forEach(b=>b.onclick=()=>{conf=b.textContent;
+    box.querySelectorAll('[data-conf] button').forEach(x=>x.classList.toggle('on',x===b));check();});
+  const sub=box.querySelector('[data-submit]'),msg=box.querySelector('[data-msg]');
+  function check(){const left=ans.filter(a=>a===null).length;sub.disabled=!!left||!conf;msg.textContent=left?left+' question(s) left':(!conf?'Choose how sure you were':'');}
+  check();
+  sub.onclick=async()=>{
+    sub.disabled=true;msg.textContent='Sending…';
+    const objectives=[...box.querySelectorAll('[data-obj]:checked')].map(x=>x.dataset.obj);
+    try{
+      const r=await post(Object.assign({action:'quiz',code:R.code,answers:ans,conf,objectives},who()));
+      if(!r.ok)throw new Error(r.error);
+      S[kind]={score:r.score,total:r.total,feedback:r.feedback,answers:ans};save();
+      box.innerHTML=feedbackHTML(kind);render();sendProgress();
+      if(kind==='entry')box.insertAdjacentHTML('beforeend','<p class="lockmsg">Unlocked ✅ Scroll down to Step 1 👇</p>');
+    }catch(e){sub.disabled=false;msg.textContent='Not sent. Check the internet and press Submit again.';}
+  };
+}
+function feedbackHTML(kind){
+  const R=API[kind],X=S[kind];
+  let h='<p class="lockmsg">You scored '+X.score+'/'+X.total+'. Read why for any ❌.</p>';
+  R.questions.forEach((q,i)=>{const f=X.feedback[i];
+    h+='<div class="q"><p>'+(i+1)+'. '+esc(q.ask)+'</p><div class="fb">'+(f.right?'✅ <b>Correct.</b> ':'❌ <b>Answer: '+esc(f.answer)+'.</b> ')+esc(f.why)+'</div></div>';});
+  return h;
+}
+
+/* ---------- steps, stuck, gold ---------- */
+const steps=[...document.querySelectorAll('.step')];
+steps.forEach(s=>{
+  const n=s.dataset.step,cb=s.querySelector('.check input');
+  cb.addEventListener('change',()=>{S.steps[n]=cb.checked;if(cb.checked)S.stuck[n]=false;save();render();sendProgress();});
+  const b=document.createElement('button');b.className='stuck';b.type='button';
+  b.onclick=()=>{S.stuck[n]=!S.stuck[n];save();render();sendProgress();};
+  s.appendChild(b);
+});
+document.querySelectorAll('[data-gold]').forEach(cb=>cb.addEventListener('change',()=>{S.gold[cb.dataset.gold]=cb.checked;save();render();sendProgress();}));
+function tier(){const d=n=>!!S.steps[n];
+  const all=steps.map(s=>s.dataset.step).every(d), bronze=BRONZE.every(d);
+  const g=Object.values(S.gold||{}).filter(Boolean).length;
+  return all&&g>=1?'Gold':all?'Silver':bronze?'Bronze':'Working';}
+
+function render(){
+  const en=!!S.entry, ex=!!S.exit;
+  document.body.classList.toggle('entry-locked',!en);
+  $('entryBadge').textContent=en?('✓ '+S.entry.score+'/'+S.entry.total):'Not done';
+  let done=0;
+  steps.forEach(s=>{const n=s.dataset.step,cb=s.querySelector('.check input');cb.checked=!!S.steps[n];
+    s.classList.toggle('done',cb.checked);if(cb.checked)done++;
+    const b=s.querySelector('.stuck');b.classList.toggle('on',!!S.stuck[n]);
+    b.textContent=S.stuck[n]?'🙋 Teacher has been told – click when sorted':"🙋 I'm stuck on this step";
+    b.style.display=cb.checked?'none':'';});
+  document.querySelectorAll('[data-gold]').forEach(cb=>cb.checked=!!S.gold[cb.dataset.gold]);
+  document.querySelectorAll('input[name=role]').forEach(r=>r.checked=r.value===S.role);
+  const total=2+steps.length, got=(en?1:0)+done+(ex?1:0);
+  $('barFill').style.width=(got/total*100)+'%';
+  $('barText').textContent=done+' / '+steps.length+' steps';
+  const t=tier(),tb=$('tierBadge');tb.textContent=t==='Working'?'Working…':t;tb.className='badge '+t.toLowerCase();
+  document.querySelectorAll('.routine span').forEach(sp=>{const k=sp.dataset.r;
+    sp.classList.toggle('done',k==='entry'?en:k==='steps'?done===steps.length:ex);});
+  $('exitBadge').textContent=ex?('✓ '+S.exit.score+'/'+S.exit.total):'Not done';
+  if(ex){
+    $('resultBox').style.display='block';
+    $('rEntry').textContent=en?S.entry.score+'/'+S.entry.total:'–';$('rExit').textContent=S.exit.score+'/'+S.exit.total;
+    $('rSteps').textContent=done+'/'+steps.length;$('rTier').textContent=t==='Working'?'–':t;
+    const g=en?S.exit.score-S.entry.score:null;
+    $('rMsg').textContent=g==null?'':g>0?'🚀 You improved by '+g+' on the same skills, with a new scenario. That is real progress.':g===0?'Same score as the start. Ask your teacher which question to look at again.':'Lower than the start. Talk to your teacher about the questions you missed.';
+  }
+}
+
+/* ---------- self-marks ---------- */
+S.marks=S.marks||{};
+document.querySelectorAll('[data-mark]').forEach(inp=>{
+  inp.value=S.marks[inp.dataset.mark]||'';
+  inp.addEventListener('change',()=>{const max=+inp.max;let v=inp.value===''?'':Math.max(0,Math.min(max,+inp.value));inp.value=v;S.marks[inp.dataset.mark]=v;save();sendProgress();});
+});
+function selfMarks(){return Object.keys(S.marks||{}).filter(k=>S.marks[k]!=='').map(k=>k+' '+S.marks[k]).join(', ');}
+
+boot();
+</script></body></html>
