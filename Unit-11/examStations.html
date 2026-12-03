@@ -374,9 +374,9 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 /* ===== TEACHER SETTINGS ===== */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx8Ifp7ZQJeiRkpQNoEzxE_rVpGkiiCJadXHVufxfRIggrzjvnd3QUl8S178cpDM9ghnA/exec';
 const LESSON = 'L8';
-const MIRO_URL = 'https://miro.com/app/board/uXjVEHaSm6Q=/';          // Southall
+const MIRO_URL = 'https://miro.com/app/board/uXjVEHaSm6Q=/';          // Ealing mornings
 const MIRO_EALING_PM = 'https://miro.com/app/board/uXjVEG1K41Q=/';   // Ealing, lessons from 1pm (e.g. Tue 3:00)
-function miroFor(campus){ return (campus==='Ealing' && new Date().getHours()>=13) ? MIRO_EALING_PM : MIRO_URL; }
+function miroFor(campus){ if(campus==='Southall') return MIRO_EALING_PM; return (campus==='Ealing' && new Date().getHours()>=13) ? MIRO_EALING_PM : MIRO_URL; }
 /* ============================ */
 const KEY='u11-l8-stations-v2';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
