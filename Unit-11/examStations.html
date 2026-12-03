@@ -183,7 +183,15 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
   </div>
 </section>
 
-<section class="card target gate">
+<section class="card gate" id="entryCard">
+  <h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2>
+  <p id="entryIntro"></p>
+  <div id="entryQuiz"></div>
+</section>
+
+<p class="lockmsg gate" id="lockNote">🔒 Finish the entry quiz to unlock the rest of the lesson.</p>
+
+<section class="card target gate after-entry">
   <h2>🎯 Today's target</h2>
   <p><b>By the end of this lesson</b> you can take a detail from a scenario and turn it into a <b>full chain of reasoning</b>, then <b>check</b> someone else's answer against the band ladder.</p>
   <div class="tiers">
@@ -200,7 +208,7 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
   </ol>
 </section>
 
-<section class="card gate" style="border-left:6px solid #7c3aed">
+<section class="card gate after-entry" style="border-left:6px solid #7c3aed">
   <h2>🏆 What gets the marks (the band ladder)</h2>
   <div class="bands">
     <div class="band top"><h4>TOP band</h4>Every point uses a <b>specific detail</b> from the scenario, gives a <b>clear chain of reasoning</b> and a <b>justified</b> judgement (risk, cost, impact).</div>
@@ -210,7 +218,7 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
   <div class="why"><b>The chain:</b> “Because the scenario says <i>[detail]</i>, a <i>[threat / measure]</i> could <i>[what happens]</i>, which would <i>[impact on the business]</i>.”</div>
 </section>
 
-<section class="card gate">
+<section class="card gate after-entry">
   <h2>📖 Key words</h2>
   <div class="words">
     <div class="word"><b>Chain of reasoning</b>Detail → threat or action → what happens. Each link explains the next.</div>
@@ -223,22 +231,18 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 </section>
 
 <section class="card gate">
-  <h2>🧑‍🤝‍🧑 Your lane on Miro</h2>
-  <p>Groups of 3. <b>Everyone writes one answer and everyone checks.</b> Your lane colour tells you which check question is yours (it is printed in the white box in your lane).</p>
+  <h2>🧑‍🤝‍🧑 Your job in the group</h2>
+  <p>Groups of 3. <b>Everyone writes one answer. Everyone checks.</b> Your job is written at the top of your lane on Miro.</p>
   <div class="roles">
-    <label><input type="radio" name="role" value="Student 1 (yellow)"><span><b>🟨 Student 1</b><br>Checks the <b>evidence</b>: does each sticky use a fact from the scenario?</span></label>
-    <label><input type="radio" name="role" value="Student 2 (blue)"><span><b>🟦 Student 2</b><br>Checks the <b>impact or the “how”</b>: does each sticky say how bad, or how it works?</span></label>
-    <label><input type="radio" name="role" value="Student 3 – Judge (pink)"><span><b>🟪 Student 3 · Judge</b><br>Checks the <b>reasons</b>, then writes the group's band on the orange sticky.</span></label>
+    <label><input type="radio" name="role" value="Student 1 (yellow)"><span><b>🟨 Student 1 · Fact checker</b><br>Checks: does each sticky use a fact from the scenario?</span></label>
+    <label><input type="radio" name="role" value="Student 2 (blue)"><span><b>🟦 Student 2 · Damage checker</b><br>Checks: does each sticky say how bad it is, or how it works?</span></label>
+    <label><input type="radio" name="role" value="Student 3 (pink)"><span><b>🟪 Student 3 · Reason checker</b><br>Checks: does each sticky give a reason? Also writes the group's band on the orange sticky.</span></label>
   </div>
 </section>
 
-<section class="card gate" id="entryCard">
-  <h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2>
-  <p id="entryIntro"></p>
-  <div id="entryQuiz"></div>
-</section>
 
-<p class="lockmsg gate" id="lockNote">🔒 Finish the entry quiz to unlock the group task.</p>
+
+
 
 <section class="card gate after-entry" style="border-left:6px solid #6d28d9">
   <h2>✍️ How to write your answer</h2>
@@ -278,7 +282,7 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
   <h2>🟦 Your group task is on Miro</h2>
   <p>Sign in to Miro with your <b>college Google account</b> first. If your name shows as “Visitor”, tell your teacher.</p>
   <a class="go" id="miroBtn" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Open the Miro board ➜</a>
-  <p class="sync" style="margin-top:10px">⏱ 20 minutes: Write 8 · Check 6 · Agree 6. Your teacher runs the timer on Miro.</p>
+  <p class="sync" style="margin-top:10px">⏱ 3 timers of 10 minutes: Write · Check · Agree.<br><b>When each timer ends, come back to this page and tick that step.</b></p>
 </section>
 
 <section class="card step gate after-entry" data-step="1">
@@ -296,7 +300,7 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 
 <section class="card step gate after-entry" data-step="2">
   <div class="step-head"><div class="num">2</div><div>
-    <h2>① WRITE your big sticky (8 min)</h2>
+    <h2>① WRITE your big sticky (10 min)</h2>
     <ol class="do">
       <li>Your big sticky on Miro has a sentence frame with blanks ( ____ ).</li>
       <li>Fill in every blank using facts from the scenario.</li>
@@ -308,7 +312,7 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 
 <section class="card step gate after-entry" data-step="3">
   <div class="step-head"><div class="num">3</div><div>
-    <h2>② CHECK your teammates (6 min)</h2>
+    <h2>② CHECK your teammates (10 min)</h2>
     <ol class="do">
       <li>Read the <b>question in the white box</b> in your lane. Only check that one thing.</li>
       <li>Read your 2 teammates' big stickies.</li>
@@ -321,22 +325,21 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 
 <section class="card step gate after-entry" data-step="4">
   <div class="step-head"><div class="num">4</div><div>
-    <h2>③ AGREE your band (6 min)</h2>
+    <h2>③ AGREE your band (10 min)</h2>
     <ol class="do">
       <li>Read the grey notes on <b>your</b> sticky. Fix your sticky.</li>
       <li>As a group, compare all 3 stickies with the band ladder on Miro.</li>
-      <li>The <b>Judge</b> (Student 3) writes your band <b>and one reason</b> on the orange <b>★ OUR BAND</b> sticky.</li>
+      <li>The <b>Reason checker</b> (Student 3) writes your band <b>and one reason</b> on the orange <b>★ OUR BAND</b> sticky.</li>
     </ol>
   </div></div>
   <label class="check"><input type="checkbox"> I fixed my sticky and we agreed our band</label>
 </section>
 
 <section class="card gate after-entry" style="border-left:6px solid #eab308">
-  <h2>🥇 Gold challenges</h2>
-  <div class="gold-list">
-    <label><input type="checkbox" data-gold="1"><span>I can explain why our group is in our band <b>and not the one above</b>, and what would move it up.</span></label>
-    <label><input type="checkbox" data-gold="2"><span>I read another group's panel and could say which band <b>they</b> are in, and why.</span></label>
-  </div>
+  <h2>🥇 Stretch (for Gold)</h2>
+  <p><b>Answer in 2–3 full sentences.</b> Why is your group in its band and <b>not the one above</b>? What exactly would move it up?</p>
+  <textarea id="stretchText" rows="4" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="We are in the ____ band because ____. To reach the band above, we would need to ____."></textarea>
+  <button class="go" type="button" id="stretchSave" style="margin-top:8px">Save my answer</button> <span class="sync" id="stretchMsg"></span>
 </section>
 
 <section class="card gate after-entry" id="exitCard">
@@ -354,6 +357,14 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
     </div>
     <p id="rMsg" style="font-weight:600"></p>
   </div>
+</section>
+
+<section class="card gate after-entry" id="reflectCard" style="border-left:6px solid #0d9488">
+  <h2>🪞 Reflection</h2>
+  <p>Do this after the exit quiz. Full sentences.</p>
+  <label><b>One thing I can now do better:</b><textarea id="reflA" rows="2" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px" placeholder="I can now ____."></textarea></label>
+  <label><b>One thing I still need to work on:</b><textarea id="reflB" rows="2" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px" placeholder="I still need to ____."></textarea></label>
+  <button class="go" type="button" id="reflSave" style="margin-top:8px">Save my reflection</button> <span class="sync" id="reflMsg"></span>
 </section>
 
 </main>
@@ -392,7 +403,7 @@ function sendProgress(){
     const lastStep=Math.max(0,...Object.keys(S.steps).filter(k=>S.steps[k]).map(Number))||'';
     const stuck=Object.keys(S.stuck).filter(k=>S.stuck[k]).map(k=>'Step '+k).join(', ');
     post(Object.assign({action:'progress',lesson:LESSON,stepsDone,lastStep,stuck,gold:Object.values(S.gold).filter(Boolean).length,
-      tier:tier(),role:S.role||'',entry:S.entry?S.entry.score:'',exit:S.exit?S.exit.score:''},who()))
+      tier:tier(),role:S.role||'',stretch:S.stretch||'',reflection:[S.reflA?'Can now: '+S.reflA:'',S.reflB?'Work on: '+S.reflB:''].filter(Boolean).join(' | '),entry:S.entry?S.entry.score:'',exit:S.exit?S.exit.score:''},who()))
       .then(r=>setSync(r&&r.ok?'Saved ✓ '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Not saved – tell your teacher'))
       .catch(()=>setSync('Offline – will save on your next tick'));
   },600);
@@ -498,7 +509,8 @@ steps.forEach(s=>{
   b.onclick=()=>{S.stuck[n]=!S.stuck[n];save();render();sendProgress();};
   s.appendChild(b);
 });
-document.querySelectorAll('[data-gold]').forEach(cb=>cb.addEventListener('change',()=>{S.gold[cb.dataset.gold]=cb.checked;save();render();sendProgress();}));
+$('stretchSave').onclick=()=>{const t=$('stretchText').value.trim();S.stretch=t;S.gold={1:t.length>=40};save();render();sendProgress();$('stretchMsg').textContent=t.length>=40?'Saved ✓':'Saved. Write a bit more for Gold.';};
+$('reflSave').onclick=()=>{S.reflA=$('reflA').value.trim();S.reflB=$('reflB').value.trim();save();sendProgress();$('reflMsg').textContent='Saved ✓';};
 function tier(){const d=n=>!!S.steps[n];
   const all=[1,2,3,4].every(d), bronze=[1,2].every(d);
   const g=Object.values(S.gold||{}).filter(Boolean).length;
@@ -514,7 +526,7 @@ function render(){
     const b=s.querySelector('.stuck');b.classList.toggle('on',!!S.stuck[n]);
     b.textContent=S.stuck[n]?'🙋 Teacher has been told – click when sorted':"🙋 I'm stuck on this step";
     b.style.display=cb.checked?'none':'';});
-  document.querySelectorAll('[data-gold]').forEach(cb=>cb.checked=!!S.gold[cb.dataset.gold]);
+  if(document.activeElement!==$('stretchText'))$('stretchText').value=S.stretch||'';if(document.activeElement!==$('reflA'))$('reflA').value=S.reflA||'';if(document.activeElement!==$('reflB'))$('reflB').value=S.reflB||'';
   document.querySelectorAll('input[name=role]').forEach(r=>r.checked=r.value===S.role);
   const total=2+steps.length, got=(en?1:0)+done+(ex?1:0);
   $('barFill').style.width=(got/total*100)+'%';
