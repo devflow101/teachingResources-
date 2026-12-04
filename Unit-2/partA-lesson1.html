@@ -232,7 +232,14 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 <p class="sync">Use the mark card. Be honest: your teacher compares these with your PDFs.</p><div class="marks"><label>Activity 1 <input type="number" min="0" max="8" data-mark="A1">/ 8</label><label>Activity 2 <input type="number" min="0" max="8" data-mark="A2">/ 8</label><label>Activity 4 <input type="number" min="0" max="6" data-mark="A4">/ 6</label></div></section>
 <section class="card gate after-entry" style="border-left:6px solid #eab308"><h2>🥇 Gold challenges</h2><div class="gold-list"><label><input type="checkbox" data-gold="1"><span>I can explain why <b>MoveTypeID</b> needs a table lookup but <b>PortersNeeded</b> needs a range check.</span></label>
 <label><input type="checkbox" data-gold="2"><span>I added an extra rule: the actual move date can't be before the planned date (a <b>table</b> validation rule), and tested it.</span></label>
-<label><input type="checkbox" data-gold="3"><span>I marked a partner's Activity 2 with the mark card and they agreed with my mark.</span></label></div></section>
+<label><input type="checkbox" data-gold="3"><span>I marked a partner's Activity 2 with the mark card and they agreed with my mark.</span></label></div><h3 style="margin-top:14px">✍️ Write your Gold answer</h3>
+<p class="sync">Explain what you did and why, using the right Access words. Your teacher reads this.</p>
+<textarea id="stretchText" rows="4" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="e.g. MoveTypeID needs a table lookup because… PortersNeeded needs a range check because…"></textarea>
+<button class="go" type="button" id="stretchSave" style="margin-top:8px">Save my answer</button> <span class="sync" id="stretchMsg"></span></section>
+<section class="card gate after-entry" id="reflectCard" style="border-left:6px solid #0d9488"><h2>🪞 Before the exit quiz: reflect</h2>
+<label><b>One thing I can now do better:</b><textarea id="reflA" rows="2" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px" placeholder="I can now ____."></textarea></label>
+<label><b>One thing I still need to work on:</b><textarea id="reflB" rows="2" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px" placeholder="I still need to ____."></textarea></label>
+<button class="go" type="button" id="reflSave" style="margin-top:8px">Save my reflection</button> <span class="sync" id="reflMsg"></span></section>
 <section class="card gate after-entry" id="exitCard"><h2>🏁 Exit quiz <span class="badge" id="exitBadge">Not done</span></h2>
 <p class="sync">Do this when your teacher says. It uses a NEW business, so it shows what <b>you</b> learned.</p><p id="exitIntro"></p><div id="exitQuiz"></div>
 <div id="resultBox" style="display:none"><h3>📈 My progress today</h3><div class="result">
@@ -271,7 +278,7 @@ function sendProgress(){
     const lastStep=Math.max(0,...Object.keys(S.steps).filter(k=>S.steps[k]).map(Number))||'';
     const stuck=Object.keys(S.stuck).filter(k=>S.stuck[k]).map(k=>'Step '+k).join(', ');
     post(Object.assign({action:'progress',lesson:LESSON,stepsDone,lastStep,stuck,gold:Object.values(S.gold).filter(Boolean).length,
-      tier:tier(),stepsTotal:steps.length,selfMarks:selfMarks(),entry:S.entry?S.entry.score:'',exit:S.exit?S.exit.score:''},who()))
+      tier:tier(),stepsTotal:steps.length,selfMarks:selfMarks(),stretch:S.stretch||'',reflection:[S.reflA?'Can now: '+S.reflA:'',S.reflB?'Work on: '+S.reflB:''].filter(Boolean).join(' | '),entry:S.entry?S.entry.score:'',exit:S.exit?S.exit.score:''},who()))
       .then(r=>setSync(r&&r.ok?'Saved ✓ '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Not saved – tell your teacher'))
       .catch(()=>setSync('Offline – will save on your next tick'));
   },600);
@@ -419,5 +426,9 @@ document.querySelectorAll('[data-mark]').forEach(inp=>{
 });
 function selfMarks(){return Object.keys(S.marks||{}).filter(k=>S.marks[k]!=='').map(k=>k+' '+S.marks[k]).join(', ');}
 
+/* ---------- Gold answer + reflection ---------- */
+$('stretchText').value=S.stretch||'';$('reflA').value=S.reflA||'';$('reflB').value=S.reflB||'';
+$('stretchSave').onclick=()=>{const t=$('stretchText').value.trim();S.stretch=t;save();sendProgress();$('stretchMsg').textContent=t.length>=40?'Saved ✓':'Saved. Add a bit more detail.';};
+$('reflSave').onclick=()=>{S.reflA=$('reflA').value.trim();S.reflB=$('reflB').value.trim();save();sendProgress();$('reflMsg').textContent='Saved ✓';};
 boot();
 </script></body></html>
