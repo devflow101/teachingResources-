@@ -199,7 +199,14 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 </div><p class="sync">Save your PDFs with the exam names: <code>activity1_…</code>, <code>activity2_…</code> and so on.</p></section>
 
 <section class="card step gate after-entry" data-step="1"><div class="step-head"><div class="num">1</div><div>
-<h2>Open your database + learn the recipe <span class='pill'>⏱ 3 min</span></h2><p>Open your Kingsmere database from Lesson 1. Every query: ask these 6 questions <b>in order</b>.</p><table class="decode"><tr><th>#</th><th>Ask yourself</th><th>Access</th></tr>
+<h2>Open your database + learn the recipe <span class='pill'>⏱ 3 min</span></h2><p>Open your Kingsmere database from Lesson 1.</p>
+<div class="warn"><b>Database not finished?</b> Don't rebuild it. <a href="partA/Kingsmere_Tables_for_Lesson2.xlsx" download><b>Download the 4 tables (Excel)</b></a>, then in a new Access database:
+<ol class="do"><li><b>External Data → New Data Source → From File → Excel</b>. Pick the file. Choose <b>"Import into a new table"</b>.</li>
+<li>Pick the first sheet, tick <b>"First Row Contains Column Headings"</b>, choose <b>"Choose my own primary key"</b> and pick the ID (e.g. <code>TeamLeaderID</code>). Name the table the same as the sheet. Finish.</li>
+<li>Repeat for all 4 sheets. For <b>tblMove</b> the key is <code>MoveID</code>.</li>
+<li><b>Database Tools → Relationships</b>: link the 3 IDs to tblMove, tick <b>Enforce Referential Integrity</b>.</li></ol>
+This takes about 5 minutes. You'll finish your own Lesson 1 database for homework.</div>
+<p>Every query: ask these 6 questions <b>in order</b>.</p><table class="decode"><tr><th>#</th><th>Ask yourself</th><th>Access</th></tr>
 <tr><td>1</td><td><b>SHOW:</b> what must I show?</td><td>Field row, Show ☑</td></tr><tr><td>2</td><td><b>KEEP:</b> which rows do I keep?</td><td>Criteria</td></tr>
 <tr><td>3</td><td><b>NEW COLUMN:</b> must I work something out?</td><td><code>Name: formula</code></td></tr><tr><td>4</td><td><b>PILES:</b> one row per group? (for each, total, how many)</td><td>Σ Totals → Group By + Sum/Count</td></tr>
 <tr><td>5</td><td><b>LINE UP:</b> any order?</td><td>Sort</td></tr><tr><td>6</td><td><b>PREDICT:</b> how many rows from Figure 1?</td><td>check the Datasheet</td></tr></table></div></div><label class="check"><input type="checkbox"> My database is open and I know the 6 recipe questions</label></section><section class="card step gate after-entry" data-step="2"><div class="step-head"><div class="num">2</div><div>
