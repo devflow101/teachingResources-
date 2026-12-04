@@ -174,6 +174,9 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 <label><b>Your name</b><select id="sName" disabled><option value="">Choose your campus first</option></select></label>
 <label id="typedWrap" style="display:none"><b>Type your full name</b><input type="text" id="sTyped" placeholder="First name and surname" autocomplete="off"></label>
 <button class="go" id="startBtn" disabled>Start the lesson ➜</button></div></section>
+<section class="card gate" id="entryCard"><h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2><p id="entryIntro"></p><div id="entryQuiz"></div></section>
+<p class="lockmsg gate" id="lockNote">🔒 Finish the entry quiz to unlock the steps.</p>
+
 
 <section class="card target gate"><h2>🎯 Today's target</h2><p><b>By the end of this lesson</b> you can turn the paper's wording into queries and a grouped report, and write an evaluation that judges your design.</p>
 <div class="tiers"><div class="tier bronze"><h4>🥉 Bronze – everyone</h4>Query (a) and the grouped report, saved as a PDF (Steps 1–3).</div>
@@ -194,8 +197,7 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 <a href="partA/PartA_Templates_and_Mark_Cards.pdf" target="_blank">🧾 Templates &amp; mark cards (test log, evaluation frame, mark cards)</a>
 <a href="partA/Kingsmere_Activity3_Work_It_Out.pdf" target="_blank">🧭 Work-it-out booklet for the queries and report (with hint cards)</a>
 </div><p class="sync">Save your PDFs with the exam names: <code>activity1_…</code>, <code>activity2_…</code> and so on.</p></section>
-<section class="card gate" id="entryCard"><h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2><p id="entryIntro"></p><div id="entryQuiz"></div></section>
-<p class="lockmsg gate" id="lockNote">🔒 Finish the entry quiz to unlock the steps.</p>
+
 <section class="card step gate after-entry" data-step="1"><div class="step-head"><div class="num">1</div><div>
 <h2>Open your database + learn the recipe <span class='pill'>⏱ 3 min</span></h2><p>Open your Kingsmere database from Lesson 1. Every query: ask these 6 questions <b>in order</b>.</p><table class="decode"><tr><th>#</th><th>Ask yourself</th><th>Access</th></tr>
 <tr><td>1</td><td><b>SHOW:</b> what must I show?</td><td>Field row, Show ☑</td></tr><tr><td>2</td><td><b>KEEP:</b> which rows do I keep?</td><td>Criteria</td></tr>
