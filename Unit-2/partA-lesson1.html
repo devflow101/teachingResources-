@@ -146,6 +146,17 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 .marks input{width:70px;display:inline-block;margin:4px 6px 0 0}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:#e7ebf0;margin-left:6px;vertical-align:middle}
 
+
+/* quiz: show the picked answer clearly */
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.topic{font-size:13px;font-weight:700;background:var(--green-l);color:var(--green-d);padding:2px 10px;border-radius:99px}
+.q button.say{display:inline-block;width:auto;margin:0;background:none;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:14px}
+.says{background:#fff9db;border-left:4px solid #eab308;border-radius:8px;padding:8px 12px;margin:4px 0 10px;font-size:16px}
+.q .opts button.picked{background:#dbeafe !important;font-weight:700;border:2px solid #1d4ed8 !important}
+.q .opts button.picked::after{content:"  ✔ my answer";color:#1d4ed8}
+.conf{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.conf button{padding:9px 14px;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;cursor:pointer}
+.conf button.on{background:#dbeafe;border:2px solid #1d4ed8;font-weight:700}
 </style></head>
 <body class="entry-locked">
 <header><div class="wrap">
