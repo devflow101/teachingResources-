@@ -157,6 +157,7 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 .conf{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .conf button{padding:9px 14px;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;cursor:pointer}
 .conf button.on{background:#dbeafe;border:2px solid #1d4ed8;font-weight:700}
+.hint{margin:8px 0;border:1px dashed #94a3b8;border-radius:8px;padding:6px 10px;background:#f8fafc}.hint summary{cursor:pointer;font-weight:600}.ext{border-left:6px solid #7c3aed}.cp{background:#ecfdf5;border:1px solid #10b981;border-radius:8px;padding:8px 12px;margin:8px 0}
 </style></head>
 <body class="entry-locked">
 <header><div class="wrap">
@@ -174,16 +175,18 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 <label><b>Your name</b><select id="sName" disabled><option value="">Choose your campus first</option></select></label>
 <label id="typedWrap" style="display:none"><b>Type your full name</b><input type="text" id="sTyped" placeholder="First name and surname" autocomplete="off"></label>
 <button class="go" id="startBtn" disabled>Start the lesson ➜</button></div></section>
+<section class="card gate" id="entryCard"><h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2><p id="entryIntro"></p><div id="entryQuiz"></div></section>
+<p class="lockmsg gate" id="lockNote">🔒 Finish the entry quiz to unlock the steps.</p>
 
-<section class="card target gate"><h2>🎯 Today's target</h2><p><b>By the end of this lesson</b> you can turn Figure 1 into 4 linked tables, set the right validation for every requirement, and prove it works with a test log.</p>
+<section class="card target gate"><h2>🎯 Today's target</h2><p><b>By the end of this lesson</b> you can turn Figure 1 into 4 linked tables, and set the right validation for every requirement. <b>Extension:</b> prove it works with a test log.</p>
 <div class="tiers"><div class="tier bronze"><h4>🥉 Bronze – everyone</h4>4 correct tables and relationships with 1 and ∞ (Steps 1–3).</div>
-<div class="tier silver"><h4>🥈 Silver – most</h4>All 6 validation requirements set and tested with normal, erroneous and extreme data (Steps 1–8).</div>
-<div class="tier gold"><h4>🥇 Gold – push yourself</h4>Everything, plus at least one Gold challenge at the bottom.</div></div>
-<h3>How to get there</h3><ol class="do"><li>Entry quiz: shows what you already know.</li><li>Follow Steps 1–8. Tick each one when done. Press <b>🙋 I'm stuck</b> if you need help: your teacher sees it.</li><li>Mark your work with the mark cards, then fix it.</li><li>Exit quiz: same skills, new business.</li></ol></section>
+<div class="tier silver"><h4>🥈 Silver – most</h4>All 6 validation requirements set and the data entered (Steps 1–6 + checkpoint).</div>
+<div class="tier gold"><h4>🥇 Gold – push yourself</h4>Everything, plus the test log (Step 7) or an extension at the bottom.</div></div>
+<h3>How to get there</h3><ol class="do"><li>Entry quiz: shows what you already know.</li><li>Follow the steps. Tick each one when done. Press <b>🙋 I'm stuck</b> if you need help: your teacher sees it.</li><li>Mark your work with the mark cards, then fix it.</li><li>Exit quiz: same skills, new business.</li></ol></section>
 
 <section class="card gate"><h2>⏱ Lesson plan (90 minutes)</h2><table class="time"><tr><th>Min</th><th>What you do</th></tr>
 <tr><td>0–8</td><td>Entry quiz</td></tr><tr><td>8–30</td><td>Activity 1: tables + relationships (Steps 1–3), then mark a partner's A1</td></tr>
-<tr><td>30–65</td><td>Activity 2: data types + validation + data (Steps 4–6)</td></tr><tr><td>65–80</td><td>Activity 4: test log (Step 7)</td></tr><tr><td>80–90</td><td>Self-marks + exit quiz</td></tr></table></section>
+<tr><td>30–70</td><td>Activity 2: validation + data (Steps 4–6), then a partner checks your A2</td></tr><tr><td>70–80</td><td>Checkpoint + self-marks. Finished early? Extension: test log (Step 7)</td></tr><tr><td>80–90</td><td>Exit quiz</td></tr></table></section>
 <section class="card gate"><h2>🚚 The scenario: Kingsmere Removals Ltd</h2>
 <p>The company moves furniture and boxes for customers. Each job is called a <b>move</b>.</p>
 <ul><li>Each move is overseen by a <b>team leader</b>.</li><li>Each move has a <b>planned move date</b> and a record of the <b>actual move date</b>.</li>
@@ -191,11 +194,11 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 <details><summary>Show Figure 1 (the data)</summary><div class='scroll'><table class='fig1'><tr><th>Move ID</th><th>Team Leader Surname</th><th>Move Type ID</th><th>Customer ID</th><th>Move Type</th><th>Planned Move Date</th><th>Actual Move Date</th><th>Customer First Name</th><th>Team Leader ID</th><th>Customer Mobile</th><th>Porters Needed</th><th>Customer Surname</th></tr><tr><td>1</td><td>Osei</td><td>1</td><td>1</td><td>House</td><td>05/03/2024</td><td>05/03/2024</td><td>Megan</td><td>1</td><td>07700 914201</td><td>3</td><td>Lyle</td></tr><tr><td>2</td><td>Hargreaves</td><td>2</td><td>2</td><td>Office</td><td>17/06/2024</td><td>24/06/2024</td><td>Arjun</td><td>2</td><td>07700 918334</td><td>5</td><td>Mehta</td></tr><tr><td>3</td><td>Osei</td><td>1</td><td>3</td><td>House</td><td>22/08/2024</td><td>22/08/2024</td><td>Fiona</td><td>1</td><td>07700 921557</td><td>2</td><td>Doyle</td></tr><tr><td>4</td><td>Kowalski</td><td>3</td><td>4</td><td>Storage</td><td>09/11/2024</td><td>15/11/2024</td><td>Tariq</td><td>3</td><td>07700 905672</td><td>2</td><td>Hussain</td></tr><tr><td>5</td><td>Osei</td><td>1</td><td>5</td><td>House</td><td>14/01/2025</td><td>21/01/2025</td><td>Grace</td><td>1</td><td>07700 930118</td><td>4</td><td>Nwosu</td></tr><tr><td>6</td><td>Byrne</td><td>1</td><td>1</td><td>House</td><td>20/01/2025</td><td>20/01/2025</td><td>Megan</td><td>4</td><td>07700 914201</td><td>3</td><td>Lyle</td></tr><tr><td>7</td><td>Rahman</td><td>2</td><td>6</td><td>Office</td><td>11/02/2025</td><td>11/02/2025</td><td>Liam</td><td>5</td><td>07700 912905</td><td>6</td><td>Carver</td></tr><tr><td>8</td><td>Osei</td><td>3</td><td>7</td><td>Storage</td><td>03/03/2025</td><td>03/03/2025</td><td>Sofia</td><td>1</td><td>07700 926441</td><td>2</td><td>Rossi</td></tr><tr><td>9</td><td>Hargreaves</td><td>1</td><td>2</td><td>House</td><td>18/04/2025</td><td>25/04/2025</td><td>Arjun</td><td>2</td><td>07700 918334</td><td>3</td><td>Mehta</td></tr><tr><td>10</td><td>Kowalski</td><td>1</td><td>8</td><td>House</td><td>26/04/2025</td><td>26/04/2025</td><td>Daniel</td><td>3</td><td>07700 908763</td><td>4</td><td>Okeke</td></tr><tr><td>11</td><td>Osei</td><td>1</td><td>3</td><td>House</td><td>08/05/2025</td><td>16/05/2025</td><td>Fiona</td><td>1</td><td>07700 921557</td><td>3</td><td>Doyle</td></tr><tr><td>12</td><td>Byrne</td><td>2</td><td>5</td><td>Office</td><td>30/05/2025</td><td>30/05/2025</td><td>Grace</td><td>4</td><td>07700 930118</td><td>4</td><td>Nwosu</td></tr></table></div></details></section>
 <section class="card gate"><h2>📂 Your files for today</h2><div class="res">
 <a href="partA/Kingsmere_PartA_Paper.pdf" target="_blank">📄 Kingsmere Removals – Part A paper (Figure 1 + all activities)</a>
-<a href="partA/PartA_Templates_and_Mark_Cards.pdf" target="_blank">🧾 Templates &amp; mark cards (test log, evaluation frame, mark cards)</a>
+<a href="partA/Mark_Card_A1_A2.pdf" target="_blank">✅ Mark card: Activities 1 and 2</a>
+<a href="partA/A4_Test_Log.pdf" target="_blank">🧪 Extension: Activity 4 test log</a>
 
 </div><p class="sync">Save your PDFs with the exam names: <code>activity1_…</code>, <code>activity2_…</code> and so on.</p></section>
-<section class="card gate" id="entryCard"><h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2><p id="entryIntro"></p><div id="entryQuiz"></div></section>
-<p class="lockmsg gate" id="lockNote">🔒 Finish the entry quiz to unlock the steps.</p>
+
 <section class="card step gate after-entry" data-step="1"><div class="step-head"><div class="num">1</div><div>
 <h2>Find the tables (on paper first) <span class='pill'>⏱ 8 min</span></h2><ol class="do"><li>Open Figure 1 above. <b>Circle every ID column.</b> How many are there?</li>
 <li>Each ID becomes a table: <code>tblTeamLeader</code>, <code>tblMoveType</code>, <code>tblCustomer</code>, <code>tblMove</code>.</li>
@@ -209,7 +212,7 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 <li>Drag each ID from its own table onto the same field in tblMove. Tick <b>Enforce Referential Integrity</b> → Create.</li>
 <li>Check: 3 lines, each with <b>1</b> and <b>∞</b>. Screenshot → save as <code>activity1_…</code> PDF.</li>
 <li>Swap with a partner. Mark it with the <b>Activity 1 mark card</b>. Write one strength and one fix.</li></ol>
-<div class="why"><b>Why?</b> The 1 and ∞ show the examiner you enforced data integrity. No 1/∞ = lost marks.</div></div></div><label class="check"><input type="checkbox"> My Activity 1 PDF is saved and marked by a partner</label></section><section class="card step gate after-entry" data-step="4"><div class="step-head"><div class="num">4</div><div>
+<div class="cp">✅ <b>Check point:</b> swap with a partner. Mark their Activity 1 with the <a href="partA/Mark_Card_A1_A2.pdf" target="_blank">mark card</a>. Fix one thing before you move on.</div><div class="why"><b>Why?</b> The 1 and ∞ show the examiner you enforced data integrity. No 1/∞ = lost marks.</div></div></div><label class="check"><input type="checkbox"> My Activity 1 PDF is saved and marked by a partner</label></section><section class="card step gate after-entry" data-step="4"><div class="step-head"><div class="num">4</div><div>
 <h2>Decode the 6 requirements <span class='pill'>⏱ 5 min</span></h2><p>Match each line in Activity 2 to the right check.</p><table class="decode"><tr><th>The paper says…</th><th>Check</th><th>Set it here</th></tr>
 <tr><td>surname is not present</td><td>Presence</td><td>Validation Rule <code>Is Not Null</code> + Validation Text</td></tr>
 <tr><td>mobile number not in the correct format</td><td>Format</td><td>Input Mask <code>00000 000000</code></td></tr>
@@ -220,19 +223,22 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 <li>Screenshot <b>design view of each table</b> (field names + data types).</li>
 <li>Take <b>one screenshot per check</b>, with the field name showing: presence · length · range · table lookup · format.</li>
 <li>Paste them into the activity2 template → save as <code>activity2_…</code> PDF.</li></ol>
-<div class="warn"><b>Datasheet view hides data types.</b> Use Design View for the structure screenshots.</div></div></div><label class="check"><input type="checkbox"> All 5 checks are set and my Activity 2 PDF is saved</label></section><section class="card step gate after-entry" data-step="6"><div class="step-head"><div class="num">6</div><div>
-<h2>Enter the data from Figure 1 <span class='pill'>⏱ 10 min</span></h2><ol class="do"><li>Fill <b>tblTeamLeader</b>, <b>tblMoveType</b> and <b>tblCustomer</b> first.</li><li>Then fill <b>tblMove</b>. (Why last? Its foreign keys must already exist.)</li></ol></div></div><label class="check"><input type="checkbox"> All 12 moves are in my database</label></section><section class="card step gate after-entry" data-step="7"><div class="step-head"><div class="num">7</div><div>
-<h2>Activity 4: test log <span class='pill'>⏱ 15 min</span></h2><ol class="do"><li>Open the <b>test log</b> in the Templates pack. The test data is already suggested.</li>
+<div class="warn"><b>Datasheet view hides data types.</b> Use Design View for the structure screenshots.</div><details class="hint"><summary>Stuck on a check? Hint 1: the range check</summary>Porters: Validation Rule <code>Between 2 And 6</code>. Validation Text: <i>Porters must be between 2 and 6.</i></details><details class="hint"><summary>Hint 2: mobile format</summary>Input Mask <code>00000 000000</code> (0 = a digit must go here). Keep the field as Short Text.</details><details class="hint"><summary>Hint 3: table lookup</summary>In tblMove, set MoveTypeID and CustomerID with the <b>Lookup Wizard</b>. Set <b>Limit To List = Yes</b>.</details><details class="hint"><summary>Hint 4: presence check</summary>Validation Rule <code>Is Not Null</code> + your own Validation Text. Required = Yes alone is not enough.</details></div></div><label class="check"><input type="checkbox"> All 5 checks are set and my Activity 2 PDF is saved</label></section><section class="card step gate after-entry" data-step="6"><div class="step-head"><div class="num">6</div><div>
+<h2>Enter the data from Figure 1 <span class='pill'>⏱ 10 min</span></h2><ol class="do"><li>Fill <b>tblTeamLeader</b>, <b>tblMoveType</b> and <b>tblCustomer</b> first.</li><li>Then fill <b>tblMove</b>. (Why last? Its foreign keys must already exist.)</li></ol><div class="cp">✅ <b>Check point:</b> swap with a partner. Mark their Activity 2 with the <a href="partA/Mark_Card_A1_A2.pdf" target="_blank">mark card</a>. Tell them one fix.</div></div></div><label class="check"><input type="checkbox"> All 12 moves are in my database</label></section><section class="card step gate after-entry" data-step="7"><div class="step-head"><div class="num">7</div><div>
+<h2>⭐ Extension: Activity 4 test log <span class='pill'>if you finish</span></h2><p>Finished Steps 1–6? Prove your validation works.</p><ol class="do"><li>Open the <a href="partA/A4_Test_Log.pdf" target="_blank"><b>test log</b></a>. The test data is already suggested.</li>
 <li>Type each test into your table. Screenshot the error message or the saved record.</li>
 <li><b>Expected result</b> = your Validation Text, <b>word for word</b>.</li>
-<li>Test both edges: porters <b>2 and 6 accepted</b>, <b>1 and 7 rejected</b>.</li></ol></div></div><label class="check"><input type="checkbox"> My test log is done and saved as activity4_… PDF</label></section><section class="card step gate after-entry" data-step="8"><div class="step-head"><div class="num">8</div><div>
-<h2>Checkpoint: show your evidence <span class='pill'>⏱ 3 min</span></h2><ol class="do"><li>Paste your Activity 1, 2 and 4 screenshots into your <b>evidence Google Doc</b> under today's objectives.</li>
+<li>Test both edges: porters <b>2 and 6 accepted</b>, <b>1 and 7 rejected</b>.</li></ol><div class="why"><b>Use 3 kinds of test data:</b> <b>normal</b> (should work, e.g. 4 porters) · <b>erroneous</b> (wrong, should be rejected, e.g. 9 or "abc") · <b>extreme</b> (on the edge: 2 and 6 accepted, 1 and 7 rejected).</div><p>Check it yourself with the <a href="partA/Mark_Card_A3_A4.pdf" target="_blank">Activity 4 mark card</a>.</p></div></div><label class="check"><input type="checkbox"> My test log is done and saved as activity4_… PDF</label></section><section class="card step gate after-entry" data-step="8"><div class="step-head"><div class="num">8</div><div>
+<h2>Checkpoint: show your evidence <span class='pill'>⏱ 3 min</span></h2><ol class="do"><li>Paste your Activity 1 and 2 screenshots (and 4 if you did it) into your <b>evidence Google Doc</b> under today's objectives.</li>
 <li>Type your marks into the boxes below (use the mark cards).</li></ol></div></div><label class="check"><input type="checkbox"> My evidence doc is updated and my marks are entered</label></section>
 <section class="card gate after-entry" style="border-left:6px solid #eab308"><h2>✍️ My marks today (from the mark cards)</h2>
 <p class="sync">Use the mark card. Be honest: your teacher compares these with your PDFs.</p><div class="marks"><label>Activity 1 <input type="number" min="0" max="8" data-mark="A1">/ 8</label><label>Activity 2 <input type="number" min="0" max="8" data-mark="A2">/ 8</label><label>Activity 4 <input type="number" min="0" max="6" data-mark="A4">/ 6</label></div></section>
-<section class="card gate after-entry" style="border-left:6px solid #eab308"><h2>🥇 Gold challenges</h2><div class="gold-list"><label><input type="checkbox" data-gold="1"><span>I can explain why <b>MoveTypeID</b> needs a table lookup but <b>PortersNeeded</b> needs a range check.</span></label>
+<section class="card gate after-entry" style="border-left:6px solid #eab308"><h2>🥇 Extensions and Gold challenges</h2><p class="sync">Finished early? Pick any. Tick each one you do.</p><div class="gold-list"><label><input type="checkbox" data-gold="1"><span>I can explain why <b>MoveTypeID</b> needs a table lookup but <b>PortersNeeded</b> needs a range check.</span></label>
 <label><input type="checkbox" data-gold="2"><span>I added an extra rule: the actual move date can't be before the planned date (a <b>table</b> validation rule), and tested it.</span></label>
-<label><input type="checkbox" data-gold="3"><span>I marked a partner's Activity 2 with the mark card and they agreed with my mark.</span></label></div><h3 style="margin-top:14px">✍️ Write your Gold answer</h3>
+<label><input type="checkbox" data-gold="3"><span>I marked a partner's Activity 2 with the mark card and they agreed with my mark.</span></label>
+<label><input type="checkbox" data-gold="4"><span>I added a <b>custom error message</b> to every validation rule, so a user knows exactly what to fix.</span></label>
+<label><input type="checkbox" data-gold="5"><span>I added a <b>Description</b> to every field in Design View, so someone else could use my tables.</span></label>
+<label><input type="checkbox" data-gold="6"><span>I wrote 3 sentences for Activity 5: one requirement, how my design meets it, and one limitation.</span></label></div><h3 style="margin-top:14px">✍️ Write your Gold answer</h3>
 <p class="sync">Explain what you did and why, using the right Access words. Your teacher reads this.</p>
 <textarea id="stretchText" rows="4" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="e.g. MoveTypeID needs a table lookup because… PortersNeeded needs a range check because…"></textarea>
 <button class="go" type="button" id="stretchSave" style="margin-top:8px">Save my answer</button> <span class="sync" id="stretchMsg"></span></section>
@@ -252,6 +258,8 @@ input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid 
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwcEl-th4Zhh6vDKO51fke-X4nTdj-zVd49UeA-IYNKLWRMxH3zoeRJ2mU720XOQXcF/exec';
 const LESSON = 'PA1';
 const BRONZE = [1,2,3];
+const SILVER = [1,2,3,4,5,6,8];
+const EXT = [7];
 /* ============================ */
 const KEY='u2-pa1-kingsmere-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
@@ -386,9 +394,9 @@ steps.forEach(s=>{
 });
 document.querySelectorAll('[data-gold]').forEach(cb=>cb.addEventListener('change',()=>{S.gold[cb.dataset.gold]=cb.checked;save();render();sendProgress();}));
 function tier(){const d=n=>!!S.steps[n];
-  const all=steps.map(s=>s.dataset.step).every(d), bronze=BRONZE.every(d);
+  const silver=SILVER.every(d), bronze=BRONZE.every(d);
   const g=Object.values(S.gold||{}).filter(Boolean).length;
-  return all&&g>=1?'Gold':all?'Silver':bronze?'Bronze':'Working';}
+  return silver&&(g>=1||EXT.some(d))?'Gold':silver?'Silver':bronze?'Bronze':'Working';}
 
 function render(){
   const en=!!S.entry, ex=!!S.exit;
