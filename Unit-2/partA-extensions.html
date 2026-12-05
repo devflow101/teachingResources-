@@ -36,7 +36,7 @@ code{background:#f3f4f6;padding:1px 5px;border-radius:4px}.think{background:#fef
 <details><summary>What a strong answer mentions</summary>Her number is stored twice (moves 1 and 6). Changing it means updating every row; miss one and the data disagrees (an <b>update anomaly</b>). Storing it once in tblCustomer fixes this.</details></div>
 </section>
 
-<section class="card"><h2>🧪 Activity 4: testing</h2>
+<section class="card"><h2>🧪 Activity 4: testing</h2><p>Stuck on test data? Use the <a href="partA/Activity4_Test_Data_Guide.pdf" target="_blank">test data guide</a>.</p>
 <div class="task"><label><input type="checkbox" data-t="t1"><span>Test the boundaries of every rule <span class="lvl l1">⭐</span></span></label>
 <p>For each validation rule, add one <b>normal</b>, one <b>erroneous</b> and one <b>extreme</b> test to your log.</p></div>
 <div class="task"><label><input type="checkbox" data-t="t2"><span>Test the relationships <span class="lvl l2">⭐⭐</span></span></label>
@@ -63,7 +63,7 @@ code{background:#f3f4f6;padding:1px 5px;border-radius:4px}.think{background:#fef
 <details><summary>Hint</summary>In the query, make a column <code>Late: IIf([ActualMoveDate]&gt;[PlannedMoveDate],1,0)</code>. In the group footer: <code>=Sum([Late])/Count([MoveID])</code>, Format = Percent. Hargreaves should be 100%.</details></div>
 </section>
 
-<section class="card"><h2>✍️ Activity 5: evaluation</h2>
+<section class="card"><h2>✍️ Activity 5: evaluation</h2><p>First read <a href="partA/Activity5_How_To_Evaluate.pdf" target="_blank">How to write your evaluation</a>.</p>
 <div class="task"><label><input type="checkbox" data-t="e1"><span>Mark a weak answer, then fix it <span class="lvl l2">⭐⭐</span></span></label>
 <p>This answer would get a low mark. Use the <a href="partA/Mark_Card_A5.pdf" target="_blank">Activity 5 mark card</a> to give it a band, then rewrite it to reach the top band.</p>
 <div class="think">"My database is good because it has 4 tables and validation. The validation stops wrong data. It meets the requirements. Normalisation removes redundancy."</div>
