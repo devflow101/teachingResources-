@@ -587,6 +587,7 @@ function bylWrite_(sh, head, groups, widths) {
   });
   (widths || []).forEach(function (w, i) { if (w) sh.setColumnWidth(i + 1, w); });
   sh.getRange(2, 1, Math.max(1, out.length - 1), head.length).setWrap(true).setVerticalAlignment('top');
+  dividers.forEach(function (rn) { sh.getRange(rn, 1, 1, head.length).setWrap(false); });
 }
 function bylGroups_(rows, keyFn, labelFn, sortFn) {
   const map = {};
@@ -630,7 +631,7 @@ function buildResultsByLesson_(ss) {
   const bgs = vals.map(function (r, i) {
     if (i === 0) return ['#1e3a8a'];
     if (String(r[0]).indexOf('▬▬') === 0) return ['#1f3a5f'];
-    const p = parseInt(r[6], 10);
+    const p = typeof r[6] === 'number' ? r[6] * 100 : parseInt(r[6], 10);
     return [isNaN(p) ? null : p < 60 ? '#f4c7c3' : p < 80 ? '#fce8b2' : '#b7e1cd'];
   });
   sh.getRange(1, 7, n, 1).setBackgrounds(bgs).setHorizontalAlignment('center');
