@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 Part A · Extension tasks · Oakridge Kitchen Fitters</title>
+<style>
+:root{--green:#047857;--line:#e5e7eb}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f7f9;color:#111827}
+header{background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;padding:22px 20px}
+header h1{margin:0;font-size:24px;max-width:900px;margin:0 auto}header p{max-width:900px;margin:6px auto 0;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.card h2{margin:0 0 6px;font-size:19px}.lvl{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.l1{background:#e0f2fe;color:#075985}.l2{background:#fef3c7;color:#92400e}.l3{background:#ede9fe;color:#5b21b6}
+.task{border-top:1px solid var(--line);padding:10px 0}.task:first-of-type{border-top:0}
+.task label{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}.task input{margin-top:5px;transform:scale(1.2)}
+.task p{margin:4px 0 4px 28px}details{margin:4px 0 0 28px}summary{cursor:pointer;color:#b45309;font-weight:600}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px}.think{background:#fef9c3;border-radius:8px;padding:8px 12px;margin:6px 0 0 28px}
+.count{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;font-weight:600;z-index:2}
+</style></head><body>
+<header><h1>🚀 Extension tasks: Oakridge Kitchen Fitters</h1><p>For when you've finished the lesson steps. Pick tasks from your activity. The ⭐⭐⭐ ones are the hardest: real exam stretch.</p></header>
+<div class="count"><main style="padding:0">✅ Tasks done: <span id="n">0</span> · Tell your teacher which ones you finished.</main></div>
+<main>
+
+<section class="card"><h2>🧱 Activities 1–2: tables and validation</h2>
+<div class="task"><label><input type="checkbox" data-t="b1"><span>Add a table rule <span class="lvl l1">⭐</span></span></label>
+<p>Stop anyone typing an actual start date that is <b>before</b> the planned date. (Hint: this is a <b>table</b> validation rule, in the Property Sheet of tblJob, not a field rule.)</p>
+<details><summary>Check yours</summary><code>[ActualStartDate]&gt;=[PlannedStartDate] Or [ActualStartDate] Is Null</code>. Why "Is Null"? A job that hasn't happened yet has no actual date.</details></div>
+<div class="task"><label><input type="checkbox" data-t="b2"><span>Write error messages a real user understands <span class="lvl l1">⭐</span></span></label>
+<p>Rewrite every Validation Text so it says <b>what went wrong</b> and <b>what to type instead</b>.</p>
+<details><summary>Example</summary>Weak: <i>Invalid.</i> Strong: <i>Fitters must be a whole number from 1 to 4. Please re-enter.</i></details></div>
+<div class="task"><label><input type="checkbox" data-t="b3"><span>The business grows: which fitters worked on which job? <span class="lvl l3">⭐⭐⭐</span></span></label>
+<p>Oakridge now wants to record every fitter who works on a job, and the <b>hours</b> each fitter worked on that job. One job has many fitters. One fitter works on many jobs. Add the tables, keys and relationships.</p>
+<div class="think">🧠 Where does HoursWorked belong? It isn't about the fitter alone, and it isn't about the job alone…</div>
+<details><summary>Clue 1</summary>Many-to-many can't be linked directly. You need a <b>link table</b> in the middle.</details>
+<details><summary>Clue 2</summary>The link table's primary key is <b>two fields together</b> (a composite key). In Design View, select both rows, then click Primary Key.</details>
+<details><summary>Check yours</summary><code>tblFitter</code> (FitterID 🔑, FitterName) and <code>tblJobFitter</code> (JobID 🔑, FitterID 🔑, HoursWorked). Two one-to-many links: tblJob → tblJobFitter and tblFitter → tblJobFitter. HoursWorked goes in the link table because it belongs to one fitter on one job.</details></div>
+<div class="task"><label><input type="checkbox" data-t="b4"><span>Break the rules on purpose <span class="lvl l3">⭐⭐⭐</span></span></label>
+<p>Imagine the customer's mobile was stored in tblJob instead. Write 3 sentences: what goes wrong when Chloe Barnes changes her number?</p>
+<details><summary>What a strong answer mentions</summary>Her number is stored twice (jobs 1 and 6). Changing it means updating every row; miss one and the data disagrees (an <b>update anomaly</b>). Storing it once in tblCustomer fixes this.</details></div>
+</section>
+
+<section class="card"><h2>🧪 Activity 4: testing</h2><p>Stuck on test data? Use the <a href="partA/Oakridge_Activity4_How_To_Test.pdf" target="_blank">test data guide</a>.</p>
+<div class="task"><label><input type="checkbox" data-t="t1"><span>Test the boundaries of every rule <span class="lvl l1">⭐</span></span></label>
+<p>For each validation rule, add one <b>normal</b>, one <b>erroneous</b> and one <b>extreme</b> test to your log.</p></div>
+<div class="task"><label><input type="checkbox" data-t="t2"><span>Test the relationships <span class="lvl l2">⭐⭐</span></span></label>
+<p>Try to add a job for <b>CustomerID 99</b> (doesn't exist). Then try to delete customer 1 (she has jobs). Screenshot both messages. Which setting caused them?</p>
+<details><summary>Check yours</summary>Both are blocked by <b>Enforce Referential Integrity</b>. That's evidence your relationships protect the data.</details></div>
+<div class="task"><label><input type="checkbox" data-t="t3"><span>Find a gap in your own validation <span class="lvl l3">⭐⭐⭐</span></span></label>
+<p>Find data your rules <b>accept</b> but shouldn't (e.g. a mobile like <code>00000 000000</code>). Write it in your log as a limitation, with a better rule.</p>
+<details><summary>Example</summary>An input mask of <code>00000 000000</code> lets <code>12345 678901</code> through. Better: <code>Like "07### ######"</code> so it must start with 07.</details></div>
+</section>
+
+<section class="card"><h2>🔎 Activity 3: queries and reports</h2>
+<p>Use the <a href="partA/Oakridge_Activity3_Work_It_Out.pdf" target="_blank">Work-it-out booklet</a> stretch questions S1–S4 first. Then try these. Predict the number of rows from Figure 1 <b>before</b> you run each one.</p>
+<div class="task"><label><input type="checkbox" data-t="q1"><span>Ask the user <span class="lvl l1">⭐</span></span></label>
+<p>Make query (a) work for <b>any</b> supervisor: Access asks for the surname when it runs.</p>
+<details><summary>Check yours</summary>Criteria under SupervisorSurname: <code>[Enter supervisor surname]</code>. This is a <b>parameter query</b>.</details></div>
+<div class="task"><label><input type="checkbox" data-t="q2"><span>How late? <span class="lvl l2">⭐⭐</span></span></label>
+<p>Show each late job with a new column for the number of days late, worst first.</p>
+<details><summary>Check yours</summary><code>Days Late: [ActualStartDate]-[PlannedStartDate]</code>, criteria <code>&gt;0</code>, sort Descending. Top row: job 11, 8 days.</details></div>
+<div class="task"><label><input type="checkbox" data-t="q3"><span>Busiest year per supervisor <span class="lvl l2">⭐⭐</span></span></label>
+<p>Count the jobs for each supervisor in each year (one row per leader per year).</p>
+<details><summary>Check yours</summary>Σ Totals: SupervisorSurname Group By · <code>Job Year: Year([PlannedStartDate])</code> Group By · JobID <b>Count</b>.</details></div>
+<div class="task"><label><input type="checkbox" data-t="q5"><span>Big job or small job? <span class="lvl l1">⭐</span></span></label>
+<p>Show every job with a new column <b>Job Size</b>: <b>Big</b> if it needs 3 or more fitters, otherwise <b>Small</b>.</p>
+<details><summary>Check yours</summary><code>Job Size: IIf([FittersNeeded]&gt;=3,"Big","Small")</code>. 12 rows, 6 of them Big.</details></div>
+<div class="task"><label><input type="checkbox" data-t="q6"><span>Late or on time? <span class="lvl l2">⭐⭐</span></span></label>
+<p>Show every job with a <b>Status</b> column saying <b>Late</b> or <b>On time</b>, then sort so the late ones are at the top.</p>
+<details><summary>Check yours</summary><code>Status: IIf([ActualStartDate]&gt;[PlannedStartDate],"Late","On time")</code>, sort <b>Ascending</b> on Status (L comes before O, so the Late rows go first). 5 Late: jobs 2, 4, 5, 9, 11.</details></div>
+<div class="task"><label><input type="checkbox" data-t="q4"><span>Improve the report <span class="lvl l3">⭐⭐⭐</span></span></label>
+<p>Add a <b>% of jobs late</b> for each supervisor to your report. You will need every job, not just the late ones.</p>
+<details><summary>Hint</summary>In the query, make a column <code>Late: IIf([ActualStartDate]&gt;[PlannedStartDate],1,0)</code>. In the group footer: <code>=Sum([Late])/Count([JobID])</code>, Format = Percent. Lindqvist should be 100%.</details></div>
+</section>
+
+<section class="card"><h2>✍️ Activity 5: evaluation</h2><p>First read <a href="partA/Oakridge_Activity5_How_To_Evaluate.pdf" target="_blank">How to write your evaluation</a>.</p>
+<div class="task"><label><input type="checkbox" data-t="e1"><span>Mark a weak answer, then fix it <span class="lvl l2">⭐⭐</span></span></label>
+<p>This answer would get a low mark. Use the <a href="partA/Oakridge_Mark_Card_A5.pdf" target="_blank">Activity 5 mark card</a> to give it a band, then rewrite it to reach the top band.</p>
+<div class="think">"My database is good because it has 4 tables and validation. The validation stops wrong data. It meets the requirements. Normalisation removes redundancy."</div>
+<details><summary>What's missing</summary>No field names from <b>this</b> database, no "how well", no limitation and no improvement. The last sentence is general theory, which gets no marks.</details></div>
+<div class="task"><label><input type="checkbox" data-t="e2"><span>Write a final judgement <span class="lvl l3">⭐⭐⭐</span></span></label>
+<p>Finish your evaluation with 2–3 sentences: <b>overall, how well</b> does your design meet Oakridge's needs? Name the <b>biggest weakness</b> and say why it matters to the business.</p></div>
+</section>
+</main>
+<script>
+const K='u2-pa-ext-oakridge-v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+const box=[...document.querySelectorAll('[data-t]')];
+function paint(){box.forEach(b=>b.checked=!!S[b.dataset.t]);document.getElementById('n').textContent=box.filter(b=>b.checked).length+' / '+box.length;}
+box.forEach(b=>b.onchange=()=>{S[b.dataset.t]=b.checked;try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}paint();});
+paint();
+</script></body></html>

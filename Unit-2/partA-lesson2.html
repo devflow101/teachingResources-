@@ -392,9 +392,14 @@ function drawQuiz(kind){
 }
 function feedbackHTML(kind){
   const R=API[kind],X=S[kind];
-  let h='<p class="lockmsg">You scored '+X.score+'/'+X.total+'. Read why for any ❌.</p>';
-  R.questions.forEach((q,i)=>{const f=X.feedback[i];
-    h+='<div class="q"><p>'+(i+1)+'. '+esc(q.ask)+'</p><div class="fb">'+(f.right?'✅ <b>Correct.</b> ':'❌ <b>Answer: '+esc(f.answer)+'.</b> ')+esc(f.why)+'</div></div>';});
+  let h='<p class="lockmsg">You scored '+X.score+'/'+X.total+'. For any ❌, read the question again, then read why.</p>';
+  R.questions.forEach((q,i)=>{const f=X.feedback[i]||{};
+    const mine=(X.answers&&X.answers[i]!=null&&q.options[X.answers[i]]!=null)?q.options[X.answers[i]]:'';
+    h+='<div class="q"><div class="qtop"><span class="topic">'+esc(q.topic)+'</span></div>'+
+      (q.says?'<div class="says">'+esc(q.says)+'</div>':'')+
+      '<p>'+(i+1)+'. '+esc(q.ask)+'</p><div class="fb">'+
+      (f.right?'✅ <b>Correct:</b> '+esc(mine):'❌ <b>You chose:</b> '+esc(mine||'(no answer)')+'<br>✅ <b>Right answer:</b> '+esc(f.answer||''))+
+      '<br>💡 '+esc(f.why||'')+'</div></div>';});
   return h;
 }
 
