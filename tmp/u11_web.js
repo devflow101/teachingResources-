@@ -488,7 +488,9 @@ function webQuiz11_(ss, d) {
   }).filter(function (x) { return x; }).join(',') || 'none') : '');
   row.push('web page');
   ss.getSheetByName('Results').appendRow(row);
-  // Tabs are redrawn by the 1-minute timer (refreshTimed), so students get their score straight away.
+  // Tabs are redrawn by the 1-minute timer (refreshTimed) once setupRefreshTimer has been run;
+  // until then they are redrawn here, as before.
+  if (PropertiesService.getScriptProperties().getProperty('timerOn') !== 'yes') refreshAllNow_(ss);
   return {
     ok: true, score: score, total: marks.length,
     feedback: r.questions.map(function (qq, i) {
@@ -673,5 +675,6 @@ function refreshTimed() {
 function setupRefreshTimer() {
   const has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'refreshTimed'; });
   if (!has) ScriptApp.newTrigger('refreshTimed').timeBased().everyMinutes(1).create();
+  PropertiesService.getScriptProperties().setProperty('timerOn', 'yes');
   refreshAllNow_(ss_());
 }
