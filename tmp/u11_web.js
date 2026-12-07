@@ -488,9 +488,7 @@ function webQuiz11_(ss, d) {
   }).filter(function (x) { return x; }).join(',') || 'none') : '');
   row.push('web page');
   ss.getSheetByName('Results').appendRow(row);
-  refreshByLesson_(ss, true);
-  try { refreshDashboard(); } catch (err) { Logger.log(err); }
-  try { if (typeof refreshCampusTabs === 'function') refreshCampusTabs(); } catch (err) { Logger.log(err); }
+  // Tabs are redrawn by the 1-minute timer (refreshTimed), so students get their score straight away.
   return {
     ok: true, score: score, total: marks.length,
     feedback: r.questions.map(function (qq, i) {
@@ -539,13 +537,17 @@ function webSelfTest() {
 
 /* One-off clean-up: removes test rows (names starting "ZZ TEST") from Web Progress. */
 function deleteTestRows() {
-  const sh = ss_().getSheetByName('Web Progress');
-  const v = sh.getDataRange().getValues();
+  const ss = ss_();
   let n = 0;
-  for (let i = v.length - 1; i >= 1; i--) {
-    if (String(v[i][1]).indexOf('ZZ TEST') === 0) { sh.deleteRow(i + 1); n++; }
-  }
+  [['Web Progress', 1], ['Results', 4]].forEach(function (t) {
+    const sh = ss.getSheetByName(t[0]);
+    const v = sh.getDataRange().getValues();
+    for (let i = v.length - 1; i >= 1; i--) {
+      if (String(v[i][t[1]]).indexOf('ZZ TEST') === 0) { sh.deleteRow(i + 1); n++; }
+    }
+  });
   Logger.log('Deleted ' + n + ' test row(s)');
+  refreshAllNow_(ss);
 }
 
 /* ================= BY-LESSON VIEWS (added 7 Dec 2026) =================
@@ -651,4 +653,25 @@ function tidyOnce() {
   sh.getRange(1, 1, sh.getLastRow(), WEB_PROGRESS_HEADERS.length).createFilter();
   refreshByLesson_(ss, true);
   Logger.log('Removed ' + n + ' stray rows; filter added; by-lesson tabs built.');
+}
+
+
+/* ---- Redraw the summary tabs once a minute instead of on every submission (7 Dec 2026).
+ * Keeps quiz submissions fast when the whole class submits at once.
+ * Run  setupRefreshTimer  ONCE from the editor. ---- */
+function refreshAllNow_(ss) {
+  refreshByLesson_(ss, true);
+  try { refreshDashboard(); } catch (err) { Logger.log(err); }
+  try { if (typeof refreshCampusTabs === 'function') refreshCampusTabs(); } catch (err) { Logger.log(err); }
+  PropertiesService.getScriptProperties().setProperty('lastRefreshRows', String(ss.getSheetByName('Results').getLastRow()));
+}
+function refreshTimed() {
+  const ss = ss_();
+  const n = String(ss.getSheetByName('Results').getLastRow());
+  if (n !== PropertiesService.getScriptProperties().getProperty('lastRefreshRows')) refreshAllNow_(ss);
+}
+function setupRefreshTimer() {
+  const has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'refreshTimed'; });
+  if (!has) ScriptApp.newTrigger('refreshTimed').timeBased().everyMinutes(1).create();
+  refreshAllNow_(ss_());
 }
