@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 11 – Exam Activity Stations 3</title>
+<style>
+<style>
+:root{
+  --green:#1F7A4D; --green-d:#14583A; --green-l:#E8F5EE;
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#f6f7f9;
+  --yellow:#FFF9DB; --orange:#FFE3C2; --amber:#B45309; --red:#B91C1C; --blue:#1d4ed8;
+  --xl:#217346;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+header{background:var(--green);color:#fff;padding:28px 20px 22px}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:30px}
+header p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:99px;font-size:13px;margin-bottom:10px}
+.progress{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}
+.progress .wrap{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:12px;background:#e7ebf0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.progress b{font-size:14px;white-space:nowrap}
+main{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h2{margin:0 0 10px;font-size:22px}
+h3{margin:18px 0 6px;font-size:18px}
+.target{border-left:6px solid var(--green)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.tier{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.tier h4{margin:0 0 4px}
+.bronze{background:#fbf1e8}.silver{background:#f1f3f6}.gold{background:#fff7d6}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.word{background:var(--green-l);border-radius:10px;padding:10px 12px}
+.word b{display:block;color:var(--green-d)}
+.big-idea{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.box{border:2px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;background:#fff;min-width:150px}
+.box.y{background:var(--yellow)}.box.o{background:var(--orange)}.box.g{background:var(--green-l)}
+.arrow{font-size:26px;color:var(--muted)}
+/* steps */
+.step{position:relative;border-left:6px solid var(--line);transition:border-color .2s}
+.step.done{border-left-color:var(--green)}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
+.step.done .num{background:#9ca3af}
+.step-head h2{margin-top:6px}
+ol.do{padding-left:22px;margin:8px 0}
+ol.do li{margin:6px 0}
+kbd{background:#f1f3f6;border:1px solid #c9cfd8;border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.9em}
+code{background:#f1f3f6;padding:1px 6px;border-radius:5px;font-size:.95em}
+.why{background:#eef4ff;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.why b{color:var(--blue)}
+.warn{background:#fdecec;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.warn b{color:var(--red)}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--green-l);cursor:pointer;font-weight:600;user-select:none}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+details{margin-top:10px;border:1px dashed #c9cfd8;border-radius:10px;padding:8px 12px;background:#fcfcfd}
+summary{cursor:pointer;font-weight:600;color:var(--amber)}
+/* excel mockups */
+.xl{border:1px solid #c8c8c8;border-radius:8px;overflow:hidden;margin:12px 0;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.xl .tabs{display:flex;background:var(--xl);color:#fff;font-size:13px}
+.xl .tabs span{padding:6px 12px}
+.xl .tabs span.on{background:#fff;color:var(--xl);font-weight:700}
+.xl .ribbon{display:flex;gap:6px;padding:8px;background:#f3f3f3;border-bottom:1px solid #ddd;flex-wrap:wrap;align-items:flex-start}
+.btn{border:1px solid #ccc;background:#fff;border-radius:4px;padding:6px 10px;font-size:13px}
+.hl{outline:3px solid #f59e0b;outline-offset:2px;border-radius:4px;position:relative;background:#fff7e0}
+.menu{border:1px solid #bbb;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);width:200px;font-size:13px}
+.menu div{padding:5px 12px}
+.menu div.hl{outline:none;background:#fde68a;font-weight:700}
+.menu hr{border:none;border-top:1px solid #eee;margin:2px 0}
+.grid{border-collapse:collapse;width:100%;font-size:13px}
+.grid td,.grid th{border:1px solid #d4d4d4;padding:4px 8px;height:26px;white-space:nowrap}
+.grid th{background:#efefef;font-weight:400;color:#555;width:34px;text-align:center}
+.grid th.colh{width:auto}
+.grid .hd{background:var(--green);color:#fff;font-weight:700}
+.grid .y{background:var(--yellow)}.grid .o{background:var(--orange)}.grid .g{background:#ededed}
+.grid .new{background:#dcfce7;font-weight:600}
+.grid .sel{outline:2px solid var(--xl);outline-offset:-2px}
+.sheets{display:flex;gap:2px;background:#f3f3f3;border-top:1px solid #ddd;padding:4px 8px;font-size:12px}
+.sheets span{padding:3px 12px;border-radius:3px}
+.sheets span.on{background:#fff;color:var(--xl);font-weight:700;border-bottom:2px solid var(--xl)}
+.dialog{max-width:380px;border:1px solid #999;border-radius:6px;background:#fff;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.15);font-size:14px}
+.dialog .t{background:#f3f3f3;padding:6px 12px;border-bottom:1px solid #ddd;font-weight:600}
+.dialog .b{padding:12px}
+.field{border:1px solid #888;padding:4px 8px;margin:4px 0 10px;border-radius:3px}
+.dialog .ok{display:flex;justify-content:flex-end;gap:8px}
+.status{display:flex;justify-content:space-between;align-items:center;background:#f3f3f3;border-top:1px solid #ddd;padding:4px 10px;font-size:12px;color:#444}
+.stopsq{display:inline-block;width:12px;height:12px;border:2px solid #444;vertical-align:middle;margin-left:6px}
+.pastebox{display:inline-flex;gap:6px;margin-top:6px}
+.pastebox span{border:1px solid #bbb;width:34px;height:30px;display:grid;place-items:center;font-size:12px;border-radius:3px;background:#fff}
+.pastebox span.hl{background:#fde68a;font-weight:700}
+.shape{display:inline-block;background:#2563eb;color:#fff;font-weight:700;padding:10px 22px;border-radius:12px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+table.test{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+table.test td,table.test th{border:1px solid var(--line);padding:8px;text-align:left}
+table.test th{background:var(--green-l)}
+/* quiz */
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:16px;cursor:pointer}
+.q button:hover{background:#f6f7f9}
+.q button.right{background:#dcfce7;border-color:#16a34a}
+.q button.wrong{background:#fee2e2;border-color:#dc2626}
+.fb{font-size:15px;margin-top:6px}
+.score{font-size:20px;font-weight:700;color:var(--green-d)}
+.reset{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
+
+.gate{display:none}
+body.started .gate{display:block}
+body:not(.entry-locked) #lockNote{display:none}
+body.started #startCard{display:none}
+body.entry-locked .after-entry{display:none !important}
+.lockmsg{background:#fff7d6;border-radius:10px;padding:10px 14px;font-weight:600}
+input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid #cfd5de;border-radius:8px;width:100%;margin:4px 0 12px}
+.go{background:var(--green);color:#fff;border:none;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+.go:disabled{background:#9ca3af;cursor:not-allowed}
+.who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.stuck{margin-top:8px;background:#fff;border:1px solid #f59e0b;color:#92400e;border-radius:8px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.stuck.on{background:#f59e0b;color:#fff;font-weight:700}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:14px;background:#e7ebf0}
+.badge.bronze{background:#f3d9c2}.badge.silver{background:#e5e7eb}.badge.gold{background:#fde68a}
+.sync{font-size:12px;color:var(--muted)}
+.gold-list label{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.gold-list input{width:20px;height:20px;margin-top:4px;accent-color:#ca8a04}
+.conf{display:flex;gap:8px;margin:6px 0 14px}
+.conf button{flex:1;padding:10px 0;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:20px;cursor:pointer}
+.conf button.on{background:var(--green-l);border-color:var(--green)}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.result div{background:var(--green-l);border-radius:10px;padding:12px;text-align:center}
+.result b{display:block;font-size:26px;color:var(--green-d)}
+.routine{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.routine span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+.routine span.done{background:#fff;color:var(--green-d);font-weight:700}
+/* Unit 11 theme + extras */
+:root{--green:#1F3A5F;--green-d:#14283F;--green-l:#E6EEF8}
+.bands{display:grid;gap:10px;margin:10px 0}
+.band{border-radius:12px;padding:14px 16px;font-size:17px;border:2px solid}
+.band h4{margin:0 0 4px;font-size:19px;letter-spacing:.5px}
+.band.top{background:#dcfce7;border-color:#16a34a}.band.top h4{color:#166534}
+.band.mid{background:#fef3c7;border-color:#d97706}.band.mid h4{color:#92400e}
+.band.low{background:#fee2e2;border-color:#dc2626}.band.low h4{color:#991b1b}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.roles label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#fafbfc}
+.roles input{width:20px;height:20px;margin-top:3px;accent-color:var(--green)}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.topic{font-size:13px;font-weight:700;background:var(--green-l);color:var(--green-d);padding:2px 10px;border-radius:99px}
+.say{background:none;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font:inherit;font-size:14px;cursor:pointer}
+.says{background:#fff9db;border-left:4px solid #eab308;border-radius:8px;padding:8px 12px;margin:4px 0 10px;font-size:16px}
+.q .opts button.picked{background:#dbeafe;font-weight:700;border-color:#1d4ed8}
+.chal{display:none;background:#fff7d6;border-radius:10px;padding:10px 14px;margin:8px 0}.chal.on{display:block}
+</style>
+</head>
+<body class="entry-locked">
+
+<header><div class="wrap">
+  <span class="tag">Unit 11 · Cyber Security and Incident Management · Level 3</span>
+  <h1>Exam Activity Stations 3</h1>
+  <p>Today your group practises <b>one exam activity</b> on Miro. Theme: <b>When people are the weak point</b>. All five cases today are based on real attacks where criminals tricked people, not computers. This page holds your quizzes, your steps and your progress. Keep it open all lesson.</p>
+  <div class="routine"><span data-r="entry">1 · Entry quiz</span><span data-r="steps">2 · Miro group task</span><span data-r="exit">3 · Exit quiz</span></div>
+</div></header>
+
+<div class="progress gate"><div class="wrap">
+  <b>Progress</b><div class="bar"><i id="barFill"></i></div><b id="barText">0 / 4 steps</b>
+  <span class="badge" id="tierBadge">Working…</span>
+</div>
+<div class="wrap who" style="max-width:900px;margin:6px auto 0"><span id="who"></span><span class="sync" id="sync"></span></div>
+</div>
+
+<main>
+
+<section class="card" id="startCard">
+  <h2>👋 Start here</h2>
+  <p id="loadMsg">Loading your class list…</p>
+  <div id="startForm" style="display:none">
+    <label><b>Your campus</b><select id="sGroup"><option value="">Choose…</option></select></label>
+    <label><b>Your name</b><select id="sName" disabled><option value="">Choose your campus first</option></select></label>
+    <label id="typedWrap" style="display:none"><b>Type your full name</b><input type="text" id="sTyped" placeholder="First name and surname" autocomplete="off"></label>
+    <button class="go" id="startBtn" disabled>Start the lesson ➜</button>
+  </div>
+</section>
+
+<section class="card gate" id="entryCard">
+  <h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2>
+  <p id="entryIntro"></p>
+  <div id="entryQuiz"></div>
+</section>
+
+<p class="lockmsg gate" id="lockNote">🔒 Finish the entry quiz to unlock the rest of the lesson.</p>
+
+<section class="card target gate after-entry">
+  <h2>🎯 Today's target</h2>
+  <p><b>By the end of this lesson</b> you can take a detail from a scenario and turn it into a <b>full chain of reasoning</b>, then <b>check</b> someone else's answer against the band ladder.</p>
+  <div class="tiers">
+    <div class="tier bronze"><h4>🥉 Bronze – everyone</h4>Your big sticky on Miro is filled in. It starts with a detail from the scenario.</div>
+    <div class="tier silver"><h4>🥈 Silver – most</h4>You checked both teammates' stickies with your question and left a useful grey note. You fixed your own sticky.</div>
+    <div class="tier gold"><h4>🥇 Gold – push yourself</h4>You answer your group's <b>challenge</b> and rewrite one sticky so it reaches the <b>top band</b>, using an exact scenario detail.</div>
+  </div>
+  <h3>How to get there</h3>
+  <ol class="do">
+    <li>Do the entry quiz. It shows what you already know.</li>
+    <li>Watch the example your teacher shows.</li>
+    <li>Follow steps 1–4 below with your group on Miro: <b>Write → Check → Agree</b>.</li>
+    <li>Do the exit quiz. It uses a <b>new</b> scenario, so it shows what <b>you</b> learned.</li>
+  </ol>
+</section>
+
+<section class="card gate after-entry" style="border-left:6px solid #dc2626">
+  <h2>⚠️ Top 3 mistakes to avoid today</h2>
+  <ol class="do"><li><b>Writing about safe details.</b> Some details are already protected (card machines, CCTV, firewall). Writing about them wastes marks. Ask: &quot;Is this really a weakness?&quot;</li><li><b>&quot;Hackers could get in&quot;.</b> Too general. Name the exact detail: &quot;staff numbers are printed on name badges&quot;.</li><li><b>Ticking all steps at the end.</b> Tick each step when its timer ends. Your teacher sees your progress live.</li></ol>
+</section>
+
+<section class="card gate after-entry" style="border-left:6px solid #7c3aed">
+  <h2>🏆 What gets the marks (the band ladder)</h2>
+  <div class="bands">
+    <div class="band top"><h4>TOP band</h4>Every point uses a <b>specific detail</b> from the scenario, gives a <b>clear chain of reasoning</b> and a <b>justified</b> judgement (risk, cost, impact).</div>
+    <div class="band mid"><h4>MIDDLE band</h4>Points are relevant and <b>mostly linked</b> to the scenario, but some reasons are short or general.</div>
+    <div class="band low"><h4>LOW band</h4>A <b>list</b> of threats or tools. Little or no link to the scenario. No reasons.</div>
+  </div>
+  <div class="why"><b>The chain:</b> “Because the scenario says <i>[detail]</i>, a <i>[threat / measure]</i> could <i>[what happens]</i>, which would <i>[impact on the business]</i>.”</div>
+</section>
+
+<section class="card gate after-entry">
+  <h2>📖 Key words</h2>
+  <div class="words">
+    <div class="word"><b>Chain of reasoning</b>Detail → threat or action → what happens. Each link explains the next.</div>
+    <div class="word"><b>Probability</b>How likely it is to happen.</div>
+    <div class="word"><b>Size of loss</b>How bad it would be: money, data, reputation, legal.</div>
+    <div class="word"><b>Mitigation</b>A measure that makes a risk less likely or less damaging.</div>
+    <div class="word"><b>Chain of custody</b>A record of who handled the evidence, when, and what they did.</div>
+    <div class="word"><b>Root cause</b>The first thing that went wrong. Everything else followed from it.</div>
+    <div class="word"><b>Distractor</b>A detail in the scenario that doesn't matter. Top answers spot it and leave it out.</div>
+  </div>
+</section>
+
+<section class="card gate">
+  <h2>🧑‍🤝‍🧑 Your job in the group</h2>
+  <label><b>Your group</b><select id="sGroupNo"><option value="">Choose…</option><option value="1">Group 1 · Risk assessment (Harbour Fresh Supermarkets)</option><option value="2">Group 2 · Security plan (Little Acorns Nurseries)</option><option value="3">Group 3 · Management report (Coleman Car Parts)</option><option value="4">Group 4 · Forensic steps (Brightside Dental)</option><option value="5">Group 5 · Incident log (Lakeside Hotel)</option></select></label>
+  <p>Groups of 3. <b>Everyone writes one answer. Everyone checks.</b> Your checking job is different in each group. It is written at the top of your lane on Miro.</p>
+  <div class="roles">
+    <label><input type="radio" name="role" value="Student 1 (yellow)"><span><b>🟨 Student 1</b><br>Writes one answer. Checks the others with the question in the white box.</span></label>
+    <label><input type="radio" name="role" value="Student 2 (blue)"><span><b>🟦 Student 2</b><br>Writes one answer. Checks the others with the question in the white box.</span></label>
+    <label><input type="radio" name="role" value="Student 3 (pink)"><span><b>🟪 Student 3</b><br>Writes one answer. Checks the others. Also writes the group's band on the orange sticky.</span></label>
+  </div>
+</section>
+
+
+
+
+
+<section class="card gate after-entry" style="border-left:6px solid #6d28d9">
+  <h2>✍️ How to write your answer</h2>
+  <p>Examiners give marks for <b>clear</b> answers. Follow these 4 rules:</p>
+  <ol class="do">
+    <li><b>Write full sentences.</b> Not notes, not single words.</li>
+    <li><b>One idea per sentence.</b> Keep each sentence short.</li>
+    <li><b>Use the exact words from the scenario.</b> For example: “the router still has the shop's password”.</li>
+    <li><b>Use your sentence frame.</b> It is already on your big sticky on Miro. Fill in every blank.</li>
+  </ol>
+  <p>Open <b>your group's</b> frame below. It is the same frame as your big sticky on Miro.</p>
+  <details><summary>Group 1 · Risk assessment (Harbour Fresh Supermarkets)</summary>
+    <p><b>Frame:</b> Because the scenario says ____, a criminal could ____.<br>This would ____ (how bad).<br>It is (very likely / likely / unlikely) because ____.</p>
+    <p class="sync">📰 Based on a real case: <a href="https://www.computerweekly.com/feature/One-year-on-from-the-MS-cyber-attack-What-did-we-learn" target="_blank" rel="noopener">M&amp;S and Co-op cyber attacks, April 2025 (help desk tricked into a password reset)</a></p>
+  </details>
+  <details><summary>Group 2 · Security plan (Little Acorns Nurseries)</summary>
+    <p><b>Frame:</b> The scenario says ____.<br>To stop this, they should ____.<br>This works because ____.<br>It costs about £____ and needs ____ (time / skill).</p>
+    <p class="sync">📰 Based on a real case: <a href="https://www.bitdefender.com/en-gb/blog/hotforsecurity/kido-nursery-cyber-attack-arrests" target="_blank" rel="noopener">Kido nursery chain hack, Sept 2025 (data of 8,000 children stolen, £600,000 ransom demand)</a></p>
+  </details>
+  <details><summary>Group 3 · Management report (Coleman Car Parts)</summary>
+    <p><b>Frame:</b> [Measure] means ____ (plain English).<br>It stops ____.<br>It costs £____, but an attack could cost ____.<br>I recommend ____ over ____ because ____.</p>
+    <p class="sync">📰 Based on a real case: <a href="https://www.cityoflondon.police.uk/news/city-of-london/news/2026/june/dont-pay-the-ransom-warning-to-organisations-to-protect-themselves-from-ransomware-attacks-as-more-than-320-businesses-affected-last-year/" target="_blank" rel="noopener">City of London Police / Report Fraud, June 2026: 323 ransomware reports in a year, over half from small firms</a></p>
+  </details>
+  <details><summary>Group 4 · Forensic steps (Brightside Dental)</summary>
+    <p><b>Frame:</b> First / Next / Finally, ____.<br>This must happen before / after ____ because ____.<br>____ writes down who did it and when.</p>
+    <p class="sync">📰 Based on a real case: <a href="https://www.yahoo.com/news/m-says-cyber-hackers-broke-122337842.html" target="_blank" rel="noopener">M&amp;S: hackers got in by tricking staff at a third-party contractor (Reuters)</a></p>
+  </details>
+  <details><summary>Group 5 · Incident log (Lakeside Hotel)</summary>
+    <p><b>Frame:</b> On [day] at [time], ____.<br>This means ____.<br>This is serious because ____.<br>They should now ____ because ____.</p>
+    <p class="sync">📰 Based on a real case: <a href="https://www.computerweekly.com/feature/One-year-on-from-the-MS-cyber-attack-What-did-we-learn" target="_blank" rel="noopener">M&amp;S and Co-op cyber attacks, April 2025 (help desk tricked into a password reset)</a></p>
+  </details>
+  <div class="why"><b>Top-band answers:</b> use the exact words from the scenario, ignore details that don't matter, and make a judgement (rank, choose, or recommend) with a reason.</div>
+  <div class="warn"><b>Before you finish:</b> read your sticky out loud in your head. If a sentence doesn't make sense, or is longer than 2 lines, split it.</div>
+</section>
+
+<section class="card gate after-entry" style="text-align:center">
+  <h2>🟦 Your group task is on Miro</h2>
+  <p>Sign in to Miro with your <b>college Google account</b> first. If your name shows as “Visitor”, tell your teacher.</p>
+  <a class="go" id="miroBtn" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Open the Miro board ➜</a>
+  <p class="sync" style="margin-top:10px">⏱ 3 timers of 10 minutes: Write · Check · Agree.<br><b>When each timer ends, come back to this page and tick that step.</b></p>
+</section>
+
+<section class="card step gate after-entry" data-step="1">
+  <div class="step-head"><div class="num">1</div><div>
+    <h2>Find your lane</h2>
+    <ol class="do">
+      <li>On Miro, go to your group's panel (Group 1–5). Zoom in on it.</li>
+      <li>Find your lane: <b>Student 1</b> (yellow), <b>Student 2</b> (blue) or <b>Student 3</b> (pink).</li>
+      <li>Type your first name on the “My name” sticky.</li>
+    </ol>
+    <div class="warn"><b>Rule:</b> everything is locked except the stickies. Type into the stickies that are already there. Only the grey notes move.</div>
+  </div></div>
+  <label class="check"><input type="checkbox"> My name is in my lane</label>
+</section>
+
+<section class="card step gate after-entry" data-step="2">
+  <div class="step-head"><div class="num">2</div><div>
+    <h2>① WRITE your big sticky (10 min)</h2>
+    <ol class="do">
+      <li>Your big sticky on Miro has a sentence frame with blanks ( ____ ).</li>
+      <li>Fill in every blank using facts from the scenario.</li>
+      <li>Stuck? Look at the example in “How to write your answer” above.</li>
+    </ol>
+  </div></div>
+  <div class="why"><b>When your sticky is finished:</b> copy it into this box too, so your teacher has it.</div>
+  <textarea id="ansText" rows="5" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="Copy your big sticky here."></textarea>
+  <button class="go" type="button" id="ansSave" style="margin-top:8px">Save my answer</button> <span class="sync" id="ansMsg"></span>
+  <label class="check"><input type="checkbox"> My big sticky is filled in</label>
+</section>
+
+<section class="card step gate after-entry" data-step="3">
+  <div class="step-head"><div class="num">3</div><div>
+    <h2>② CHECK your teammates (10 min)</h2>
+    <ol class="do">
+      <li>Read the <b>question in the white box</b> in your lane. Only check that one thing.</li>
+      <li>Read your 2 teammates' big stickies.</li>
+      <li>If the answer is <b>no</b>, type the sentence from your white box on a <b>grey note</b>. Drag the grey note onto their sticky.</li>
+    </ol>
+    <div class="why"><b>Why?</b> This is what the examiner does. Spotting what is missing in someone else's answer helps you fix your own.</div>
+  </div></div>
+  <p><b>Answer here:</b> whose sticky did you check, what was missing, and what did your grey note say?</p>
+  <textarea id="fbText" rows="3" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="I checked ____'s sticky. It was missing ____. My grey note said ____."></textarea>
+  <button class="go" type="button" id="fbSave" style="margin-top:8px">Save</button> <span class="sync" id="fbMsg"></span>
+  <label class="check"><input type="checkbox"> I checked both stickies (and left notes where needed)</label>
+</section>
+
+<section class="card step gate after-entry" data-step="4">
+  <div class="step-head"><div class="num">4</div><div>
+    <h2>③ AGREE your band (10 min)</h2>
+    <ol class="do">
+      <li>Read the grey notes on <b>your</b> sticky. Fix your sticky.</li>
+      <li>As a group, compare all 3 stickies with the band ladder on Miro.</li>
+      <li>The <b>Reason checker</b> (Student 3) writes your band <b>and one reason</b> on the orange <b>★ OUR BAND</b> sticky.</li>
+    </ol>
+  </div></div>
+  <label class="check"><input type="checkbox"> I fixed my sticky and we agreed our band</label>
+</section>
+
+<section class="card gate after-entry" style="border-left:6px solid #eab308">
+  <h2>⚡ Challenge (open when your teacher says)</h2>
+  <p class="sync" id="chalNoGroup">Choose your group in "Your job in the group" first.</p>
+  <div class="chal" data-g="1"><p><b>⚡ Group 1 challenge:</b> NEW FACT: the help desk now calls staff back on the number in HR records before resetting a password. Which threat changes the most, and is it still very likely?</p></div><div class="chal" data-g="2"><p><b>⚡ Group 2 challenge:</b> NEW FACT: the parent app company says two-factor login costs £5 per user per month. Does your plan still fit £800 for a year? What would you change?</p></div><div class="chal" data-g="3"><p><b>⚡ Group 3 challenge:</b> NEW FACT: Mrs Coleman&#x27;s friend&#x27;s firm paid a £20,000 ransom last month — and was attacked again 3 months later. Does this change your recommendation?</p></div><div class="chal" data-g="4"><p><b>⚡ Group 4 challenge:</b> NEW FACT: the receptionist deleted the remote-access app &quot;to be safe&quot; at 14:00. What evidence might still exist, and where?</p></div><div class="chal" data-g="5"><p><b>⚡ Group 5 challenge:</b> NEW FACT: the hotel finds out the guests&#x27; data leaked on Tuesday at 06:00, not Wednesday. Does the ICO deadline change? By when must they report?</p></div>
+  <textarea id="chalText" rows="3" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="This changes our answer because ____. Now we think ____."></textarea>
+  <button class="go" type="button" id="chalSave" style="margin-top:8px">Save my challenge answer</button> <span class="sync" id="chalMsg"></span>
+</section>
+
+<section class="card gate after-entry" style="border-left:6px solid #eab308">
+  <h2>🥇 Stretch (for Gold)</h2>
+  <p>Pick <b>one sticky in your group that is not top band</b> (it can be yours). Rewrite one sentence so it <b>is</b> top band. Use an <b>exact detail</b> from the scenario.</p>
+  <textarea id="stretchText" rows="4" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="Before: ____&#10;After: ____&#10;This is better because ____."></textarea>
+  <button class="go" type="button" id="stretchSave" style="margin-top:8px">Save my answer</button> <span class="sync" id="stretchMsg"></span>
+</section>
+
+<section class="card gate after-entry" id="exitCard">
+  <h2>🏁 Exit quiz <span class="badge" id="exitBadge">Not done</span></h2>
+  <p class="sync">Do this when your teacher says.</p>
+  <p id="exitIntro"></p>
+  <div id="exitQuiz"></div>
+  <div id="resultBox" style="display:none">
+    <h3>📈 My progress today</h3>
+    <div class="result">
+      <div><b id="rEntry">–</b>Entry quiz</div>
+      <div><b id="rExit">–</b>Exit quiz (same skills)</div>
+      <div><b id="rSteps">–</b>Steps done</div>
+      <div><b id="rTier">–</b>Level reached</div>
+    </div>
+    <p id="rMsg" style="font-weight:600"></p>
+  </div>
+</section>
+
+<section class="card gate after-entry" id="reflectCard" style="border-left:6px solid #0d9488">
+  <h2>🪞 Reflection</h2>
+  <p>Do this after the exit quiz. Full sentences.</p>
+  <label><b>One thing I can now do better:</b><textarea id="reflA" rows="2" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px" placeholder="I can now ____."></textarea></label>
+  <label><b>One thing I still need to work on:</b><textarea id="reflB" rows="2" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px" placeholder="I still need to ____."></textarea></label>
+  <button class="go" type="button" id="reflSave" style="margin-top:8px">Save my reflection</button> <span class="sync" id="reflMsg"></span>
+</section>
+
+</main>
+<footer>Unit 11 Cyber Security · Exam Activity Stations 3 · Lesson 10</footer>
+
+<script>
+/* ===== TEACHER SETTINGS ===== */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx8Ifp7ZQJeiRkpQNoEzxE_rVpGkiiCJadXHVufxfRIggrzjvnd3QUl8S178cpDM9ghnA/exec';
+const LESSON = 'L10';
+const MIRO_URL = 'https://miro.com/app/board/uXjVEF7pGXw=/';
+function miroFor(){ return MIRO_URL; }
+/* ============================ */
+const KEY='u11-l10-stations';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load(); S.steps=S.steps||{}; S.stuck=S.stuck||{}; S.gold=S.gold||{};
+let API=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function setSync(t){$('sync').textContent=t;}
+$('miroBtn').href=MIRO_URL;
+
+/* ---------- read aloud ---------- */
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.95;speechSynthesis.speak(u);}catch(e){}}
+
+/* ---------- talking to the sheet ---------- */
+async function post(body){
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  return r.json();
+}
+function who(){return {name:S.name,typedName:S.typed||'',campus:S.campus};}
+let progTimer=null;
+function sendProgress(){
+  clearTimeout(progTimer);
+  progTimer=setTimeout(()=>{
+    const stepsDone=Object.values(S.steps).filter(Boolean).length;
+    const lastStep=Math.max(0,...Object.keys(S.steps).filter(k=>S.steps[k]).map(Number))||'';
+    const stuck=Object.keys(S.stuck).filter(k=>S.stuck[k]).map(k=>'Step '+k).join(', ');
+    post(Object.assign({action:'progress',lesson:LESSON,stepsDone,lastStep,stuck,gold:Object.values(S.gold).filter(Boolean).length,
+      tier:tier(),role:S.role||'',stretch:S.stretch||'',reflection:[S.reflA?'Can now: '+S.reflA:'',S.reflB?'Work on: '+S.reflB:''].filter(Boolean).join(' | '),entry:S.entry?S.entry.score:'',exit:S.exit?S.exit.score:'',group:S.group||'',answer:S.answer||'',feedback:S.feedback||'',challenge:S.challenge||''},who()))
+      .then(r=>setSync(r&&r.ok?'Saved ✓ '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Not saved – tell your teacher'))
+      .catch(()=>setSync('Offline – will save on your next tick'));
+  },600);
+}
+
+/* ---------- start: names come from the Students tab ---------- */
+async function boot(){
+  try{
+    const r=await fetch(ENDPOINT+'?lesson='+LESSON);API=await r.json();
+    if(!API.ok)throw new Error(API.error);
+  }catch(e){$('loadMsg').textContent='Could not load the class list. Refresh the page. If it still fails, tell your teacher.';return;}
+  $('loadMsg').style.display='none';$('startForm').style.display='block';
+  API.campuses.forEach(c=>$('sGroup').insertAdjacentHTML('beforeend','<option>'+esc(c)+'</option>'));
+  $('entryIntro').textContent=API.entry.intro;$('exitIntro').textContent=API.exit.intro;
+  if(S.name){begin();}
+}
+$('sGroup').onchange=()=>{
+  const c=$('sGroup').value,sel=$('sName');
+  sel.innerHTML='<option value="">Choose your name…</option>';
+  API.students.filter(s=>s.campus===c).map(s=>s.name).sort().forEach(n=>sel.insertAdjacentHTML('beforeend','<option>'+esc(n)+'</option>'));
+  sel.insertAdjacentHTML('beforeend','<option>'+esc(API.notListed)+'</option>');
+  sel.disabled=!c;okStart();
+};
+$('sName').onchange=()=>{$('typedWrap').style.display=$('sName').value===API.notListed?'block':'none';okStart();};
+$('sTyped').oninput=okStart;
+function okStart(){
+  const n=$('sName').value, notL=n===API.notListed;
+  $('startBtn').disabled=!($('sGroup').value&&n&&(!notL||$('sTyped').value.trim().split(/\s+/).length>=2));
+}
+$('startBtn').onclick=()=>{
+  S.campus=$('sGroup').value;S.name=$('sName').value;S.typed=S.name===API.notListed?$('sTyped').value.trim():'';
+  save();begin();sendProgress();
+};
+function shownName(){return S.typed||S.name;}
+function begin(){
+  document.body.classList.add('started');
+  $('who').innerHTML='👤 <b>'+esc(shownName())+'</b> · '+esc(S.campus)+' <button class="reset" onclick="notMe()">Not you?</button>';
+  drawQuiz('entry');drawQuiz('exit');render();
+}
+function notMe(){if(confirm('Clear this page for a different student?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload();}}
+
+/* ---------- role ---------- */
+document.querySelectorAll('input[name=role]').forEach(r=>r.addEventListener('change',()=>{S.role=r.value;save();sendProgress();}));
+
+/* ---------- quizzes (marked by the sheet) ---------- */
+function drawQuiz(kind){
+  const R=API[kind],box=$(kind+'Quiz');
+  if(S[kind]){box.innerHTML=feedbackHTML(kind);return;}
+  let h='';
+  R.questions.forEach((q,i)=>{
+    h+='<div class="q" data-i="'+i+'"><div class="qtop"><span class="topic">'+esc(q.topic)+'</span>'+
+      '<button type="button" class="say" data-say="'+i+'">🔊 Read aloud</button></div>'+
+      (q.says?'<div class="says">'+esc(q.says)+'</div>':'')+
+      '<p>'+(i+1)+'. '+esc(q.ask)+'</p>'+
+      '<div class="opts">'+q.options.map((o,j)=>'<button type="button" data-j="'+j+'">'+'ABCD'[j]+'. '+esc(o)+'</button>').join('')+'</div>'+
+      (q.hint?'<details><summary>Need a hint?</summary>'+esc(q.hint)+'</details>':'')+'</div>';
+  });
+  h+='<h3>How sure were you about your answers?</h3><div class="conf" data-conf>'+
+    API.conf.map(c=>'<button type="button" style="font-size:15px">'+esc(c)+'</button>').join('')+'</div>';
+  if(R.objectives){
+    h+='<h3>Tick each target you achieved today. Be honest: your teacher compares this with your score.</h3><div class="gold-list">'+
+      R.objectives.map(o=>'<label><input type="checkbox" data-obj="'+esc(o.split(':')[0])+'"><span>'+esc(o)+'</span></label>').join('')+'</div>';
+  }
+  h+='<button class="go" data-submit disabled>Submit</button> <span class="sync" data-msg></span>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const q=R.questions[+b.dataset.say];
+    speak((q.says?q.says+'. ':'')+q.ask+'. '+q.options.map((o,j)=>'ABCD'[j]+': '+o).join('. '));});
+  const ans=new Array(R.questions.length).fill(null);let conf='';
+  box.querySelectorAll('.q').forEach(qd=>qd.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    qd.querySelectorAll('.opts button').forEach(x=>x.classList.remove('picked'));
+    b.classList.add('picked');ans[+qd.dataset.i]=+b.dataset.j;check();}));
+  box.querySelectorAll('[data-conf] button').forEach(b=>b.onclick=()=>{conf=b.textContent;
+    box.querySelectorAll('[data-conf] button').forEach(x=>x.classList.toggle('on',x===b));check();});
+  const sub=box.querySelector('[data-submit]'),msg=box.querySelector('[data-msg]');
+  function check(){const left=ans.filter(a=>a===null).length;sub.disabled=!!left||!conf;msg.textContent=left?left+' question(s) left':(!conf?'Choose how sure you were':'');}
+  check();
+  sub.onclick=async()=>{
+    sub.disabled=true;msg.textContent='Sending…';
+    const objectives=[...box.querySelectorAll('[data-obj]:checked')].map(x=>x.dataset.obj);
+    try{
+      const r=await post(Object.assign({action:'quiz',code:R.code,answers:ans,conf,objectives},who()));
+      if(!r.ok)throw new Error(r.error);
+      S[kind]={score:r.score,total:r.total,feedback:r.feedback,answers:ans};save();
+      box.innerHTML=feedbackHTML(kind);render();sendProgress();
+      if(kind==='entry')box.insertAdjacentHTML('beforeend','<p class="lockmsg">Now scroll down and open the Miro board 👇</p>');
+    }catch(e){sub.disabled=false;msg.textContent='Not sent. Check the internet and press Submit again.';}
+  };
+}
+function feedbackHTML(kind){
+  const R=API[kind],X=S[kind];
+  let h='<p class="lockmsg">You scored '+X.score+'/'+X.total+'. Read why for any ❌.</p>';
+  R.questions.forEach((q,i)=>{const f=X.feedback[i];
+    h+='<div class="q"><p>'+(i+1)+'. '+esc(q.ask)+'</p><div class="fb">'+(f.right?'✅ <b>Correct.</b> ':'❌ <b>Answer: '+esc(f.answer)+'.</b> ')+esc(f.why)+'</div></div>';});
+  return h;
+}
+
+/* ---------- steps, stuck, gold ---------- */
+const steps=[...document.querySelectorAll('.step')];
+steps.forEach(s=>{
+  const n=s.dataset.step,cb=s.querySelector('.check input');
+  cb.addEventListener('change',()=>{S.steps[n]=cb.checked;if(cb.checked)S.stuck[n]=false;save();render();sendProgress();});
+  const b=document.createElement('button');b.className='stuck';b.type='button';
+  b.onclick=()=>{S.stuck[n]=!S.stuck[n];save();render();sendProgress();};
+  s.appendChild(b);
+});
+$('stretchSave').onclick=()=>{const t=$('stretchText').value.trim();S.stretch=t;S.gold={1:t.length>=40&&(S.challenge||'').length>=20};save();render();sendProgress();$('stretchMsg').textContent=t.length<40?'Saved. Write a bit more for Gold.':(S.challenge||'').length<20?'Saved ✓ For Gold, also answer the challenge.':'Saved ✓';};
+$('ansSave').onclick=()=>{S.answer=$('ansText').value.trim();save();sendProgress();$('ansMsg').textContent='Saved ✓';};
+$('fbSave').onclick=()=>{S.feedback=$('fbText').value.trim();save();sendProgress();$('fbMsg').textContent='Saved ✓';};
+$('chalSave').onclick=()=>{S.challenge=$('chalText').value.trim();save();render();sendProgress();$('chalMsg').textContent='Saved ✓';};
+$('sGroupNo').onchange=()=>{S.group=$('sGroupNo').value;save();render();sendProgress();};
+$('reflSave').onclick=()=>{S.reflA=$('reflA').value.trim();S.reflB=$('reflB').value.trim();save();sendProgress();$('reflMsg').textContent='Saved ✓';};
+function tier(){const d=n=>!!S.steps[n];
+  const all=[1,2,3,4].every(d), bronze=[1,2].every(d);
+  const g=Object.values(S.gold||{}).filter(Boolean).length;
+  return all&&g>=1?'Gold':all?'Silver':bronze?'Bronze':'Working';}
+
+function render(){
+  $('miroBtn').href=miroFor(S.campus);
+  const en=!!S.entry, ex=!!S.exit;
+  document.body.classList.toggle('entry-locked',!en);
+  $('entryBadge').textContent=en?('✓ '+S.entry.score+'/'+S.entry.total):'Not done';
+  let done=0;
+  steps.forEach(s=>{const n=s.dataset.step,cb=s.querySelector('.check input');cb.checked=!!S.steps[n];
+    s.classList.toggle('done',cb.checked);if(cb.checked)done++;
+    const b=s.querySelector('.stuck');b.classList.toggle('on',!!S.stuck[n]);
+    b.textContent=S.stuck[n]?'🙋 Teacher has been told – click when sorted':"🙋 I'm stuck on this step";
+    b.style.display=cb.checked?'none':'';});
+  if(document.activeElement!==$('stretchText'))$('stretchText').value=S.stretch||'';if(document.activeElement!==$('reflA'))$('reflA').value=S.reflA||'';if(document.activeElement!==$('reflB'))$('reflB').value=S.reflB||'';
+  document.querySelectorAll('input[name=role]').forEach(r=>r.checked=r.value===S.role);
+  $('sGroupNo').value=S.group||'';
+  document.querySelectorAll('.chal').forEach(c=>c.classList.toggle('on',c.dataset.g===String(S.group||'')));
+  $('chalNoGroup').style.display=S.group?'none':'';
+  [['ansText','answer'],['fbText','feedback'],['chalText','challenge']].forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=S[k]||'';});
+  const total=2+steps.length, got=(en?1:0)+done+(ex?1:0);
+  $('barFill').style.width=(got/total*100)+'%';
+  $('barText').textContent=done+' / '+steps.length+' steps';
+  const t=tier(),tb=$('tierBadge');tb.textContent=t==='Working'?'Working…':t;tb.className='badge '+t.toLowerCase();
+  document.querySelectorAll('.routine span').forEach(sp=>{const k=sp.dataset.r;
+    sp.classList.toggle('done',k==='entry'?en:k==='steps'?done===steps.length:ex);});
+  $('exitBadge').textContent=ex?('✓ '+S.exit.score+'/'+S.exit.total):'Not done';
+  if(ex){
+    $('resultBox').style.display='block';
+    $('rEntry').textContent=en?S.entry.score+'/'+S.entry.total:'–';$('rExit').textContent=S.exit.score+'/'+S.exit.total;
+    $('rSteps').textContent=done+'/'+steps.length;$('rTier').textContent=t==='Working'?'–':t;
+    const g=en?S.exit.score-S.entry.score:null;
+    $('rMsg').textContent=g==null?'':g>0?'🚀 You improved by '+g+' on the same skills, with a new scenario. That is real progress.':g===0?'Same score as the start. Ask your teacher which question to look at again.':'Lower than the start. Talk to your teacher about the questions you missed.';
+  }
+}
+boot();
+</script>
+
+</body>
+</html>
