@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 9 – Lesson 4 – Save an Application with a Macro (Westbrook Lido)</title>
+<style>
+:root{
+  --green:#0B6E8A; --green-d:#084E63; --green-l:#E3F1F5;
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#f6f7f9;
+  --yellow:#FFF9DB; --orange:#FFE3C2; --amber:#B45309; --red:#B91C1C; --blue:#1d4ed8;
+  --xl:#217346;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+header{background:var(--green);color:#fff;padding:28px 20px 22px}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:30px}
+header p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:99px;font-size:13px;margin-bottom:10px}
+.progress{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}
+.progress .wrap{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:12px;background:#e7ebf0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.progress b{font-size:14px;white-space:nowrap}
+main{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h2{margin:0 0 10px;font-size:22px}
+h3{margin:18px 0 6px;font-size:18px}
+.target{border-left:6px solid var(--green)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.tier{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.tier h4{margin:0 0 4px}
+.bronze{background:#fbf1e8}.silver{background:#f1f3f6}.gold{background:#fff7d6}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.word{background:var(--green-l);border-radius:10px;padding:10px 12px}
+.word b{display:block;color:var(--green-d)}
+.big-idea{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.box{border:2px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;background:#fff;min-width:150px}
+.box.y{background:var(--yellow)}.box.o{background:var(--orange)}.box.g{background:var(--green-l)}
+.arrow{font-size:26px;color:var(--muted)}
+/* steps */
+.step{position:relative;border-left:6px solid var(--line);transition:border-color .2s}
+.step.done{border-left-color:var(--green)}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
+.step.done .num{background:#9ca3af}
+.step-head h2{margin-top:6px}
+ol.do{padding-left:22px;margin:8px 0}
+ol.do li{margin:6px 0}
+kbd{background:#f1f3f6;border:1px solid #c9cfd8;border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.9em}
+code{background:#f1f3f6;padding:1px 6px;border-radius:5px;font-size:.95em}
+.why{background:#eef4ff;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.why b{color:var(--blue)}
+.warn{background:#fdecec;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.warn b{color:var(--red)}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--green-l);cursor:pointer;font-weight:600;user-select:none}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+details{margin-top:10px;border:1px dashed #c9cfd8;border-radius:10px;padding:8px 12px;background:#fcfcfd}
+summary{cursor:pointer;font-weight:600;color:var(--amber)}
+/* excel mockups */
+.xl{border:1px solid #c8c8c8;border-radius:8px;overflow:hidden;margin:12px 0;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.xl .tabs{display:flex;background:var(--xl);color:#fff;font-size:13px}
+.xl .tabs span{padding:6px 12px}
+.xl .tabs span.on{background:#fff;color:var(--xl);font-weight:700}
+.xl .ribbon{display:flex;gap:6px;padding:8px;background:#f3f3f3;border-bottom:1px solid #ddd;flex-wrap:wrap;align-items:flex-start}
+.btn{border:1px solid #ccc;background:#fff;border-radius:4px;padding:6px 10px;font-size:13px}
+.hl{outline:3px solid #f59e0b;outline-offset:2px;border-radius:4px;position:relative;background:#fff7e0}
+.menu{border:1px solid #bbb;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);width:200px;font-size:13px}
+.menu div{padding:5px 12px}
+.menu div.hl{outline:none;background:#fde68a;font-weight:700}
+.menu hr{border:none;border-top:1px solid #eee;margin:2px 0}
+.grid{border-collapse:collapse;width:100%;font-size:13px}
+.grid td,.grid th{border:1px solid #d4d4d4;padding:4px 8px;height:26px;white-space:nowrap}
+.grid th{background:#efefef;font-weight:400;color:#555;width:34px;text-align:center}
+.grid th.colh{width:auto}
+.grid .hd{background:var(--green);color:#fff;font-weight:700}
+.grid .y{background:var(--yellow)}.grid .o{background:var(--orange)}.grid .g{background:#ededed}
+.grid .new{background:#dcfce7;font-weight:600}
+.grid .sel{outline:2px solid var(--xl);outline-offset:-2px}
+.sheets{display:flex;gap:2px;background:#f3f3f3;border-top:1px solid #ddd;padding:4px 8px;font-size:12px}
+.sheets span{padding:3px 12px;border-radius:3px}
+.sheets span.on{background:#fff;color:var(--xl);font-weight:700;border-bottom:2px solid var(--xl)}
+.dialog{max-width:380px;border:1px solid #999;border-radius:6px;background:#fff;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.15);font-size:14px}
+.dialog .t{background:#f3f3f3;padding:6px 12px;border-bottom:1px solid #ddd;font-weight:600}
+.dialog .b{padding:12px}
+.field{border:1px solid #888;padding:4px 8px;margin:4px 0 10px;border-radius:3px}
+.dialog .ok{display:flex;justify-content:flex-end;gap:8px}
+.status{display:flex;justify-content:space-between;align-items:center;background:#f3f3f3;border-top:1px solid #ddd;padding:4px 10px;font-size:12px;color:#444}
+.stopsq{display:inline-block;width:12px;height:12px;border:2px solid #444;vertical-align:middle;margin-left:6px}
+.pastebox{display:inline-flex;gap:6px;margin-top:6px}
+.pastebox span{border:1px solid #bbb;width:34px;height:30px;display:grid;place-items:center;font-size:12px;border-radius:3px;background:#fff}
+.pastebox span.hl{background:#fde68a;font-weight:700}
+.shape{display:inline-block;background:#2563eb;color:#fff;font-weight:700;padding:10px 22px;border-radius:12px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+table.test{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+table.test td,table.test th{border:1px solid var(--line);padding:8px;text-align:left}
+table.test th{background:var(--green-l)}
+/* quiz */
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:16px;cursor:pointer}
+.q button:hover{background:#f6f7f9}
+.q button.right{background:#dcfce7;border-color:#16a34a}
+.q button.wrong{background:#fee2e2;border-color:#dc2626}
+.fb{font-size:15px;margin-top:6px}
+.score{font-size:20px;font-weight:700;color:var(--green-d)}
+.reset{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
+
+.gate{display:none}
+body.started .gate{display:block}
+body.started #startCard{display:none}
+body.entry-locked .after-entry{display:none !important}
+.lockmsg{background:#fff7d6;border-radius:10px;padding:10px 14px;font-weight:600}
+input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid #cfd5de;border-radius:8px;width:100%;margin:4px 0 12px}
+.go{background:var(--green);color:#fff;border:none;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+.go:disabled{background:#9ca3af;cursor:not-allowed}
+.who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.stuck{margin-top:8px;background:#fff;border:1px solid #f59e0b;color:#92400e;border-radius:8px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.stuck.on{background:#f59e0b;color:#fff;font-weight:700}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:14px;background:#e7ebf0}
+.badge.bronze{background:#f3d9c2}.badge.silver{background:#e5e7eb}.badge.gold{background:#fde68a}
+.sync{font-size:12px;color:var(--muted)}
+.gold-list label{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.gold-list input{width:20px;height:20px;margin-top:4px;accent-color:#ca8a04}
+.conf{display:flex;gap:8px;margin:6px 0 14px}
+.conf button{flex:1;padding:10px 0;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:20px;cursor:pointer}
+.conf button.on{background:var(--green-l);border-color:var(--green)}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.result div{background:var(--green-l);border-radius:10px;padding:12px;text-align:center}
+.result b{display:block;font-size:26px;color:var(--green-d)}
+.routine{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.routine span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+.routine span.done{background:#fff;color:var(--green-d);font-weight:700}
+
+header{padding:16px 20px 12px}
+header h1{font-size:24px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;max-width:900px;margin:0 auto}
+.aa{background:#fff;color:var(--green-d);border:none;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs .wrap{max-width:900px;margin:0 auto;display:flex;gap:4px;padding:8px 12px}
+.tab{flex:none;border:1px solid var(--line);background:#f6f7f9;color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.tab.done:not(.on){background:var(--green-l);border-color:#9fd3b6}
+.tab:disabled{opacity:.45;cursor:not-allowed}
+.statusline{max-width:900px;margin:6px auto 0;padding:0 20px;display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.panel{display:none}.panel.on{display:block}
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.strip button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.strip button.done{background:var(--green);border-color:var(--green);color:#fff}
+.strip button.cur{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,110,138,.25)}
+.strip button.stuckon{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.strip button:disabled{opacity:.35;cursor:not-allowed}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.navrow button{padding:11px 22px}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 22px;font:inherit;cursor:pointer;color:var(--ink)}
+.step{display:none}.step.show{display:block}
+.speak{margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+body:not(.reader) .speak{display:none}
+.step-head h2{display:inline}
+.step-head>div:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1}
+.rate{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.rate .row{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rate .row p{margin:0 0 8px;font-weight:600}
+.rate .opts{display:flex;gap:6px;flex-wrap:wrap}
+.rate .opts button{flex:1;min-width:110px;padding:8px;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.rate .opts button.on{background:var(--green-l);border-color:var(--green);font-weight:700}
+.lvl{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px;vertical-align:middle}
+.lvl.ALL{background:#dbeafe;color:#1d4ed8}.lvl.MOST{background:#dcfce7;color:#166534}.lvl.SOME{background:#fef3c7;color:#92400e}
+.q .speak{display:inline-block;width:auto;margin:0 0 0 6px;padding:2px 8px}
+.stuck{display:inline-block;margin-top:10px}
+body.dark .stuck.on{background:#f59e0b;color:#111}
+.locked{padding:30px;text-align:center;color:var(--muted)}
+dialog{border:none;border-radius:16px;padding:0;max-width:420px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg{padding:20px}
+.dlg h2{margin:0 0 4px}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.seg{display:flex;gap:4px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.switch{width:22px;height:22px;accent-color:var(--green)}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.mine div{background:var(--green-l);border-radius:10px;padding:12px;text-align:center}
+.mine b{display:block;font-size:24px;color:var(--green-d)}
+/* text sizes */
+body.t1 main,body.t1 .statusline{zoom:1.15} body.t2 main,body.t2 .statusline{zoom:1.32}
+/* easy-read font */
+body.easy, body.easy button, body.easy input, body.easy select, body.easy textarea{font-family:Verdana,Tahoma,"Trebuchet MS",sans-serif !important;letter-spacing:.03em;word-spacing:.12em}
+body.easy main{line-height:1.85}
+body.easy .card p, body.easy li{max-width:62ch}
+/* reduce motion */
+body.still *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+/* high contrast */
+body.hc{--ink:#000;--muted:#000;--line:#000;--bg:#fff}
+body.hc .card,body.hc .q button,body.hc .tab,body.hc .strip button{border-width:2px;border-color:#000}
+body.hc a{text-decoration:underline}
+body.hc .why,body.hc .warn,body.hc .word,body.hc .check,body.hc .lockmsg{border:2px solid #000}
+/* dark mode */
+body.dark{--ink:#e7ebf0;--muted:#a7b0bd;--line:#323b47;--bg:#12161b;--green-l:#1d3428;--yellow:#3a3520;--orange:#3d2e1c;color-scheme:dark}
+body.dark .card,body.dark .tabs,body.dark .progress,body.dark dialog{background:#1b2129;color:var(--ink)}
+body.dark .tab{background:#232b35;color:var(--ink)}
+body.dark .tab.done:not(.on){background:#1d3428;border-color:#2f6b49}
+body.dark .q button,body.dark .conf button,body.dark .rate .opts button,body.dark .ghost,body.dark .seg button,body.dark .strip button,body.dark .speak,body.dark .stuck,body.dark .box{background:#232b35;color:var(--ink);border-color:#3a4350}
+body.dark .rate .opts button.on,body.dark .conf button.on{background:#1d3428;border-color:#3aa36a}
+body.dark .q button.right{background:#14532d}body.dark .q button.wrong{background:#5b1d1d}
+body.dark .why{background:#1c2a44}body.dark .warn{background:#3b1f1f}body.dark .lockmsg{background:#3a3420}
+body.dark .word{background:#1d3428}body.dark .word b{color:#7fd1a4}
+body.dark details{background:#1f252d}
+body.dark select,body.dark input,body.dark textarea{background:#12161b;color:var(--ink);border-color:#3a4350}
+body.dark table.test th{background:#1d3428}body.dark table.test td,body.dark table.test th{border-color:#323b47}
+body.dark .tier.bronze{background:#3a2c1f}body.dark .tier.silver{background:#2a2f36}body.dark .tier.gold{background:#3a3418}
+body.dark .mine div,body.dark .result div{background:#1d3428}body.dark .mine b,body.dark .result b{color:#7fd1a4}
+body.dark code,body.dark kbd{background:#2a323c;color:var(--ink);border-color:#3a4350}
+body.dark .lvl.ALL{background:#1e3a8a;color:#dbeafe}body.dark .lvl.MOST{background:#14532d;color:#dcfce7}body.dark .lvl.SOME{background:#78350f;color:#fef3c7}
+body.dark .xl{filter:brightness(.92)}
+
+.map{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+.map td,.map th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.map th{background:var(--green-l)}
+pre.vba{background:#1e1e1e;color:#d4d4d4;padding:12px 14px;border-radius:10px;font-size:14px;overflow-x:auto}
+.printbtn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+@media print{
+ header .aa,.tabs,.statusline,.navrow,.strip,.stuck,.check,.speak,#p-start,#p-entry,#p-exit,#p-mine,.printbtn{display:none !important}
+ .panel{display:block !important}.step{display:block !important;page-break-inside:avoid}
+ body{background:#fff;font-size:14px}.card{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+
+<header><div class="topbar">
+  <div><span class="tag">Unit 9 · Lesson 4 · Level 2</span><h1>Save an Application with a Macro – Westbrook Lido</h1></div>
+  <button class="aa" id="aaBtn" aria-label="Accessibility options">⚙ Aa</button>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <button class="tab on" data-tab="start">Start</button>
+  <button class="tab" data-tab="entry" disabled>1 · Entry quiz</button>
+  <button class="tab" data-tab="build" disabled>2 · Build it</button>
+  <button class="tab" data-tab="football" disabled>3 · Your football club</button>
+  <button class="tab" data-tab="stretch" disabled>4 · Stretch</button>
+  <button class="tab" data-tab="exit" disabled>5 · Exit quiz</button>
+  <button class="tab" data-tab="mine" disabled>My progress</button>
+</div></nav>
+<div class="statusline"><span id="who"></span><span><span class="badge" id="tierBadge">Working…</span> <span class="sync" id="sync"></span></span></div>
+
+<main>
+
+<!-- START -->
+<section class="panel on" id="p-start">
+  <div class="card" id="loginCard">
+    <h2>👋 Start here</h2>
+    <label><b>Your campus</b><select id="sGroup"><option value="">Choose…</option><option>Ealing</option><option>Southall</option></select></label>
+    <label><b>Your full name</b><input type="text" id="sTyped" placeholder="First name and surname" autocomplete="off"></label>
+    <button class="go" id="startBtn" disabled>Start the lesson ➜</button>
+  </div>
+  <div class="card target" id="targetCard" style="display:none">
+    <h2>🎯 Today's targets</h2>
+    <p>Westbrook Lido sells season swim passes. Staff fill in a form. When they click <b>Save Application</b>, the details must go to the <b>Pass Holders</b> list, and the form must empty itself for the next person.</p>
+    <p>You will build it by <b>recording</b> a macro. You click, Excel watches. <b>You don't type any code.</b> Then you'll plan how to do the same thing for your <b>football club</b>.</p>
+    <p><b>How sure are you about each target right now?</b> Be honest. You'll answer again at the end.</p>
+    <div class="rate" id="rateBefore"></div>
+    <details><summary>📖 Key words</summary>
+      <div class="words" style="margin-top:10px">
+        <div class="word"><b>Macro</b>A saved list of actions. Excel repeats them with one click.</div>
+        <div class="word"><b>Record Macro</b>Excel watches what you click and saves it as a macro.</div>
+        <div class="word"><b>Transfer row</b>One row that puts all the form boxes in a single line, ready to copy.</div>
+        <div class="word"><b>Paste Values</b>Pastes only the answer, not the formula.</div>
+        <div class="word"><b>.xlsm</b>The file type that keeps macros. A normal .xlsx file deletes them.</div>
+      </div>
+    </details>
+    <details><summary>🥉🥈🥇 Bronze, Silver, Gold</summary>
+      <div class="tiers">
+        <div class="tier bronze"><h4>🥉 Bronze</h4>Steps 1–9: your button saves one application and clears the form.</div>
+        <div class="tier silver"><h4>🥈 Silver</h4>All 10 steps, plus your football club plan (tab 3).</div>
+        <div class="tier gold"><h4>🥇 Gold</h4>Silver, plus 2 or more stretch challenges.</div>
+      </div>
+    </details>
+    <div class="navrow"><span></span><button class="go" id="toEntry" disabled>Next: entry quiz ➜</button></div>
+  </div>
+</section>
+
+<!-- ENTRY -->
+<section class="panel" id="p-entry">
+  <div class="card">
+    <h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2>
+    <p>6 quick questions on what you already know. It's fine to get some wrong.</p>
+    <div id="entryQuiz"></div>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section class="panel" id="p-build">
+  <div class="card" style="padding:14px 18px">
+    <b>Your steps</b> <span class="sync">(green = done · orange = stuck · tap a number to look back)</span>
+    <button class="printbtn" onclick="window.print()" style="float:right">🖨 Print all steps</button>
+    <div class="strip" id="strip"></div>
+  </div>
+  <div id="stepsBox">
+
+<section class="card step" data-step="1">
+  <div class="step-head"><div class="num">1</div><div><h2>Open the file and look around</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <ol class="do">
+    <li><a href="Lido_Starter.xlsx" download><b>⬇ Download Lido_Starter.xlsx</b></a> and open it in Excel. Click <b>Enable Editing</b> if you see it.</li>
+    <li>Click each sheet tab at the bottom: <b>Form</b>, <b>Pass Holders</b>, <b>Pass Types</b>.</li>
+    <li>On <b>Pass Types</b>, look at <b>Spaces left</b> for each area. Remember the number for <b>Medium Lane</b>.</li>
+    <li>Go back to <b>Form</b>. Click <b>C9</b> and pick <b>Adult</b>. Watch the price appear in <b>C13</b>.</li>
+  </ol>
+  <div class="xl">
+    <table class="grid">
+      <tr><th></th><th class="colh">B</th><th class="colh">C</th></tr>
+      <tr><th>4</th><td><b>Surname</b></td><td class="y"></td></tr>
+      <tr><th>5</th><td><b>First name</b></td><td class="y"></td></tr>
+      <tr><th>…</th><td>…</td><td></td></tr>
+      <tr><th>9</th><td><b>Pass type</b></td><td style="background:#DDEBFA" class="sel">Adult ▾</td></tr>
+      <tr><th>…</th><td>…</td><td></td></tr>
+      <tr><th>13</th><td><b>Price (£)</b></td><td class="g">£180.00</td></tr>
+      <tr><th>14</th><td><b>Allocated area</b></td><td class="g"></td></tr>
+    </table>
+    <div class="sheets"><span class="on">Form</span><span>Pass Holders</span><span>Pass Types</span></div>
+  </div>
+  <div class="why"><b>Why are some boxes grey?</b> They work themselves out. The price uses VLOOKUP. The area uses the requested area, or the area with the most space if the person picks <i>No preference</i>.</div>
+  <label class="check"><input type="checkbox"> I have looked at all 3 sheets and seen the price appear</label>
+</section>
+
+<section class="card step" data-step="2">
+  <div class="step-head"><div class="num">2</div><div><h2>Build the transfer row</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <p>The form goes <b>down</b> the page. The Pass Holders list goes <b>across</b>. So you need one row that puts every box in a line, in the <b>same order</b> as the Pass Holders columns.</p>
+  <p>On the <b>Form</b> sheet, type these formulas into the <span style="background:var(--orange);padding:0 6px;border-radius:4px">orange row 19</span>:</p>
+  <div class="xl" style="overflow-x:auto">
+    <table class="grid">
+      <tr><th></th><th class="colh">A</th><th class="colh">B</th><th class="colh">C</th><th class="colh">D</th><th class="colh">E</th><th class="colh">F</th><th class="colh">G</th><th class="colh">H</th><th class="colh">I</th><th class="colh">J</th><th class="colh">K</th></tr>
+      <tr><th>18</th><td><b>Surname</b></td><td><b>First name</b></td><td><b>Address</b></td><td><b>Postcode</b></td><td><b>Phone</b></td><td><b>Pass type</b></td><td><b>Date applied</b></td><td><b>Requested</b></td><td><b>Status</b></td><td><b>Price</b></td><td><b>Allocated</b></td></tr>
+      <tr><th>19</th><td class="o">=C4</td><td class="o">=C5</td><td class="o">=C6</td><td class="o">=C7</td><td class="o">=C8</td><td class="o">=C9</td><td class="o">=C10</td><td class="o">=C11</td><td class="o">=C12</td><td class="o">=C13</td><td class="o">=C14</td></tr>
+    </table>
+  </div>
+  <div class="why"><b>See the pattern?</b> Each cell along row 19 points to the next box down column C: C4, C5, C6… up to C14.</div>
+  <details><summary>💡 Hint: row 19 shows 0</summary>
+    <p>That's fine. <b>0</b> just means the form box is empty. It changes when you fill in the form in Step 3.</p>
+  </details>
+  <label class="check"><input type="checkbox"> I have typed all 11 formulas in row 19</label>
+</section>
+
+<section class="card step" data-step="3">
+  <div class="step-head"><div class="num">3</div><div><h2>Fill in a test application</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <p>Fill in the form with this person:</p>
+  <table class="test">
+    <tr><th>Box</th><th>Type or pick</th></tr>
+    <tr><td>Surname / First name</td><td>Mistry / Raj</td></tr>
+    <tr><td>Address / Postcode</td><td>4 Elm Road / W5 1AA</td></tr>
+    <tr><td>Phone</td><td>07700900999</td></tr>
+    <tr><td>Pass type</td><td>Adult</td></tr>
+    <tr><td>Date applied</td><td>today's date</td></tr>
+    <tr><td>Requested area</td><td>Medium Lane</td></tr>
+    <tr><td>Status</td><td>Successful</td></tr>
+  </table>
+  <p>Now look at row 19. <b>Every detail should be there</b>, including £180.00 and Medium Lane.</p>
+  <details><summary>💡 Hint: the date shows a number like 46365</summary>
+    <p>That's a date in disguise. Click G19, then <b>Home → Number format → Short Date</b>.</p>
+  </details>
+  <label class="check"><input type="checkbox"> Row 19 matches my form</label>
+</section>
+
+<section class="card step" data-step="4">
+  <div class="step-head"><div class="num">4</div><div><h2>Start recording</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <div class="warn"><b>⚠ Read first:</b> from now on, Excel records <b>every click</b>. Do only Steps 5, 6 and 7, then stop. Go slowly. Excel doesn't record time.</div>
+  <ol class="do">
+    <li>Click the <b>View</b> tab.</li>
+    <li>Click the arrow under <b>Macros</b>, then <b>Record Macro…</b></li>
+    <li>Name it <code>SaveApplication</code> (no spaces!) and click <b>OK</b>.</li>
+  </ol>
+  <div class="two">
+    <div class="xl">
+      <div class="tabs"><span>File</span><span>Home</span><span>Insert</span><span>Data</span><span class="on">View</span></div>
+      <div class="ribbon"><span class="btn">Zoom</span><span class="btn">Freeze Panes</span><div><span class="btn hl">Macros ▾</span>
+        <div class="menu" style="margin-top:6px"><div>View Macros</div><div class="hl">Record Macro…</div><div>Use Relative References</div></div></div>
+      </div>
+    </div>
+    <div class="dialog">
+      <div class="t">Record Macro</div>
+      <div class="b">Macro name:<div class="field hl">SaveApplication</div>
+      Store macro in:<div class="field">This Workbook</div>
+      <div class="ok"><span class="btn hl">OK</span><span class="btn">Cancel</span></div></div>
+    </div>
+  </div>
+  <details><summary>💡 Hint: I made a mistake while recording</summary>
+    <p>Don't panic. Stop recording (Step 8). Then go to <b>View → Macros → View Macros</b>, pick <b>SaveApplication</b>, click <b>Delete</b> and start again from Step 4.</p>
+  </details>
+  <label class="check"><input type="checkbox"> I can see the recording square ⬛ at the bottom of the screen</label>
+</section>
+
+<section class="card step" data-step="5">
+  <div class="step-head"><div class="num">5</div><div><h2>Make space on Pass Holders</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <div class="warn"><b>⚠ Do this BEFORE you copy anything.</b> Otherwise the menu says <i>Insert Copied Cells</i>, which is wrong.</div>
+  <ol class="do">
+    <li>Click the <b>Pass Holders</b> sheet tab.</li>
+    <li><b>Left-click the number 3</b> on the left (the row header). The whole row goes grey.</li>
+    <li><b>Right-click the same 3</b>, then click <b>Insert</b>.</li>
+  </ol>
+  <div class="xl">
+    <table class="grid">
+      <tr><th>1</th><td class="hd" style="background:#0B6E8A">Surname</td><td class="hd" style="background:#0B6E8A">First name</td><td class="hd" style="background:#0B6E8A">Address</td></tr>
+      <tr><th>2</th><td></td><td></td><td></td></tr>
+      <tr><th class="hl">3</th><td class="g"></td><td class="g"></td><td class="g"></td></tr>
+      <tr><th>4</th><td>Khan</td><td>Amira</td><td>12 Elm Grove</td></tr>
+    </table>
+    <div class="menu" style="margin:6px"><div>Cut</div><div>Copy</div><div>Paste</div><hr><div class="hl">Insert</div><div>Delete</div><div>Clear Contents</div></div>
+  </div>
+  <div class="why"><b>Why Insert?</b> Each new person goes in a fresh row 3 and pushes everyone else down. Nobody gets overwritten.</div>
+  <label class="check"><input type="checkbox"> A new empty row 3 is in place</label>
+</section>
+
+<section class="card step" data-step="6">
+  <div class="step-head"><div class="num">6</div><div><h2>Copy the transfer row and paste the values</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <ol class="do">
+    <li>Click the <b>Form</b> sheet tab.</li>
+    <li>Select <b>A19 to K19</b>. Click A19, hold the mouse button down and drag to K19.</li>
+    <li>Press <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li>
+    <li>Click the <b>Pass Holders</b> tab. <b>Left-click A3</b>, then <b>right-click A3</b>.</li>
+    <li>Under <i>Paste Options</i>, click <b>Values</b> (the <b>123</b> icon).</li>
+    <li>Press <kbd>Esc</kbd> to stop the moving dotted line.</li>
+  </ol>
+  <div class="two">
+    <div class="xl" style="padding:10px">
+      <b style="font-size:13px">Paste Options:</b>
+      <div class="pastebox"><span>📋</span><span class="hl">123</span><span>fx</span><span>%</span></div>
+      <p style="font-size:12px;margin:6px 0 0;color:#555">Pick <b>123 = Values</b></p>
+    </div>
+    <div class="xl"><table class="grid">
+      <tr><th>3</th><td class="new">Mistry</td><td class="new">Raj</td><td class="new">4 Elm Road</td><td class="new">…</td></tr>
+      <tr><th>4</th><td>Khan</td><td>Amira</td><td>12 Elm Grove</td><td>…</td></tr>
+    </table></div>
+  </div>
+  <div class="why"><b>Why Values?</b> A normal paste would copy <code>=C4</code>. When the form is cleared, the name would disappear from Pass Holders too. Values keeps the real name.</div>
+  <label class="check"><input type="checkbox"> Raj Mistry is in row 3 of Pass Holders</label>
+</section>
+
+<section class="card step" data-step="7">
+  <div class="step-head"><div class="num">7</div><div><h2>Clear the form for the next person</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <ol class="do">
+    <li>Click the <b>Form</b> sheet tab.</li>
+    <li>Select <b>C4 to C12</b>, the yellow and blue boxes only. Drag from C4 down to C12.</li>
+    <li>Press <kbd>Delete</kbd>.</li>
+    <li>Click <b>C4</b>, so the form is ready for the next person.</li>
+  </ol>
+  <div class="warn"><b>⚠ Stop at C12.</b> Don't clear C13 or C14 (grey). They hold formulas. If you delete them, the price and area stop working.</div>
+  <label class="check"><input type="checkbox"> The yellow and blue boxes are empty and the grey ones are still there</label>
+</section>
+
+<section class="card step" data-step="8">
+  <div class="step-head"><div class="num">8</div><div><h2>Stop recording</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <p>Go to <b>View → Macros → Stop Recording</b>. You can also click the small square ⬛ in the bottom-left corner.</p>
+  <div class="warn"><b>⚠ Check it really stopped:</b> open <b>View → Macros</b> again. It should say <b>Record Macro</b>, not Stop Recording.</div>
+  <div class="xl"><div class="status"><span>Ready <span class="stopsq hl"></span> ← click to stop</span><span>100%</span></div></div>
+  <label class="check"><input type="checkbox"> Recording has stopped</label>
+</section>
+
+<section class="card step" data-step="9">
+  <div class="step-head"><div class="num">9</div><div><h2>Add a button and save as .xlsm</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <ol class="do">
+    <li>On the <b>Form</b> sheet, go to <b>Insert → Shapes</b> and pick a <b>rounded rectangle</b>.</li>
+    <li>Draw it next to the form and type <b>Save Application</b> on it.</li>
+    <li><b>Right-click the shape → Assign Macro…</b> Pick <b>SaveApplication</b> and click <b>OK</b>.</li>
+    <li><b>File → Save As</b>. For the file type, choose <b>Excel Macro-Enabled Workbook (*.xlsm)</b>.</li>
+  </ol>
+  <div class="two">
+    <div><div class="shape" style="background:#0B6E8A">💾 Save Application</div>
+      <div class="menu"><div>Edit Text</div><div>Copy</div><hr><div class="hl">Assign Macro…</div><div>Format Shape…</div></div></div>
+    <div class="dialog"><div class="t">Save As</div><div class="b">File name:<div class="field">Lido_YourName</div>
+      Save as type:<div class="field hl">Excel Macro-Enabled Workbook (*.xlsm)</div></div></div>
+  </div>
+  <div class="warn"><b>⚠ Saved as .xlsx?</b> Excel deletes your macro without warning.</div>
+  <label class="check"><input type="checkbox"> I have a working button, and the file is saved as .xlsm 🥉</label>
+</section>
+
+<section class="card step" data-step="10">
+  <div class="step-head"><div class="num">10</div><div><h2>Test it</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+  <p>Enter each person and click <b>Save Application</b>. Write the <b>actual result</b> in your notes. This is a real test plan, just like the one in your assignment.</p>
+  <table class="test">
+    <tr><th>#</th><th>Test data</th><th>Expected result</th></tr>
+    <tr><td>1</td><td>Chen, Wei · Junior · <b>No preference</b> · Successful</td><td>Row 3. Price £90. Area = the one with the most spaces left (Family Zone). Form clears.</td></tr>
+    <tr><td>2</td><td>Patel, Riya · Concession · Slow Lane · <b>Pending</b></td><td>Row 3. Wei moves to row 4. Slow Lane spaces left do <b>not</b> change (not Successful yet).</td></tr>
+    <tr><td>3</td><td>Look at <b>Pass Types</b></td><td>Medium Lane has 1 less space than in Step 1 (Raj). Family Zone has 1 less (Wei).</td></tr>
+    <tr><td>4</td><td>Type <b>Gold</b> as the pass type</td><td>Error message. Not allowed.</td></tr>
+    <tr><td>5</td><td>Type a phone number with 10 digits</td><td>Error message: must be 11 digits.</td></tr>
+  </table>
+  <details><summary>🛠 Stuck? Common problems</summary>
+    <ul>
+      <li><b>Button does nothing:</b> right-click it → Assign Macro → check SaveApplication is chosen.</li>
+      <li><b>"Macros have been disabled" bar:</b> click <b>Enable Content</b> at the top.</li>
+      <li><b>An old person disappeared:</b> you pasted over row 3 without inserting first. Delete the macro and record it again.</li>
+      <li><b>Shows =C4 instead of a name:</b> you used normal Paste, not <b>Values</b>.</li>
+      <li><b>Price or area stopped working:</b> you cleared C13 or C14. Press <kbd>Ctrl</kbd> + <kbd>Z</kbd>, or download the starter file again.</li>
+      <li><b>"Out of stack space" error:</b> you didn't stop recording before testing. Delete the macro and record it again.</li>
+      <li><b>Menu says "Insert Copied Cells":</b> you copied first. Press <kbd>Esc</kbd>, then do Step 5 before Step 6.</li>
+      <li><b>Date shows a number:</b> format column G on Pass Holders as <b>Short Date</b>.</li>
+    </ul>
+  </details>
+  <label class="check"><input type="checkbox"> All 5 tests give the expected result</label>
+</section>
+
+  </div>
+  <div class="navrow"><button class="ghost" id="prevStep">⬅ Back</button><button class="go" id="nextStep">Next step ➜</button></div>
+</section>
+
+<!-- FOOTBALL -->
+<section class="panel" id="p-football">
+  <div class="card" style="border-left:6px solid var(--green)">
+    <h2>⚽ Use this in your football club spreadsheet</h2>
+    <p>The <b>method is the same</b>. Only the names, boxes and columns change. Use this table to plan your own version.</p>
+    <table class="map">
+      <tr><th>Westbrook Lido (today)</th><th>Your football club</th></tr>
+      <tr><td>Form sheet</td><td>Your data entry form</td></tr>
+      <tr><td>Pass Holders sheet</td><td>Worksheet 1: Ticket-holder details</td></tr>
+      <tr><td>Pass Types sheet</td><td>Worksheet 3: Season-ticket type details</td></tr>
+      <tr><td>Adult, Junior, Concession</td><td>Adult, Child, Concession</td></tr>
+      <tr><td>Swimming areas (lanes)</td><td>Your seating areas (stands)</td></tr>
+      <tr><td>Requested area → Allocated area</td><td>Requested seating area → Allocated seating area</td></tr>
+      <tr><td>Macro: SaveApplication</td><td>Your macro, e.g. SaveTicketHolder</td></tr>
+    </table>
+    <h3>Your plan</h3>
+    <div class="gold-list">
+      <label><input type="checkbox" data-fb="1"><span>I have listed every box my form needs, using the brief: name, address, contact details, ticket type, date of application, requested seating area and anything else.</span></label>
+      <label><input type="checkbox" data-fb="2"><span>I have written down my Ticket-holder columns in order, and my transfer row will be in <b>the same order</b>.</span></label>
+      <label><input type="checkbox" data-fb="3"><span>I know which boxes staff type in, and which work themselves out (price, allocated area, ticket code, expiry date).</span></label>
+      <label><input type="checkbox" data-fb="4"><span>I have written a test plan with at least one normal, one boundary and one erroneous test for my macro.</span></label>
+    </div>
+    <div class="warn"><b>⚠ Make it your own.</b> Don't copy the lido layout. Your brief has different boxes, such as the expiry date and a successful / not successful column. Your design must come from <b>your</b> brief.</div>
+    <div class="why"><b>Evidence tip:</b> screenshot your form before and after clicking Save, and the Pass Holders rows. These screenshots show testing (P5). If you change something after testing, screenshot that too (M4).</div>
+  </div>
+</section>
+
+<!-- STRETCH -->
+<section class="panel" id="p-stretch">
+  <div class="card" style="border-left:6px solid #eab308">
+    <h2>🥇 Gold challenges</h2>
+    <p id="stretchNote"></p>
+    <div class="gold-list">
+      <label><input type="checkbox" data-gold="1"><span><b>Menu:</b> add a sheet called <b>Menu</b>. Record tiny macros that each click one sheet tab, e.g. <code>GoToForm</code>, <code>GoToPassHolders</code>. Give each one a button. Your football brief asks for a menu, and this is how you build it.</span></label>
+      <label><input type="checkbox" data-gold="2"><span><b>Look under the hood:</b> press <kbd>Alt</kbd> + <kbd>F11</kbd> to see the code Excel wrote. Find the line that inserts the row and the line that pastes values. Above each one, add a comment starting with <code>'</code> that explains it in your own words.</span></label>
+      <label><input type="checkbox" data-gold="3"><span><b>Stop empty forms:</b> click Save Application with an empty form. What goes wrong? Now fix it. Press <kbd>Alt</kbd> + <kbd>F11</kbd>. Straight under the line <code>Sub SaveApplication()</code>, add:
+<pre class="vba">If Sheets("Form").Range("C4").Value = "" Then
+    MsgBox "Type a surname before saving."
+    Exit Sub
+End If</pre>
+Save it and test it with an empty form. Can you add one more check of your own, such as Pass type?</span></label>
+      <label><input type="checkbox" data-gold="4"><span><b>Think deeper:</b> the area with the most space is worked out <i>before</i> saving, and then the <b>value</b> is pasted. Why is that better than putting the formula on the Pass Holders sheet? (Hint: what would happen to Raj's area when the next person joins?)</span></label>
+      <label><input type="checkbox" data-gold="5"><span><b>Justify (D2):</b> in 3–4 sentences, explain why you would use a recorded macro and a button rather than asking staff to type straight into Pass Holders. Talk about speed, mistakes and ease of use.</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- EXIT -->
+<section class="panel" id="p-exit">
+  <div class="card">
+    <h2>🏁 Exit quiz <span class="badge" id="exitBadge">Not done</span></h2>
+    <p><b>Do this when your teacher says</b>, even if you haven't finished every step.</p>
+    <div id="exitQuiz"></div>
+  </div>
+</section>
+
+<!-- MY PROGRESS -->
+<section class="panel" id="p-mine">
+  <div class="card">
+    <h2>📈 My progress today</h2>
+    <div class="mine">
+      <div><b id="mEntry">–</b>Entry quiz</div>
+      <div><b id="mSteps">–</b>Steps done</div>
+      <div><b id="mTier">–</b>Level</div>
+      <div><b id="mExit">–</b>Exit quiz</div>
+    </div>
+    <p id="mMsg" style="font-weight:600;margin-top:14px"></p>
+    <h3>My targets: start → end</h3>
+    <div id="mTargets"></div>
+  </div>
+</section>
+
+</main>
+
+<dialog id="aaDlg"><div class="dlg">
+  <h2>⚙ Make it easier to use</h2>
+  <p class="sync">Your choices stay on this computer only.</p>
+  <div class="opt"><span>Colours</span><div class="seg" data-set="theme"><button data-v="light">☀ Light</button><button data-v="dark">🌙 Dark</button></div></div>
+  <div class="opt"><span>Text size</span><div class="seg" data-set="size"><button data-v="0">A</button><button data-v="1" style="font-size:18px">A</button><button data-v="2" style="font-size:21px">A</button></div></div>
+  <div class="opt"><label for="o-easy">Easy-read font and spacing</label><input type="checkbox" class="switch" id="o-easy" data-flag="easy"></div>
+  <div class="opt"><label for="o-hc">High contrast</label><input type="checkbox" class="switch" id="o-hc" data-flag="hc"></div>
+  <div class="opt"><label for="o-reader">Read-aloud buttons 🔊</label><input type="checkbox" class="switch" id="o-reader" data-flag="reader"></div>
+  <div class="opt" style="border:none"><label for="o-still">Stop moving effects</label><input type="checkbox" class="switch" id="o-still" data-flag="still"></div>
+  <div class="navrow"><button class="ghost" id="aaReset">Reset</button><button class="go" id="aaClose">Done</button></div>
+</div></dialog>
+
+<footer>Unit 9 Spreadsheet Development · Westbrook Lido practice task</footer>
+
+<script>
+const KEY='u9-l4-lido-v1', AKEY='u9-a11y';
+function load(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load(KEY); S.steps=S.steps||{}; S.stuck=S.stuck||{}; S.gold=S.gold||{}; S.fb=S.fb||{}; S.tB=S.tB||[]; S.tA=S.tA||[];
+let A=load(AKEY), cur=1;
+const $=id=>document.getElementById(id);
+const steps=[...document.querySelectorAll('.step')], N=steps.length;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const RATE=['😟 Not yet','🙂 A bit','😎 I can do this'];
+const TARGETS=[
+ 'ALL: Record a macro that saves one application from the form to the Pass Holders sheet.',
+ 'MOST: Test the macro with several applications and explain why it uses Insert and Paste Values.',
+ 'SOME: Plan the same macro for my football club, and add a menu or a check that stops empty forms.'];
+const CONF=['😟 Guessing','🙂 Fairly sure','😎 Very sure'];
+const QUIZ={
+ entry:[
+  {level:'ALL',ask:'What is a macro?',options:['A saved list of actions Excel can repeat','A type of chart','A very large spreadsheet','A formula that adds numbers'],a:0,why:'A macro saves your clicks so Excel can repeat them with one click.'},
+  {level:'ALL',ask:'Which file type keeps your macros?',options:['.xlsx','.xlsm','.csv','.docx'],a:1,why:'The "m" in .xlsm means macro. Saving as .xlsx deletes them.'},
+  {level:'ALL',ask:'The formula =C4 in another cell will…',options:['Delete C4','Show whatever is in C4','Add 4 to C','Copy C4 forever, even if C4 changes'],a:1,why:'=C4 shows what is in C4, and updates when C4 changes.'},
+  {level:'MOST',ask:'Why does the price on a form use VLOOKUP?',options:['To make it bold','So it is found from the prices table and can\'t be typed wrong','To sort the list','So the user can type any price'],a:1,why:'VLOOKUP finds the price for the pass type, so staff can\'t type a wrong price.'},
+  {level:'MOST',ask:'A drop-down list on Pass type mainly helps with…',options:['Accuracy – no spelling mistakes like "Adlut"','Making the file smaller','Printing','Charts'],a:0,why:'Users can only pick allowed values, so the data stays accurate.'},
+  {level:'SOME',ask:'A form goes DOWN the page but the data list goes ACROSS. What is the simplest fix?',options:['Type the data twice','Build one transfer row that puts the boxes in a line','Turn the screen sideways','Use a chart'],a:1,why:'A transfer row (=C4, =C5, …) lines everything up so it can be copied in one go.'}],
+ exit:[
+  {level:'ALL',ask:'Where do you start recording a macro?',options:['Home → Paste','View → Macros → Record Macro','Insert → Chart','File → Print'],a:1,why:'View → Macros → Record Macro starts the recorder.'},
+  {level:'ALL',ask:'Why do we insert a new row 3 before pasting?',options:['To make the sheet look nice','So new people never overwrite old ones','To delete old data','Excel needs it to save'],a:1,why:'Inserting pushes old rows down, so nobody is overwritten.'},
+  {level:'ALL',ask:'Why do we use Paste Values, not a normal paste?',options:['It is faster','So the real details stay after the form is cleared','It adds colours','It sorts the data'],a:1,why:'A normal paste copies =C4. When the form clears, the details would vanish.'},
+  {level:'MOST',ask:'Why must you NOT clear C13 and C14 on the form?',options:['They hold the price and area formulas','They are empty anyway','They are protected','They are hidden'],a:0,why:'Deleting them breaks the price and area for every future application.'},
+  {level:'MOST',ask:'Riya is saved as Pending. What happens to Slow Lane "spaces left"?',options:['Goes down by 1','Stays the same – only Successful counts','Goes up by 1','Shows an error'],a:1,why:'The COUNTIFS only counts Successful pass holders.'},
+  {level:'SOME',ask:'Someone clicks Save with an EMPTY form. Best fix?',options:['Tell staff to be careful','Add a check at the start of the macro that stops if the surname is empty','Delete the button','Save as .xlsx'],a:1,why:'An If check with Exit Sub stops bad data before it is saved. That improves accuracy.'}]
+};
+function setSync(t){$('sync').textContent=t;}
+
+/* accessibility */
+function applyA(){const b=document.body;b.classList.toggle('dark',A.theme==='dark');b.classList.remove('t1','t2');if(A.size==='1')b.classList.add('t1');if(A.size==='2')b.classList.add('t2');
+ ['easy','hc','reader','still'].forEach(f=>b.classList.toggle(f,!!A[f]));
+ document.querySelectorAll('[data-set]').forEach(g=>g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===(g.dataset.set==='theme'?(A.theme||'light'):(A.size||'0')))));
+ document.querySelectorAll('[data-flag]').forEach(x=>x.checked=!!A[x.dataset.flag]);}
+function saveA(){try{localStorage.setItem(AKEY,JSON.stringify(A))}catch(e){}applyA();}
+$('aaBtn').onclick=()=>$('aaDlg').showModal();$('aaClose').onclick=()=>$('aaDlg').close();$('aaReset').onclick=()=>{A={};saveA();};
+document.querySelectorAll('[data-set] button').forEach(b=>b.onclick=()=>{A[b.parentNode.dataset.set]=b.dataset.v;saveA();});
+document.querySelectorAll('[data-flag]').forEach(x=>x.onchange=()=>{A[x.dataset.flag]=x.checked;saveA();});
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(b.closest('.step').innerText.replace(/🔊 Read aloud/g,'').replace(/\s+/g,' ')));
+applyA();
+
+/* tabs */
+function showTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));S.tab=t;save();window.scrollTo(0,0);if(t==='build')showStep(cur);}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(!b.disabled)showTab(b.dataset.tab);});
+
+/* start */
+function okStart(){$('startBtn').disabled=!($('sGroup').value&&$('sTyped').value.trim().split(/\s+/).length>=2);}
+$('sGroup').onchange=okStart;$('sTyped').oninput=okStart;
+$('startBtn').onclick=()=>{S.campus=$('sGroup').value;S.name=$('sTyped').value.trim();S.startedAt=new Date().toISOString();save();begin(false);};
+function begin(returning){$('loginCard').style.display='none';$('targetCard').style.display='block';
+ $('who').innerHTML='👤 <b>'+esc(S.name)+'</b> · '+esc(S.campus)+' <button class="reset" onclick="notMe()">Not you?</button>';
+ drawRate('rateBefore','tB');drawQuiz('entry');drawQuiz('exit');cur=firstOpen();render();if(returning&&S.tab)showTab(S.tab);}
+function notMe(){if(confirm('Clear this page for a different student?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload();}}
+
+/* ratings */
+function drawRate(boxId,key){const box=$(boxId);if(!box)return;box.innerHTML='';
+ TARGETS.forEach((o,i)=>{const lv=o.split(':')[0],txt=o.split(':').slice(1).join(':').trim();const d=document.createElement('div');d.className='row';
+  d.innerHTML='<p><span class="lvl '+lv+'">'+lv+'</span>'+esc(txt)+'</p><div class="opts">'+RATE.map((r,j)=>'<button type="button" data-j="'+(j+1)+'">'+r+'</button>').join('')+'</div>';
+  d.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',S[key][i]===+b.dataset.j);
+   b.onclick=()=>{S[key][i]=+b.dataset.j;save();d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render();if(key==='tA'&&window._exitCheck)window._exitCheck();};});
+  box.appendChild(d);});}
+$('toEntry').onclick=()=>showTab('entry');
+
+/* quizzes (marked on this page) */
+function drawQuiz(kind){const Q=QUIZ[kind],box=$(kind+'Quiz');
+ if(S[kind]){box.innerHTML=feedbackHTML(kind);return;}
+ let h='';Q.forEach((q,i)=>{h+='<div class="q" data-i="'+i+'"><p><span class="lvl '+q.level+'">'+q.level+'</span>'+(i+1)+'. '+esc(q.ask)+' <button type="button" class="speak" data-say="'+i+'">🔊</button></p>'+
+  q.options.map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div>';});
+ h+='<h3>How sure were you about your answers?</h3><div class="conf" data-conf>'+CONF.map(c=>'<button type="button" style="font-size:15px">'+c+'</button>').join('')+'</div>';
+ if(kind==='exit')h+='<h3>Now rate today\'s targets again. Be honest.</h3><div class="rate" id="rateAfter"></div>';
+ h+='<button class="go" data-submit disabled>Submit</button> <span class="sync" data-msg></span>';box.innerHTML=h;
+ if(kind==='exit')drawRate('rateAfter','tA');
+ box.querySelectorAll('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();const q=Q[+b.dataset.say];speak(q.ask+'. Options: '+q.options.join('. '));});
+ const ans=new Array(Q.length).fill(null);let conf='';
+ box.querySelectorAll('.q').forEach(qd=>qd.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{qd.querySelectorAll('button[data-j]').forEach(x=>{x.style.background='';x.style.fontWeight=''});
+  b.style.background=document.body.classList.contains('dark')?'#1e3a8a':'#dbeafe';b.style.fontWeight='700';ans[+qd.dataset.i]=+b.dataset.j;check();}));
+ box.querySelectorAll('[data-conf] button').forEach(b=>b.onclick=()=>{conf=b.textContent;box.querySelectorAll('[data-conf] button').forEach(x=>x.classList.toggle('on',x===b));check();});
+ const sub=box.querySelector('[data-submit]'),msg=box.querySelector('[data-msg]');
+ function check(){const left=ans.filter(a=>a===null).length,rl=kind==='exit'?TARGETS.length-S.tA.filter(Boolean).length:0;
+  sub.disabled=!!left||!conf||rl>0;msg.textContent=left?left+' question(s) left':(!conf?'Choose how sure you were':(rl>0?'Rate all 3 targets':''));}
+ if(kind==='exit')window._exitCheck=check;check();
+ sub.onclick=()=>{const fb=Q.map((q,i)=>({right:ans[i]===q.a,answer:q.options[q.a],why:q.why}));
+  S[kind]={score:fb.filter(f=>f.right).length,total:Q.length,feedback:fb,conf};save();box.innerHTML=feedbackHTML(kind);render();};}
+function feedbackHTML(kind){const Q=QUIZ[kind],X=S[kind];
+ let h='<p class="lockmsg">You scored '+X.score+'/'+X.total+'. Read why for any ❌.'+(kind==='entry'?' Then go to <b>2 · Build it</b>.':' See <b>My progress</b>.')+'</p>';
+ Q.forEach((q,i)=>{const f=X.feedback[i];h+='<div class="q"><p><span class="lvl '+q.level+'">'+q.level+'</span>'+(i+1)+'. '+esc(q.ask)+'</p><div class="fb">'+(f.right?'✅ <b>Correct.</b> ':'❌ <b>Answer: '+esc(f.answer)+'.</b> ')+esc(f.why)+'</div></div>';});
+ if(kind==='entry')h+='<div class="navrow"><span></span><button class="go" onclick="showTab(\'build\')">Go to the steps ➜</button></div>';return h;}
+
+/* steps */
+function firstOpen(){for(let n=1;n<=N;n++)if(!S.steps[n])return n;return N;}
+function showStep(n){cur=Math.max(1,Math.min(N,n));steps.forEach(s=>s.classList.toggle('show',+s.dataset.step===cur));
+ $('prevStep').style.visibility=cur>1?'visible':'hidden';const nx=$('nextStep');
+ if(cur<N){nx.textContent=S.steps[cur]?'Next step ➜':'Tick this step to go on';nx.disabled=!S.steps[cur];}
+ else{nx.textContent=S.steps[cur]?'Done! Go to Your football club ➜':'Tick this step to finish';nx.disabled=!S.steps[cur];}renderStrip();}
+$('prevStep').onclick=()=>{showStep(cur-1);window.scrollTo(0,0);};
+$('nextStep').onclick=()=>{if(cur<N){showStep(cur+1);window.scrollTo(0,0);}else showTab('football');};
+function renderStrip(){const open=firstOpen();$('strip').innerHTML=steps.map(s=>{const n=+s.dataset.step;
+ return '<button type="button" data-n="'+n+'" class="'+(S.steps[n]?'done ':'')+(n===cur?'cur ':'')+(S.stuck[n]?'stuckon':'')+'"'+(n>open?' disabled':'')+'>'+n+'</button>';}).join('');
+ $('strip').querySelectorAll('button').forEach(b=>b.onclick=()=>showStep(+b.dataset.n));}
+steps.forEach(s=>{const n=s.dataset.step,cb=s.querySelector('.check input');
+ cb.addEventListener('change',()=>{S.steps[n]=cb.checked;if(cb.checked)S.stuck[n]=false;save();render();showStep(+n);});
+ const b=document.createElement('button');b.className='stuck';b.type='button';
+ b.onclick=()=>{S.stuck[n]=!S.stuck[n];save();render();renderStrip();};s.appendChild(b);});
+document.querySelectorAll('[data-gold]').forEach(cb=>cb.addEventListener('change',()=>{S.gold[cb.dataset.gold]=cb.checked;save();render();}));
+document.querySelectorAll('[data-fb]').forEach(cb=>cb.addEventListener('change',()=>{S.fb[cb.dataset.fb]=cb.checked;save();render();}));
+function tier(){const d=n=>!!S.steps[n];const nine=[1,2,3,4,5,6,7,8,9].every(d),all=nine&&d(10);
+ const fb=Object.values(S.fb).filter(Boolean).length>=4,g=Object.values(S.gold).filter(Boolean).length;
+ return all&&fb&&g>=2?'Gold':all&&fb?'Silver':nine?'Bronze':'Working';}
+
+function render(){const en=!!S.entry,ex=!!S.exit,done=Object.values(S.steps).filter(Boolean).length,rated=S.tB.filter(Boolean).length>=TARGETS.length;
+ $('toEntry').disabled=!rated;$('toEntry').textContent=rated?'Next: entry quiz ➜':'Rate all 3 targets first';
+ const lock={entry:!(S.name&&rated),build:!en,football:!en,stretch:!en,exit:!en,mine:!S.name};
+ document.querySelectorAll('.tab').forEach(b=>{const t=b.dataset.tab;if(t!=='start')b.disabled=lock[t];
+  b.classList.toggle('done',t==='start'?rated:t==='entry'?en:t==='build'?done===N:t==='football'?Object.values(S.fb).filter(Boolean).length>=4:t==='stretch'?tier()==='Gold':t==='exit'?ex:false);});
+ $('entryBadge').textContent=en?'✓ '+S.entry.score+'/'+S.entry.total:'Not done';$('exitBadge').textContent=ex?'✓ '+S.exit.score+'/'+S.exit.total:'Not done';
+ steps.forEach(s=>{const n=s.dataset.step,cb=s.querySelector('.check input');cb.checked=!!S.steps[n];s.classList.toggle('done',cb.checked);
+  const b=s.querySelector('.stuck');b.classList.toggle('on',!!S.stuck[n]);b.textContent=S.stuck[n]?'🙋 Hand up – click when sorted':"🙋 I'm stuck on this step";b.style.display=cb.checked?'none':'';});
+ document.querySelectorAll('[data-gold]').forEach(cb=>cb.checked=!!S.gold[cb.dataset.gold]);
+ document.querySelectorAll('[data-fb]').forEach(cb=>cb.checked=!!S.fb[cb.dataset.fb]);
+ $('stretchNote').innerHTML=done===N?'Tick each one when it\'s done. Do <b>2 or more</b> for Gold.':'You can start these any time, but <b>Gold needs all 10 steps and your football plan first</b> ('+done+'/10 steps done).';
+ const t=tier(),tb=$('tierBadge');tb.textContent=t==='Working'?'Working… '+done+'/'+N:t;tb.className='badge '+t.toLowerCase();
+ $('mEntry').textContent=en?S.entry.score+'/6':'–';$('mSteps').textContent=done+'/'+N;$('mTier').textContent=t==='Working'?'–':t;$('mExit').textContent=ex?S.exit.score+'/6':'–';
+ const g=en&&ex?S.exit.score-S.entry.score:null;
+ $('mMsg').textContent=g==null?(en?'Keep going. Do the exit quiz when your teacher says.':''):g>0?'🚀 You improved by '+g+'. That is real progress.':g===0?'Same score as the start. Ask your teacher which question to look at again.':'Lower than the start. Talk to your teacher about the questions you missed.';
+ $('mTargets').innerHTML=TARGETS.map((o,i)=>'<p><span class="lvl '+o.split(':')[0]+'">'+o.split(':')[0]+'</span>'+esc(o.split(':').slice(1).join(':').trim())+'<br>'+(S.tB[i]?RATE[S.tB[i]-1]:'–')+' → '+(S.tA[i]?RATE[S.tA[i]-1]:'–')+'</p>').join('');
+ setSync('Saved on this computer');}
+if(S.name)begin(true);
+</script>
+</body>
+</html>
