@@ -261,6 +261,16 @@ body.dark .stuckplan{background:#3a3420}
 .xl .tabs{position:static;overflow:visible;border:none}
 .evidence{background:#f5f3ff;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
 .evidence b{color:#6d28d9}
+.files{display:grid;gap:8px;margin:8px 0 14px}
+.file{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink);text-decoration:none}
+a.file:hover{border-color:var(--green);background:var(--green-l)}
+.file .fi{font-size:26px}
+.file small{display:block;color:var(--muted);font-size:14px}
+.file .go-ic{margin-left:auto;font-size:20px;color:var(--green)}
+.file.nolink{background:#f8fafc;border-style:dashed}
+body.dark .file{background:#1b2129}body.dark .file.nolink{background:#161b21}
+.tab[data-tab=files]{margin-left:auto}
+@media print{#p-files{display:none !important}}
 body.dark .evidence{background:#241f3a}
 </style>
 </head>
@@ -278,6 +288,7 @@ body.dark .evidence{background:#241f3a}
   <button class="tab" data-tab="stretch" disabled>3 · Stretch</button>
   <button class="tab" data-tab="exit" disabled>4 · Exit quiz</button>
   <button class="tab" data-tab="mine" disabled>My progress</button>
+  <button class="tab" data-tab="files">📁 Files</button>
 </div></nav>
 <div class="statusline"><span id="who"></span><span><span class="badge" id="tierBadge">Working…</span> <span class="sync" id="sync"></span></span></div>
 
@@ -286,6 +297,7 @@ body.dark .evidence{background:#241f3a}
 <section class="panel on" id="p-start">
   <div class="card" id="loginCard">
     <h2>👋 Start here</h2>
+    <p><b>How this page works:</b> ① pick your name → ② rate today's targets → ③ entry quiz → ④ follow the steps and tick each one → ⑤ exit quiz. Everything you need is in the <b>📁 Files</b> tab at the top.</p>
     <label><b>Your campus</b><select id="sGroup"><option value="">Choose…</option><option>Ealing</option><option>Southall</option></select></label>
     <label><b>Your name</b><select id="sName" disabled><option value="">Choose your campus first</option></select></label>
     <button class="go" id="startBtn" disabled>Start the lesson ➜</button>
@@ -296,6 +308,8 @@ body.dark .evidence{background:#241f3a}
     <p>Each step shows a finished example for <b>Westbrook Lido</b>. Then you do the same for the football club, in your <b>Design Workshop</b> document. This is your evidence for <b>P2, P3, M2</b> and <b>D2</b>.</p>
     <p><b>How sure are you about each target right now?</b> Be honest. You'll answer again at the end.</p>
     <div class="rate" id="rateBefore"></div>
+    <h3>📁 Open these files first</h3>
+    <div class="files"><a class="file" href="Football_Design_Workshop.docx" download><span class="fi">📝</span><span><b>Football Design Workshop (your design document)</b><small>Open it from Google Classroom. Not there? Download it here and save it with your name.</small></span><span class="go-ic">⬇</span></a><a class="file" href="Football_Assignment_Brief.pdf" target="_blank" rel="noopener"><span class="fi">📄</span><span><b>Assignment brief: Football Club Season Tickets</b><small>The scenario and what Task 2 asks for. Read the scenario on page 1 first.</small></span><span class="go-ic">↗</span></a><a class="file" href="P2_Worked_Example_Lido.pdf" target="_blank" rel="noopener"><span class="fi">⭐</span><span><b>Worked example: purpose and requirements (Westbrook Lido)</b><small>A finished purpose and requirements list for the Lido. Use it as a model. Don't copy it.</small></span><span class="go-ic">↗</span></a><a class="file" href="Lesson5_Design_Steps.pdf" target="_blank" rel="noopener"><span class="fi">🖨</span><span><b>Printable steps for this lesson</b><small>The same steps as this page, on paper, in case the page stops working.</small></span><span class="go-ic">↗</span></a></div>
     <h3>⏱ Your 90 minutes</h3>
     <div class="timing"><div><b>0–10 min</b>Targets + entry quiz</div><div><b>10–40 min</b>Steps 1–5</div><div><b>40–70 min</b>Steps 6–8</div><div><b>70–80 min</b>Steps 9–10 or stretch</div><div><b>80–90 min</b>Exit quiz + upload</div></div>
     <div class="stuckplan"><b>Stuck? Do this, in order:</b> ① Open the 💡 hint. ② Look at the picture again. ③ Ask the person next to you. ④ Click <b>🙋 I'm stuck</b>, then go on to the next step and come back later.</div>
@@ -310,6 +324,15 @@ body.dark .evidence{background:#241f3a}
       </div>
     </details>
     <div class="navrow"><span></span><button class="go" id="toEntry" disabled>Next: entry quiz ➜</button></div>
+  </div>
+</section>
+
+<section class="panel" id="p-files">
+  <div class="card">
+    <h2>📁 Files for this lesson</h2>
+    <p>Everything you need is here. Click a file to open or download it. You can come back to this tab at any time.</p>
+    <div class="files"><a class="file" href="Football_Design_Workshop.docx" download><span class="fi">📝</span><span><b>Football Design Workshop (your design document)</b><small>Open it from Google Classroom. Not there? Download it here and save it with your name.</small></span><span class="go-ic">⬇</span></a><a class="file" href="Football_Assignment_Brief.pdf" target="_blank" rel="noopener"><span class="fi">📄</span><span><b>Assignment brief: Football Club Season Tickets</b><small>The scenario and what Task 2 asks for. Read the scenario on page 1 first.</small></span><span class="go-ic">↗</span></a><a class="file" href="P2_Worked_Example_Lido.pdf" target="_blank" rel="noopener"><span class="fi">⭐</span><span><b>Worked example: purpose and requirements (Westbrook Lido)</b><small>A finished purpose and requirements list for the Lido. Use it as a model. Don't copy it.</small></span><span class="go-ic">↗</span></a><a class="file" href="Lesson5_Design_Steps.pdf" target="_blank" rel="noopener"><span class="fi">🖨</span><span><b>Printable steps for this lesson</b><small>The same steps as this page, on paper, in case the page stops working.</small></span><span class="go-ic">↗</span></a></div>
+    <div class="why"><b>Where do I save my work?</b> Save your files with your name in the file name, e.g. <code>Football_YourName</code>. At the end of the lesson, upload them to the assignment on <b>Google Classroom</b>.</div>
   </div>
 </section>
 
@@ -351,6 +374,7 @@ body.dark .evidence{background:#241f3a}
   <div class="step-head"><div class="num">2</div><div><h2>Write the purpose (P2)</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
 
   <p>The <b>purpose</b> says what the spreadsheet is for and who it helps. Two or three sentences.</p>
+  <p>📄 Have the <a href="Football_Assignment_Brief.pdf" target="_blank" rel="noopener"><b>assignment brief</b></a> open. ⭐ For a full model, see the <a href="P2_Worked_Example_Lido.pdf" target="_blank" rel="noopener"><b>Lido worked example</b></a>.</p>
   <div class="see"><h4>👀 See it: Westbrook Lido purpose</h4><p style="margin:0"><i>"The spreadsheet will store every season-pass application in one place. It will work out prices, pass codes and areas automatically, and give the manager clear totals and charts. It will cut typing mistakes and save front-desk staff time."</i></p></div>
   <div class="see"><h4>👀 See it: who uses it</h4><table class="plan"><tr><th>User</th><th>What they do</th><th>What they need</th></tr><tr><td>Front-desk staff</td><td>Type in new applications</td><td>Quick, simple entry that stops mistakes</td></tr><tr><td>Lido manager</td><td>Checks sales and space left</td><td>Totals and charts they can read at a glance</td></tr></table></div>
   <div class="you"><h4>✍ Your turn: football club</h4><ol class="do"><li>In <b>Activity 1a</b>, write 2–3 sentences: what will the football club spreadsheet do, and who does it help?</li>
@@ -371,7 +395,7 @@ body.dark .evidence{background:#241f3a}
   </div>
   <div class="you"><h4>✍ Your turn: football club</h4><ol class="do"><li>In <b>Activity 1c</b>, write <b>at least 8</b> requirements. Number them R1, R2, R3…</li>
   <li>Cover all four types: <b>input</b>, <b>process</b>, <b>output</b> and <b>usability</b>.</li>
-  <li>Check every bullet in your brief is covered: ticket type, date, requested area, price, successful or not, ticket code, allocated area, expiry date, summary, menu.</li></ol></div>
+  <li>Check every bullet in your <a href="Football_Assignment_Brief.pdf" target="_blank" rel="noopener"><b>brief</b></a> is covered: ticket type, date, requested area, price, successful or not, ticket code, allocated area, expiry date, summary, menu.</li></ol></div>
   <details><summary>💡 Hint: how do I know which type it is?</summary><p><b>Input</b> = someone types it. <b>Process</b> = the spreadsheet works it out. <b>Output</b> = the manager reads it (totals, charts). <b>Usability</b> = makes it easy and safe to use (menu, drop-downs, messages).</p></details>
 
   <label class="check"><input type="checkbox"> I have at least 8 numbered requirements covering input, process, output and usability</label>
@@ -622,7 +646,7 @@ function tier(){const d=n=>!!S.steps[n];let b=true,all=true;for(let n=1;n<=N;n++
 function render(){const en=!!S.entry,ex=!!S.exit,done=Object.values(S.steps).filter(Boolean).length,rated=S.tB.filter(Boolean).length>=TARGETS.length;
  $('toEntry').disabled=!rated;$('toEntry').textContent=rated?'Next: entry quiz ➜':'Rate all 3 targets first';
  const lock={entry:!(S.name&&rated),build:!en,stretch:!en,exit:!en,mine:!S.name};
- document.querySelectorAll('.tab').forEach(b=>{const t=b.dataset.tab;if(t!=='start')b.disabled=lock[t];
+ document.querySelectorAll('.tab').forEach(b=>{const t=b.dataset.tab;if(t!=='start'&&t!=='files')b.disabled=lock[t];
   b.classList.toggle('done',t==='start'?rated:t==='entry'?en:t==='build'?done===N:t==='stretch'?tier()==='Gold':t==='exit'?ex:false);});
  $('entryBadge').textContent=en?'✓ '+S.entry.score+'/'+S.entry.total:'Not done';$('exitBadge').textContent=ex?'✓ '+S.exit.score+'/'+S.exit.total:'Not done';
  steps.forEach(s=>{const n=s.dataset.step,cb=s.querySelector('.check input');cb.checked=!!S.steps[n];s.classList.toggle('done',cb.checked);
