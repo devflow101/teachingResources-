@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 9 – Lesson 6 – Build it (1): prices, codes and dates</title>
+<style>
+:root{
+  --green:#0B6E8A; --green-d:#084E63; --green-l:#E3F1F5;
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#f6f7f9;
+  --yellow:#FFF9DB; --orange:#FFE3C2; --amber:#B45309; --red:#B91C1C; --blue:#1d4ed8;
+  --xl:#217346;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+header{background:var(--green);color:#fff;padding:28px 20px 22px}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:30px}
+header p{margin:0;opacity:.9}
+.tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:99px;font-size:13px;margin-bottom:10px}
+.progress{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}
+.progress .wrap{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:12px;background:#e7ebf0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.progress b{font-size:14px;white-space:nowrap}
+main{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h2{margin:0 0 10px;font-size:22px}
+h3{margin:18px 0 6px;font-size:18px}
+.target{border-left:6px solid var(--green)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.tier{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.tier h4{margin:0 0 4px}
+.bronze{background:#fbf1e8}.silver{background:#f1f3f6}.gold{background:#fff7d6}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.word{background:var(--green-l);border-radius:10px;padding:10px 12px}
+.word b{display:block;color:var(--green-d)}
+.big-idea{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.box{border:2px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;background:#fff;min-width:150px}
+.box.y{background:var(--yellow)}.box.o{background:var(--orange)}.box.g{background:var(--green-l)}
+.arrow{font-size:26px;color:var(--muted)}
+/* steps */
+.step{position:relative;border-left:6px solid var(--line);transition:border-color .2s}
+.step.done{border-left-color:var(--green)}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
+.step.done .num{background:#9ca3af}
+.step-head h2{margin-top:6px}
+ol.do{padding-left:22px;margin:8px 0}
+ol.do li{margin:6px 0}
+kbd{background:#f1f3f6;border:1px solid #c9cfd8;border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.9em}
+code{background:#f1f3f6;padding:1px 6px;border-radius:5px;font-size:.95em}
+.why{background:#eef4ff;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.why b{color:var(--blue)}
+.warn{background:#fdecec;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.warn b{color:var(--red)}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--green-l);cursor:pointer;font-weight:600;user-select:none}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+details{margin-top:10px;border:1px dashed #c9cfd8;border-radius:10px;padding:8px 12px;background:#fcfcfd}
+summary{cursor:pointer;font-weight:600;color:var(--amber)}
+/* excel mockups */
+.xl{border:1px solid #c8c8c8;border-radius:8px;overflow:hidden;margin:12px 0;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.xl .tabs{display:flex;background:var(--xl);color:#fff;font-size:13px}
+.xl .tabs span{padding:6px 12px}
+.xl .tabs span.on{background:#fff;color:var(--xl);font-weight:700}
+.xl .ribbon{display:flex;gap:6px;padding:8px;background:#f3f3f3;border-bottom:1px solid #ddd;flex-wrap:wrap;align-items:flex-start}
+.btn{border:1px solid #ccc;background:#fff;border-radius:4px;padding:6px 10px;font-size:13px}
+.hl{outline:3px solid #f59e0b;outline-offset:2px;border-radius:4px;position:relative;background:#fff7e0}
+.menu{border:1px solid #bbb;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);width:200px;font-size:13px}
+.menu div{padding:5px 12px}
+.menu div.hl{outline:none;background:#fde68a;font-weight:700}
+.menu hr{border:none;border-top:1px solid #eee;margin:2px 0}
+.grid{border-collapse:collapse;width:100%;font-size:13px}
+.grid td,.grid th{border:1px solid #d4d4d4;padding:4px 8px;height:26px;white-space:nowrap}
+.grid th{background:#efefef;font-weight:400;color:#555;width:34px;text-align:center}
+.grid th.colh{width:auto}
+.grid .hd{background:var(--green);color:#fff;font-weight:700}
+.grid .y{background:var(--yellow)}.grid .o{background:var(--orange)}.grid .g{background:#ededed}
+.grid .new{background:#dcfce7;font-weight:600}
+.grid .sel{outline:2px solid var(--xl);outline-offset:-2px}
+.sheets{display:flex;gap:2px;background:#f3f3f3;border-top:1px solid #ddd;padding:4px 8px;font-size:12px}
+.sheets span{padding:3px 12px;border-radius:3px}
+.sheets span.on{background:#fff;color:var(--xl);font-weight:700;border-bottom:2px solid var(--xl)}
+.dialog{max-width:380px;border:1px solid #999;border-radius:6px;background:#fff;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.15);font-size:14px}
+.dialog .t{background:#f3f3f3;padding:6px 12px;border-bottom:1px solid #ddd;font-weight:600}
+.dialog .b{padding:12px}
+.field{border:1px solid #888;padding:4px 8px;margin:4px 0 10px;border-radius:3px}
+.dialog .ok{display:flex;justify-content:flex-end;gap:8px}
+.status{display:flex;justify-content:space-between;align-items:center;background:#f3f3f3;border-top:1px solid #ddd;padding:4px 10px;font-size:12px;color:#444}
+.stopsq{display:inline-block;width:12px;height:12px;border:2px solid #444;vertical-align:middle;margin-left:6px}
+.pastebox{display:inline-flex;gap:6px;margin-top:6px}
+.pastebox span{border:1px solid #bbb;width:34px;height:30px;display:grid;place-items:center;font-size:12px;border-radius:3px;background:#fff}
+.pastebox span.hl{background:#fde68a;font-weight:700}
+.shape{display:inline-block;background:#2563eb;color:#fff;font-weight:700;padding:10px 22px;border-radius:12px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+table.test{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+table.test td,table.test th{border:1px solid var(--line);padding:8px;text-align:left}
+table.test th{background:var(--green-l)}
+/* quiz */
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:16px;cursor:pointer}
+.q button:hover{background:#f6f7f9}
+.q button.right{background:#dcfce7;border-color:#16a34a}
+.q button.wrong{background:#fee2e2;border-color:#dc2626}
+.fb{font-size:15px;margin-top:6px}
+.score{font-size:20px;font-weight:700;color:var(--green-d)}
+.reset{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
+
+.gate{display:none}
+body.started .gate{display:block}
+body.started #startCard{display:none}
+body.entry-locked .after-entry{display:none !important}
+.lockmsg{background:#fff7d6;border-radius:10px;padding:10px 14px;font-weight:600}
+input[type=text],select,textarea{font:inherit;padding:9px 12px;border:1px solid #cfd5de;border-radius:8px;width:100%;margin:4px 0 12px}
+.go{background:var(--green);color:#fff;border:none;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+.go:disabled{background:#9ca3af;cursor:not-allowed}
+.who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.stuck{margin-top:8px;background:#fff;border:1px solid #f59e0b;color:#92400e;border-radius:8px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.stuck.on{background:#f59e0b;color:#fff;font-weight:700}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:14px;background:#e7ebf0}
+.badge.bronze{background:#f3d9c2}.badge.silver{background:#e5e7eb}.badge.gold{background:#fde68a}
+.sync{font-size:12px;color:var(--muted)}
+.gold-list label{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.gold-list input{width:20px;height:20px;margin-top:4px;accent-color:#ca8a04}
+.conf{display:flex;gap:8px;margin:6px 0 14px}
+.conf button{flex:1;padding:10px 0;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:20px;cursor:pointer}
+.conf button.on{background:var(--green-l);border-color:var(--green)}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.result div{background:var(--green-l);border-radius:10px;padding:12px;text-align:center}
+.result b{display:block;font-size:26px;color:var(--green-d)}
+.routine{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.routine span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+.routine span.done{background:#fff;color:var(--green-d);font-weight:700}
+
+header{padding:16px 20px 12px}
+header h1{font-size:24px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;max-width:900px;margin:0 auto}
+.aa{background:#fff;color:var(--green-d);border:none;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs .wrap{max-width:900px;margin:0 auto;display:flex;gap:4px;padding:8px 12px}
+.tab{flex:none;border:1px solid var(--line);background:#f6f7f9;color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.tab.done:not(.on){background:var(--green-l);border-color:#9fd3b6}
+.tab:disabled{opacity:.45;cursor:not-allowed}
+.statusline{max-width:900px;margin:6px auto 0;padding:0 20px;display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.panel{display:none}.panel.on{display:block}
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.strip button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.strip button.done{background:var(--green);border-color:var(--green);color:#fff}
+.strip button.cur{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,110,138,.25)}
+.strip button.stuckon{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.strip button:disabled{opacity:.35;cursor:not-allowed}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.navrow button{padding:11px 22px}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 22px;font:inherit;cursor:pointer;color:var(--ink)}
+.step{display:none}.step.show{display:block}
+.speak{margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+body:not(.reader) .speak{display:none}
+.step-head h2{display:inline}
+.step-head>div:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1}
+.rate{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.rate .row{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rate .row p{margin:0 0 8px;font-weight:600}
+.rate .opts{display:flex;gap:6px;flex-wrap:wrap}
+.rate .opts button{flex:1;min-width:110px;padding:8px;border:1px solid #cfd5de;border-radius:8px;background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.rate .opts button.on{background:var(--green-l);border-color:var(--green);font-weight:700}
+.lvl{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px;vertical-align:middle}
+.lvl.ALL{background:#dbeafe;color:#1d4ed8}.lvl.MOST{background:#dcfce7;color:#166534}.lvl.SOME{background:#fef3c7;color:#92400e}
+.q .speak{display:inline-block;width:auto;margin:0 0 0 6px;padding:2px 8px}
+.stuck{display:inline-block;margin-top:10px}
+body.dark .stuck.on{background:#f59e0b;color:#111}
+.locked{padding:30px;text-align:center;color:var(--muted)}
+dialog{border:none;border-radius:16px;padding:0;max-width:420px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg{padding:20px}
+.dlg h2{margin:0 0 4px}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.seg{display:flex;gap:4px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.switch{width:22px;height:22px;accent-color:var(--green)}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.mine div{background:var(--green-l);border-radius:10px;padding:12px;text-align:center}
+.mine b{display:block;font-size:24px;color:var(--green-d)}
+/* text sizes */
+body.t1 main,body.t1 .statusline{zoom:1.15} body.t2 main,body.t2 .statusline{zoom:1.32}
+/* easy-read font */
+body.easy, body.easy button, body.easy input, body.easy select, body.easy textarea{font-family:Verdana,Tahoma,"Trebuchet MS",sans-serif !important;letter-spacing:.03em;word-spacing:.12em}
+body.easy main{line-height:1.85}
+body.easy .card p, body.easy li{max-width:62ch}
+/* reduce motion */
+body.still *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+/* high contrast */
+body.hc{--ink:#000;--muted:#000;--line:#000;--bg:#fff}
+body.hc .card,body.hc .q button,body.hc .tab,body.hc .strip button{border-width:2px;border-color:#000}
+body.hc a{text-decoration:underline}
+body.hc .why,body.hc .warn,body.hc .word,body.hc .check,body.hc .lockmsg{border:2px solid #000}
+/* dark mode */
+body.dark{--ink:#e7ebf0;--muted:#a7b0bd;--line:#323b47;--bg:#12161b;--green-l:#1d3428;--yellow:#3a3520;--orange:#3d2e1c;color-scheme:dark}
+body.dark .card,body.dark .tabs,body.dark .progress,body.dark dialog{background:#1b2129;color:var(--ink)}
+body.dark .tab{background:#232b35;color:var(--ink)}
+body.dark .tab.done:not(.on){background:#1d3428;border-color:#2f6b49}
+body.dark .q button,body.dark .conf button,body.dark .rate .opts button,body.dark .ghost,body.dark .seg button,body.dark .strip button,body.dark .speak,body.dark .stuck,body.dark .box{background:#232b35;color:var(--ink);border-color:#3a4350}
+body.dark .rate .opts button.on,body.dark .conf button.on{background:#1d3428;border-color:#3aa36a}
+body.dark .q button.right{background:#14532d}body.dark .q button.wrong{background:#5b1d1d}
+body.dark .why{background:#1c2a44}body.dark .warn{background:#3b1f1f}body.dark .lockmsg{background:#3a3420}
+body.dark .word{background:#1d3428}body.dark .word b{color:#7fd1a4}
+body.dark details{background:#1f252d}
+body.dark select,body.dark input,body.dark textarea{background:#12161b;color:var(--ink);border-color:#3a4350}
+body.dark table.test th{background:#1d3428}body.dark table.test td,body.dark table.test th{border-color:#323b47}
+body.dark .tier.bronze{background:#3a2c1f}body.dark .tier.silver{background:#2a2f36}body.dark .tier.gold{background:#3a3418}
+body.dark .mine div,body.dark .result div{background:#1d3428}body.dark .mine b,body.dark .result b{color:#7fd1a4}
+body.dark code,body.dark kbd{background:#2a323c;color:var(--ink);border-color:#3a4350}
+body.dark .lvl.ALL{background:#1e3a8a;color:#dbeafe}body.dark .lvl.MOST{background:#14532d;color:#dcfce7}body.dark .lvl.SOME{background:#78350f;color:#fef3c7}
+body.dark .xl{filter:brightness(.92)}
+
+.map{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+.map td,.map th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.map th{background:var(--green-l)}
+pre.vba{background:#1e1e1e;color:#d4d4d4;padding:12px 14px;border-radius:10px;font-size:14px;overflow-x:auto}
+.printbtn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+@media print{
+ header .aa,.tabs,.statusline,.navrow,.strip,.stuck,.check,.speak,#p-start,#p-entry,#p-exit,#p-mine,.printbtn{display:none !important}
+ .panel{display:block !important}.step{display:block !important;page-break-inside:avoid}
+ body{background:#fff;font-size:14px}.card{border:1px solid #999}
+}
+
+.see{border:2px solid #c7d7e0;border-radius:12px;padding:12px 14px;margin:14px 0;background:#f7fbfd}
+.see>h4,.you>h4{margin:0 0 8px;font-size:16px}
+.see>h4{color:var(--green-d)}
+.you{border:2px solid #16a34a;border-radius:12px;padding:12px 14px;margin:14px 0;background:#f0fdf4}
+.you>h4{color:#166534}
+body.dark .see{background:#16222b;border-color:#2b4452}body.dark .you{background:#132a1c;border-color:#2f6b49}
+.fxbar{display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid #ddd;padding:5px 8px;font-family:Consolas,monospace;font-size:14px}
+.fxbar .nm{border:1px solid #ccc;padding:1px 8px;min-width:46px;text-align:center;font-family:"Segoe UI",Arial;font-size:13px}
+.fxbar i{font-style:italic;color:#666;font-family:serif}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.parts span{border-radius:8px;padding:6px 10px;font-family:Consolas,monospace;font-size:14px;border:1px solid rgba(0,0,0,.1)}
+.parts span small{display:block;font-family:"Segoe UI",Arial;font-size:12px;margin-top:2px}
+.c1{background:#dbeafe}.c2{background:#fef3c7}.c3{background:#dcfce7}.c4{background:#fce7f3}.c5{background:#ede9fe}
+body.dark .parts span{color:#111}
+.plan{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+.plan td,.plan th{border:1px solid #c9cfd8;padding:6px 8px;text-align:left;vertical-align:top}
+.plan th{background:#e8eef3}
+body.dark .plan th{background:#23303b}body.dark .plan td,body.dark .plan th{border-color:#3a4350}
+.word-doc{border:1px solid #c8c8c8;border-radius:8px;overflow:hidden;margin:12px 0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06);font-size:14px}
+.word-doc .tabs{display:flex;background:#2b579a;color:#fff;font-size:13px;position:static;overflow:visible;border:none}
+.word-doc .tabs span{padding:6px 12px}
+.word-doc .tabs span.on{background:#fff;color:#2b579a;font-weight:700}
+.word-doc .page{padding:14px 18px;color:#111}
+.chartbox{border:1px solid #ccc;border-radius:6px;padding:10px;background:#fff;max-width:420px}
+.timing{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.timing div{background:#f1f5f9;border-radius:10px;padding:8px 10px;font-size:14px}
+.timing b{display:block;font-size:16px}
+body.dark .timing div{background:#232b35}
+.stuckplan{background:#fff7d6;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+body.dark .stuckplan{background:#3a3420}
+.xl .tabs{position:static;overflow:visible;border:none}
+.evidence{background:#f5f3ff;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+.evidence b{color:#6d28d9}
+body.dark .evidence{background:#241f3a}
+</style>
+</head>
+<body>
+
+<header><div class="topbar">
+  <div><span class="tag">Unit 9 · Lesson 6 · Level 2 · Football club assignment</span><h1>Build it (1): prices, ticket codes, seats and dates</h1></div>
+  <button class="aa" id="aaBtn" aria-label="Accessibility options">⚙ Aa</button>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <button class="tab on" data-tab="start">Start</button>
+  <button class="tab" data-tab="entry" disabled>1 · Entry quiz</button>
+  <button class="tab" data-tab="build" disabled>2 · Steps</button>
+  <button class="tab" data-tab="stretch" disabled>3 · Stretch</button>
+  <button class="tab" data-tab="exit" disabled>4 · Exit quiz</button>
+  <button class="tab" data-tab="mine" disabled>My progress</button>
+</div></nav>
+<div class="statusline"><span id="who"></span><span><span class="badge" id="tierBadge">Working…</span> <span class="sync" id="sync"></span></span></div>
+
+<main>
+
+<section class="panel on" id="p-start">
+  <div class="card" id="loginCard">
+    <h2>👋 Start here</h2>
+    <label><b>Your campus</b><select id="sGroup"><option value="">Choose…</option><option>Ealing</option><option>Southall</option></select></label>
+    <label><b>Your name</b><select id="sName" disabled><option value="">Choose your campus first</option></select></label>
+    <button class="go" id="startBtn" disabled>Start the lesson ➜</button>
+  </div>
+  <div class="card target" id="targetCard" style="display:none">
+    <h2>🎯 Today's targets</h2>
+    <p>Today you build the <b>Ticket Types</b> sheet and add every formula to <b>Ticket Holders</b>: price, status, ticket code, seats left, allocated area and expiry date.</p>
+    <p>Each step shows the formula working on <b>Westbrook Lido</b>. A table tells you what to change for the football club. Then you write it yourself. This is your evidence for <b>P4</b>.</p>
+    <p><b>How sure are you about each target right now?</b> Be honest. You'll answer again at the end.</p>
+    <div class="rate" id="rateBefore"></div>
+    <h3>⏱ Your 90 minutes</h3>
+    <div class="timing"><div><b>0–10 min</b>Targets + entry quiz</div><div><b>10–35 min</b>Steps 1–4</div><div><b>35–60 min</b>Steps 5–7</div><div><b>60–80 min</b>Steps 8–10, then stretch</div><div><b>80–90 min</b>Exit quiz + upload</div></div>
+    <div class="stuckplan"><b>Stuck? Do this, in order:</b> ① Open the 💡 hint. ② Look at the picture again. ③ Ask the person next to you. ④ Click <b>🙋 I'm stuck</b>, then go on to the next step and come back later.</div>
+    <details><summary>📖 Key words</summary>
+      <div class="words" style="margin-top:10px"><div class="word"><b>VLOOKUP</b>Looks up a value in a table and brings back a matching value.</div><div class="word"><b>IF</b>Makes a decision: one answer if true, another if false.</div><div class="word"><b>&amp;</b>Joins text together, e.g. "FC-"&amp;"001".</div><div class="word"><b>COUNTIFS</b>Counts rows that match two or more conditions.</div><div class="word"><b>EDATE</b>Adds months to a date.</div><div class="word"><b>$A$4</b>A locked (absolute) cell reference.</div><div class="word"><b>Fill down</b>Drag the small square to copy a formula down a column.</div><div class="word"><b>INDEX / MATCH / MAX</b>Together: find the biggest number and give back its name.</div></div>
+    </details>
+    <details><summary>🥉🥈🥇 Bronze, Silver, Gold</summary>
+      <div class="tiers">
+        <div class="tier bronze"><h4>🥉 Bronze</h4>Steps 1–6: price table, VLOOKUP price, IF status and ticket codes.</div>
+        <div class="tier silver"><h4>🥈 Silver</h4>All 10 steps: seats left, allocated area, expiry date, checks and screenshots.</div>
+        <div class="tier gold"><h4>🥇 Gold</h4>Silver, plus 2 or more stretch challenges.</div>
+      </div>
+    </details>
+    <div class="navrow"><span></span><button class="go" id="toEntry" disabled>Next: entry quiz ➜</button></div>
+  </div>
+</section>
+
+<section class="panel" id="p-entry">
+  <div class="card">
+    <h2>🚪 Entry quiz <span class="badge" id="entryBadge">Not done</span></h2>
+    <p>6 quick questions. It's fine to get some wrong: you'll see the answers straight away.</p>
+    <div id="entryQuiz"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-build">
+  <div class="card" style="padding:14px 18px">
+    <b>Your steps</b> <span class="sync">(green = done · orange = stuck · tap a number to look back)</span>
+    <button class="printbtn" onclick="window.print()" style="float:right">🖨 Print all steps</button>
+    <div class="strip" id="strip"></div>
+  </div>
+  <div id="stepsBox">
+
+<section class="card step" data-step="1">
+  <div class="step-head"><div class="num">1</div><div><h2>Open your football file and look around</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <ol class="do">
+    <li><b>No football file yet?</b> <a href="Football_Data_Starter.xlsx" download><b>⬇ Download Football_Data_Starter.xlsx</b></a>. It has 20 made-up applicants for you to use. Save it as <code>Football_YourName</code>.</li>
+    <li><b>Already started your own?</b> Use it. Check you have the 4 sheets and the columns below. Add any that are missing.</li>
+    <li>Click each sheet tab at the bottom: <b>Menu</b>, <b>Ticket Holders</b>, <b>Summary</b>, <b>Ticket Types</b>.</li>
+  </ol>
+  <div class="xl" style="overflow-x:auto;"><table class="grid"><tr><th></th><th class="colh">A</th><th class="colh">…</th><th class="colh">G</th><th class="colh">H</th><th class="colh">I</th><th class="colh">J</th><th class="colh">K</th><th class="colh">L</th><th class="colh">M</th><th class="colh">N</th><th class="colh">O</th></tr><tr><th>1</th><td class="hd">Surname</td><td class="hd">…</td><td class="hd">Ticket type</td><td class="hd">Date applied</td><td class="hd">Requested area</td><td class="hd">Paid?</td><td class="hd">Price (£)</td><td class="hd">Status</td><td class="hd">Ticket code</td><td class="hd">Allocated area</td><td class="hd">Expiry date</td></tr><tr><th>2</th><td>Ahmed</td><td>…</td><td>Adult</td><td>02/11/2026</td><td>North Stand</td><td>Yes</td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td></tr><tr><th>3</th><td>Brennan</td><td>…</td><td>Child</td><td>04/11/2026</td><td>South Stand</td><td>Yes</td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td></tr><tr><th>4</th><td>Choudhury</td><td>…</td><td>Concession</td><td>06/11/2026</td><td></td><td>Yes</td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td></tr></table><div class="sheets"><span class="">Menu</span><span class="on">Ticket Holders</span><span class="">Summary</span><span class="">Ticket Types</span></div></div>
+  <div class="why"><b>White columns</b> are typed in (gathered). <b>Grey columns K–O</b> are empty: today you fill them with formulas (generated). A blank <b>Requested area</b> means the person has no preference.</div>
+  <div class="why"><b>How today works:</b> each step shows the formula working on <b>Westbrook Lido</b>. Then you write your own version for the football club. The table in each step tells you what to change.</div>
+
+  <label class="check"><input type="checkbox"> I have my football file open with all 4 sheets</label>
+</section>
+<section class="card step" data-step="2">
+  <div class="step-head"><div class="num">2</div><div><h2>Ticket Types: the price table</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <p>Prices are <b>reference data</b>: you type them once, in one place, and every other sheet looks them up.</p>
+  <div class="see"><h4>👀 See it: Westbrook Lido – Pass Types</h4><div class="xl" style="overflow-x:auto;"><table class="grid"><tr><th></th><th class="colh">A</th><th class="colh">B</th><th class="colh">C</th></tr><tr><th>3</th><td class="hd">Pass type</td><td class="hd">Price</td><td class="hd">Who it is for</td></tr><tr><th>4</th><td>Adult</td><td>£180.00</td><td>Ages 16+</td></tr><tr><th>5</th><td>Junior</td><td>£90.00</td><td>Ages 5–15</td></tr><tr><th>6</th><td>Concession</td><td>£120.00</td><td>Students and over-60s</td></tr></table><div class="sheets"><span class="">Pass Holders</span><span class="on">Pass Types</span></div></div></div>
+  <div class="you"><h4>✍ Your turn: football club</h4><ol class="do"><li>Go to <b>Ticket Types</b>. In <b>A3:C3</b> type the headings: <b>Ticket type</b>, <b>Price</b>, <b>Age limit / who it is for</b>.</li>
+  <li>In <b>A4:A6</b> type <b>Adult</b>, <b>Child</b>, <b>Concession</b>. Spell them <b>exactly</b> as they appear in column G of Ticket Holders.</li>
+  <li>Type a price for each in column B. Choose your own sensible prices.</li>
+  <li>Select B4:B6 → <b>Home → Number format → Currency</b>.</li>
+  <li>Fill in column C, e.g. "Under 16", "Students and over-60s".</li></ol></div>
+  <div class="xl"><div class="tabs"><span class="">File</span><span class="on">Home</span><span class="">Insert</span><span class="">Data</span></div><div class="ribbon"><span class="btn">Bold</span><span class="btn">Fill colour</span><span class="btn hl">General ▾ → Currency</span><span class="btn">Borders</span></div></div>
+  <details><summary>💡 Hint: why must the spelling match exactly?</summary><p>VLOOKUP (Step 4) looks for the <b>exact</b> word. "Childs" or "Adult " (with a space) will not be found, and you will see <code>#N/A</code>.</p></details>
+
+  <label class="check"><input type="checkbox"> My price table is in A3:C6 with £ prices</label>
+</section>
+<section class="card step" data-step="3">
+  <div class="step-head"><div class="num">3</div><div><h2>Ticket Types: the seating areas table</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <p>The club needs to know how many seats each stand has. Put this table under the prices.</p>
+  <div class="see"><h4>👀 See it: Westbrook Lido – areas</h4><div class="xl" style="overflow-x:auto;"><table class="grid"><tr><th></th><th class="colh">A</th><th class="colh">B</th><th class="colh">C</th><th class="colh">D</th></tr><tr><th>9</th><td class="hd">Area</td><td class="hd">Capacity</td><td class="hd">Taken</td><td class="hd">Spaces left</td></tr><tr><th>10</th><td>Fast Lane</td><td>10</td><td class="g"></td><td class="g"></td></tr><tr><th>11</th><td>Medium Lane</td><td>12</td><td class="g"></td><td class="g"></td></tr><tr><th>12</th><td>Slow Lane</td><td>8</td><td class="g"></td><td class="g"></td></tr><tr><th>13</th><td>Family Zone</td><td>20</td><td class="g"></td><td class="g"></td></tr></table><div class="sheets"><span class="">Pass Holders</span><span class="on">Pass Types</span></div></div></div>
+  <div class="you"><h4>✍ Your turn: football club</h4><ol class="do"><li>On <b>Ticket Types</b>, in <b>A9:D9</b> type: <b>Seating area</b>, <b>Total seats</b>, <b>Seats taken</b>, <b>Seats left</b>.</li>
+  <li>In <b>A10:A13</b> type the four stands, spelled exactly as in column I of Ticket Holders: <b>North Stand</b>, <b>South Stand</b>, <b>East Stand</b>, <b>West Stand</b>.</li>
+  <li>In column B, type the total seats. <b>Use small numbers (5 to 10)</b>, so you can watch seats run out when you test.</li>
+  <li>Leave C and D empty for now. You fill them in Step 7.</li></ol></div>
+
+  <label class="check"><input type="checkbox"> My seating areas table is in A9:D13</label>
+</section>
+<section class="card step" data-step="4">
+  <div class="step-head"><div class="num">4</div><div><h2>Price: look it up with VLOOKUP</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <div class="see"><h4>👀 See it: Westbrook Lido – price in J2</h4><div class="xl" style="overflow-x:auto;"><div class="fxbar"><span class="nm">J2</span><i>fx</i><span>=VLOOKUP(F2,'Pass Types'!$A$4:$B$6,2,FALSE)</span></div><table class="grid"><tr><th></th><th class="colh">F</th><th class="colh">…</th><th class="colh">J</th></tr><tr><th>1</th><td class="hd">Pass type</td><td class="hd">…</td><td class="hd">Price</td></tr><tr><th>2</th><td>Adult</td><td>…</td><td class="sel">£180.00</td></tr></table><div class="sheets"><span class="on">Pass Holders</span><span class="">Pass Types</span></div></div></div>
+  <p><b>Read it like a sentence:</b></p>
+  <div class="parts"><span class="c1">F2<small>look for this pass type…</small></span><span class="c2">'Pass Types'!$A$4:$B$6<small>…in the price table…</small></span><span class="c3">2<small>…bring back column 2 (the price)…</small></span><span class="c4">FALSE<small>…exact match only</small></span></div>
+  <div class="why"><b>Why the $ signs?</b> <code>$A$4</code> is <b>locked</b>. When you fill the formula down, F2 changes to F3, F4… but the price table stays put. Press <kbd>F4</kbd> after typing a cell address to add the $ signs.</div>
+  <div class="you"><h4>✍ Your turn: football club</h4><table class="plan"><tr><th>In the Lido formula</th><th>Change it to (football)</th></tr><tr><td>Pass type is in <b>F2</b></td><td>Ticket type is in <b>G2</b></td></tr><tr><td>Sheet <b>'Pass Types'</b></td><td>Sheet <b>'Ticket Types'</b></td></tr><tr><td>Price table <b>$A$4:$B$6</b></td><td>Your price table, e.g. <b>$A$4:$B$6</b></td></tr></table>
+  <ol class="do"><li>Click <b>K2</b> on Ticket Holders and type your VLOOKUP. Press <kbd>Enter</kbd>.</li>
+  <li>Click K2 again. Drag the <b>small square</b> at its bottom-right corner down to <b>K21</b>. This is called <b>fill down</b>.</li>
+  <li>Format column K as <b>Currency</b>.</li></ol></div>
+  <div class="two"><div><div class="xl" style="overflow-x:auto;"><table class="grid"><tr><th></th><th class="colh">K</th></tr><tr><th>1</th><td class="hd">Price (£)</td></tr><tr><th>2</th><td class="sel">£450.00</td></tr><tr><th>3</th><td class="new">£250.00</td></tr><tr><th>4</th><td class="new">…</td></tr><tr><th>21</th><td class="new">↓ to row 21</td></tr></table></div></div><div class="why"><b>Fill down:</b> grab the tiny square ■ at the bottom-right of the cell. The mouse pointer turns into a thin black +. Drag down.</div></div>
+  <details><summary>💡 Hint: I see #N/A</summary><p>The ticket type in column G doesn't match your price table exactly. Check the spelling and look for extra spaces.</p></details>
+  <details><summary>💡 Hint: every row shows the same price, or #N/A from row 3 down</summary><p>You forgot the $ signs, so the table moved when you filled down. Fix K2 with <kbd>F4</kbd>, then fill down again.</p></details>
+
+  <label class="check"><input type="checkbox"> Column K shows the right price for all 20 people</label>
+</section>
+<section class="card step" data-step="5">
+  <div class="step-head"><div class="num">5</div><div><h2>Status: Successful or Unsuccessful with IF</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <p>In our data, an application is <b>Successful</b> if the person has paid. <b>IF</b> makes a decision with two possible answers.</p>
+  <div class="see"><h4>👀 See it: Westbrook Lido – status in K2</h4><div class="xl" style="overflow-x:auto;"><div class="fxbar"><span class="nm">K2</span><i>fx</i><span>=IF(I2="Yes","Successful","Unsuccessful")</span></div><table class="grid"><tr><th></th><th class="colh">I</th><th class="colh">…</th><th class="colh">K</th></tr><tr><th>1</th><td class="hd">Paid?</td><td class="hd">…</td><td class="hd">Status</td></tr><tr><th>2</th><td>Yes</td><td>…</td><td class="sel">Successful</td></tr><tr><th>3</th><td>No</td><td>…</td><td class="g">Unsuccessful</td></tr></table><div class="sheets"><span class="on">Pass Holders</span><span class="">Pass Types</span></div></div></div>
+  <div class="parts"><span class="c1">I2="Yes"<small>the test: has this person paid?</small></span><span class="c2">"Successful"<small>answer if TRUE</small></span><span class="c3">"Unsuccessful"<small>answer if FALSE</small></span></div>
+  <div class="you"><h4>✍ Your turn: football club</h4><table class="plan"><tr><th>In the Lido formula</th><th>Change it to (football)</th></tr><tr><td>Paid? is in <b>I2</b></td><td>Paid? is in <b>J2</b></td></tr><tr><td>Answer goes in <b>K2</b></td><td>Answer goes in <b>L2</b></td></tr></table><ol class="do"><li>Type your IF in <b>L2</b> and fill down to L21.</li><li>Check: everyone with <b>No</b> in column J should be Unsuccessful.</li></ol></div>
+  <details><summary>💡 Hint: it says #NAME?</summary><p>Text in a formula needs "double quotes": <code>"Yes"</code>, not <code>Yes</code>.</p></details>
+
+  <label class="check"><input type="checkbox"> Column L shows Successful or Unsuccessful for everyone</label>
+</section>
+<section class="card step" data-step="6">
+  <div class="step-head"><div class="num">6</div><div><h2>Ticket code: a unique code for successful people</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <p>The brief says every successful applicant gets a <b>unique ticket code</b>. Unsuccessful people get no code.</p>
+  <div class="see"><h4>👀 See it: Westbrook Lido – pass code in L2</h4><div class="xl" style="overflow-x:auto;"><div class="fxbar"><span class="nm">L2</span><i>fx</i><span>=IF(K2="Successful","LW-"&amp;TEXT(ROW()-1,"000"),"")</span></div><table class="grid"><tr><th></th><th class="colh">K</th><th class="colh">L</th></tr><tr><th>1</th><td class="hd">Status</td><td class="hd">Pass code</td></tr><tr><th>2</th><td>Successful</td><td class="sel">LW-001</td></tr><tr><th>3</th><td>Unsuccessful</td><td class="g"></td></tr><tr><th>4</th><td>Successful</td><td class="g">LW-003</td></tr></table><div class="sheets"><span class="on">Pass Holders</span><span class="">Pass Types</span></div></div></div>
+  <div class="parts"><span class="c1">K2="Successful"<small>only for successful people</small></span><span class="c2">"LW-"<small>the start of every code</small></span><span class="c3">&amp;<small>joins text together</small></span><span class="c4">TEXT(ROW()-1,"000")<small>row number minus 1, always 3 digits: 001, 002…</small></span><span class="c5">""<small>blank if not successful</small></span></div>
+  <div class="why"><b>Why is every code unique?</b> Every row has a different row number, so no two people can get the same code.</div>
+  <div class="you"><h4>✍ Your turn: football club</h4><ol class="do"><li>Pick your own start, e.g. <code>"FC-"</code> or your club's initials.</li><li>Status is in <b>L2</b> on your sheet. Type your formula in <b>M2</b> and fill down to M21.</li><li>Check: Unsuccessful rows have no code.</li></ol></div>
+
+  <label class="check"><input type="checkbox"> Column M shows a unique code for successful people only 🥉</label>
+</section>
+<section class="card step" data-step="7">
+  <div class="step-head"><div class="num">7</div><div><h2>Seats taken and seats left</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <p>Back on <b>Ticket Types</b>. <b>COUNTIFS</b> counts rows that match <b>two</b> conditions: this stand, <b>and</b> Successful.</p>
+  <div class="see"><h4>👀 See it: Westbrook Lido – taken in C10, left in D10</h4><div class="xl" style="overflow-x:auto;"><div class="fxbar"><span class="nm">C10</span><i>fx</i><span>=COUNTIFS('Pass Holders'!$H:$H,A10,'Pass Holders'!$K:$K,"Successful")</span></div><table class="grid"><tr><th></th><th class="colh">A</th><th class="colh">B</th><th class="colh">C</th><th class="colh">D</th></tr><tr><th>9</th><td class="hd">Area</td><td class="hd">Capacity</td><td class="hd">Taken</td><td class="hd">Spaces left</td></tr><tr><th>10</th><td>Fast Lane</td><td>10</td><td class="sel">3</td><td class="g">7</td></tr><tr><th>11</th><td>Medium Lane</td><td>12</td><td class="g">5</td><td class="g">7</td></tr></table><div class="sheets"><span class="">Pass Holders</span><span class="on">Pass Types</span></div></div></div>
+  <div class="parts"><span class="c1">'Pass Holders'!$H:$H<small>look down the Requested area column…</small></span><span class="c2">A10<small>…for this area…</small></span><span class="c3">'Pass Holders'!$K:$K<small>…and down the Status column…</small></span><span class="c4">"Successful"<small>…for Successful</small></span></div>
+  <p>Then <b>Spaces left</b> in D10 is simple: <code>=B10-C10</code></p>
+  <div class="you"><h4>✍ Your turn: football club</h4><table class="plan"><tr><th>In the Lido formula</th><th>Change it to (football)</th></tr><tr><td><b>'Pass Holders'!$H:$H</b> (Requested area)</td><td><b>'Ticket Holders'!$I:$I</b></td></tr><tr><td><b>'Pass Holders'!$K:$K</b> (Status)</td><td><b>'Ticket Holders'!$L:$L</b></td></tr></table><ol class="do"><li>Type your COUNTIFS in <b>C10</b> on Ticket Types, then fill down to C13.</li><li>Type <code>=B10-C10</code> in <b>D10</b> and fill down to D13.</li></ol></div>
+  <details><summary>💡 Hint: all my numbers are 0</summary><p>Check the stand names on Ticket Types are spelled exactly like column I on Ticket Holders, e.g. <b>North Stand</b> with a capital S.</p></details>
+
+  <label class="check"><input type="checkbox"> Seats taken and seats left work for all 4 stands</label>
+</section>
+<section class="card step" data-step="8">
+  <div class="step-head"><div class="num">8</div><div><h2>Allocated area: requested, or the stand with most seats left</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <p>The brief: give people the area they asked for. <b>If they made no choice</b>, give them the area with the <b>most space left</b>. This is the hardest formula today, so read it slowly.</p>
+  <div class="see"><h4>👀 See it: Westbrook Lido – allocated area in M2</h4><div class="xl" style="overflow-x:auto;"><div class="fxbar"><span class="nm">M2</span><i>fx</i><span>=IF(K2&lt;&gt;"Successful","",IF(H2&lt;&gt;"",H2,INDEX('Pass Types'!$A$10:$A$13,MATCH(MAX('Pass Types'!$D$10:$D$13),'Pass Types'!$D$10:$D$13,0))))</span></div><table class="grid"><tr><th></th><th class="colh">H</th><th class="colh">K</th><th class="colh">M</th></tr><tr><th>1</th><td class="hd">Requested</td><td class="hd">Status</td><td class="hd">Allocated</td></tr><tr><th>2</th><td>Fast Lane</td><td>Successful</td><td class="sel">Fast Lane</td></tr><tr><th>3</th><td></td><td>Successful</td><td class="g">Family Zone</td></tr><tr><th>4</th><td>Slow Lane</td><td>Unsuccessful</td><td class="g"></td></tr></table><div class="sheets"><span class="on">Pass Holders</span><span class="">Pass Types</span></div></div></div>
+  <div class="parts"><span class="c1">IF(K2&lt;&gt;"Successful","",…<small>1. Not successful? Leave it blank.</small></span><span class="c2">IF(H2&lt;&gt;"",H2,…<small>2. Asked for an area? Give them that area.</small></span><span class="c3">MAX(…$D$10:$D$13)<small>3. Find the biggest number of spaces left…</small></span><span class="c4">MATCH(…,0)<small>4. …find which row it is in…</small></span><span class="c5">INDEX($A$10:$A$13,…)<small>5. …and give back that area's name.</small></span></div>
+  <div class="why"><b>&lt;&gt;</b> means "is not". <b>""</b> means blank. So <code>H2&lt;&gt;""</code> means "H2 is not blank".</div>
+  <div class="you"><h4>✍ Your turn: football club</h4><table class="plan"><tr><th>In the Lido formula</th><th>Change it to (football)</th></tr><tr><td>Status <b>K2</b></td><td>Status <b>L2</b></td></tr><tr><td>Requested area <b>H2</b></td><td>Requested area <b>I2</b></td></tr><tr><td><b>'Pass Types'!$A$10:$A$13</b> (area names)</td><td><b>'Ticket Types'!$A$10:$A$13</b></td></tr><tr><td><b>'Pass Types'!$D$10:$D$13</b> (spaces left, twice)</td><td><b>'Ticket Types'!$D$10:$D$13</b></td></tr></table><ol class="do"><li>Type your formula in <b>N2</b>, then fill down to N21.</li><li>Check: successful people with a blank requested area get the stand with the most seats left.</li></ol></div>
+  <details><summary>💡 Too hard right now? Use the short version first</summary><p>This version handles the first two parts only. Use it, carry on, and come back to the full one later:</p><p><code>=IF(L2&lt;&gt;"Successful","",I2)</code></p></details>
+  <details><summary>💡 Hint: it says #N/A or "too few arguments"</summary><p>Count the brackets. The full formula ends with <b>))))</b>: four closing brackets.</p></details>
+
+  <label class="check"><input type="checkbox"> Column N shows the allocated stand, and blank requests get the stand with the most seats left</label>
+</section>
+<section class="card step" data-step="9">
+  <div class="step-head"><div class="num">9</div><div><h2>Expiry date with EDATE</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <p>A season ticket lasts 12 months. <b>EDATE</b> adds whole months to a date.</p>
+  <div class="see"><h4>👀 See it: Westbrook Lido – expiry in N2</h4><div class="xl" style="overflow-x:auto;"><div class="fxbar"><span class="nm">N2</span><i>fx</i><span>=EDATE(G2,12)</span></div><table class="grid"><tr><th></th><th class="colh">G</th><th class="colh">…</th><th class="colh">N</th></tr><tr><th>1</th><td class="hd">Date applied</td><td class="hd">…</td><td class="hd">Expiry date</td></tr><tr><th>2</th><td>12/11/2026</td><td>…</td><td class="sel">12/11/2027</td></tr></table><div class="sheets"><span class="on">Pass Holders</span><span class="">Pass Types</span></div></div></div>
+  <div class="parts"><span class="c1">G2<small>start from the date applied…</small></span><span class="c2">12<small>…add 12 months</small></span></div>
+  <div class="you"><h4>✍ Your turn: football club</h4><ol class="do"><li>Your date applied is in <b>H2</b>. Type your EDATE in <b>O2</b> and fill down to O21.</li><li>If you see a number like 46703, select column O → <b>Home → Number format → Short Date</b>.</li></ol></div>
+  <details><summary>💡 Other ways to do it (useful for your design alternatives)</summary><p>You could give everyone the same end date, the end of the season, typed once on Ticket Types (e.g. 31/05/2027). Or use <code>=H2+365</code>, which is less exact in leap years.</p></details>
+
+  <label class="check"><input type="checkbox"> Column O shows the expiry date as a date</label>
+</section>
+<section class="card step" data-step="10">
+  <div class="step-head"><div class="num">10</div><div><h2>Tidy it up and check it works</h2><button type="button" class="speak" data-speak>🔊 Read aloud</button></div></div>
+
+  <ol class="do">
+    <li>Headings: bold with a fill colour. <b>View → Freeze Panes → Freeze Top Row</b>.</li>
+    <li>Select all columns → double-click a column edge to <b>AutoFit</b> the widths.</li>
+    <li>Check every formula column goes down to <b>row 21</b>.</li>
+  </ol>
+  <p><b>Quick checks.</b> Try each one, then press <kbd>Ctrl</kbd> + <kbd>Z</kbd> to undo:</p>
+  <table class="test"><tr><th>#</th><th>Do this</th><th>You should see</th></tr><tr><td>1</td><td>Change someone's Paid? from Yes to No</td><td>Status → Unsuccessful. Ticket code and allocated area go blank. Seats taken drops by 1.</td></tr><tr><td>2</td><td>Change a ticket type from Adult to Child</td><td>Price changes to your Child price</td></tr><tr><td>3</td><td>On Ticket Types, change the Adult price</td><td>Every Adult price on Ticket Holders updates</td></tr><tr><td>4</td><td>Make a stand's total seats 30</td><td>People with a blank request now get that stand</td></tr></table>
+  <div class="evidence"><b>📸 Evidence:</b> Screenshot Ticket Holders and Ticket Types with the formulas working. Then press <kbd>Ctrl</kbd> + <kbd>`</kbd> (the key left of 1) to show the formulas, and screenshot again. Press it again to go back. These screenshots show your development (P4).</div>
+
+  <label class="check"><input type="checkbox"> All 4 checks work and I have taken my screenshots 🥈</label>
+</section>
+  </div>
+  <div class="navrow"><button class="ghost" id="prevStep">⬅ Back</button><button class="go" id="nextStep">Next step ➜</button></div>
+</section>
+
+<section class="panel" id="p-stretch">
+  <div class="card" style="border-left:6px solid #eab308">
+    <h2>🥇 Gold challenges</h2>
+    <p id="stretchNote"></p>
+    <div class="gold-list"><label><input type="checkbox" data-gold="1"><span><b>Named range:</b> select your price table → type <code>TicketPrices</code> in the Name Box (left of the formula bar) → <kbd>Enter</kbd>. Change your VLOOKUP to use <code>TicketPrices</code> instead of the cell range. Why is this easier to read?</span></label><label><input type="checkbox" data-gold="2"><span><b>Hide errors:</b> wrap your VLOOKUP in <code>IFERROR( … ,"Check ticket type")</code>. Type a wrong ticket type to test it.</span></label><label><input type="checkbox" data-gold="3"><span><b>Days left:</b> add a column <b>Days until expiry</b> with <code>=O2-TODAY()</code>. Add a colour rule that turns it red when it is under 30.</span></label><label><input type="checkbox" data-gold="4"><span><b>Spot the weakness (D2):</b> seats taken only counts people who <b>asked</b> for a stand. People with a blank request all get the same stand. Change seat numbers to see it. In 3–4 sentences, explain the problem and how a data entry form with a Save macro fixes it (Lesson 4).</span></label><label><input type="checkbox" data-gold="5"><span><b>Better test data:</b> add 5 more applicants with tricky data: a blank paid column, a stand that is full, a misspelt ticket type. What happens? Write what you would change.</span></label></div>
+  </div>
+</section>
+
+<section class="panel" id="p-exit">
+  <div class="card">
+    <h2>🏁 Exit quiz <span class="badge" id="exitBadge">Not done</span></h2>
+    <p><b>Start this 10 minutes before the end of the lesson</b>, even if you haven't finished every step.</p>
+    <div id="exitQuiz"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-mine">
+  <div class="card">
+    <h2>📈 My progress today</h2>
+    <div class="mine">
+      <div><b id="mEntry">–</b>Entry quiz</div>
+      <div><b id="mSteps">–</b>Steps done</div>
+      <div><b id="mTier">–</b>Level</div>
+      <div><b id="mExit">–</b>Exit quiz</div>
+    </div>
+    <p id="mMsg" style="font-weight:600;margin-top:14px"></p>
+    <h3>My targets: start → end</h3>
+    <div id="mTargets"></div>
+    <div class="why"><b>Before you leave:</b> save your file with your name in it, and upload it to Google Classroom.</div>
+  </div>
+</section>
+
+</main>
+
+<dialog id="aaDlg"><div class="dlg">
+  <h2>⚙ Make it easier to use</h2>
+  <p class="sync">Your choices stay on this computer only.</p>
+  <div class="opt"><span>Colours</span><div class="seg" data-set="theme"><button data-v="light">☀ Light</button><button data-v="dark">🌙 Dark</button></div></div>
+  <div class="opt"><span>Text size</span><div class="seg" data-set="size"><button data-v="0">A</button><button data-v="1" style="font-size:18px">A</button><button data-v="2" style="font-size:21px">A</button></div></div>
+  <div class="opt"><label for="o-easy">Easy-read font and spacing</label><input type="checkbox" class="switch" id="o-easy" data-flag="easy"></div>
+  <div class="opt"><label for="o-hc">High contrast</label><input type="checkbox" class="switch" id="o-hc" data-flag="hc"></div>
+  <div class="opt"><label for="o-reader">Read-aloud buttons 🔊</label><input type="checkbox" class="switch" id="o-reader" data-flag="reader"></div>
+  <div class="opt" style="border:none"><label for="o-still">Stop moving effects</label><input type="checkbox" class="switch" id="o-still" data-flag="still"></div>
+  <div class="navrow"><button class="ghost" id="aaReset">Reset</button><button class="go" id="aaClose">Done</button></div>
+</div></dialog>
+
+<footer>Unit 9 Spreadsheet Development · Lesson 6 · Build it (1)</footer>
+
+<script>
+const CFG={"KEY": "u9-l6-build1-v1", "TARGETS": ["ALL: Build the Ticket Types sheet and use VLOOKUP and IF for the price and status.", "MOST: Make unique ticket codes, seats left and expiry dates that work for all 20 people.", "SOME: Allocate the stand with the most seats left when no area is requested, and explain how it works."], "QUIZ": {"entry": [{"level": "ALL", "ask": "Where should the ticket prices be stored?", "options": ["Once, on the Ticket Types sheet", "Typed into every row of Ticket Holders", "On the Menu", "In the chart"], "a": 0, "why": "Prices are reference data: stored once on Ticket Types, then looked up."}, {"level": "ALL", "ask": "What does the formula =C4 do?", "options": ["Deletes C4", "Adds 4 to C", "Shows whatever is in C4", "Copies C4 forever, even if it changes"], "a": 2, "why": "=C4 shows what is in C4, and updates when C4 changes."}, {"level": "MOST", "ask": "Which function counts the cells that match a condition, such as \"Adult\"?", "options": ["SUM", "COUNTIF", "AVERAGE", "VLOOKUP"], "a": 1, "why": "COUNTIF counts cells that match one condition."}, {"level": "MOST", "ask": "Which of these is GENERATED (worked out by a formula)?", "options": ["Surname", "Phone number", "Address", "Ticket code"], "a": 3, "why": "The ticket code is made by a formula. The others are typed in."}, {"level": "SOME", "ask": "What do the $ signs in $A$4 do?", "options": ["Turn it into money", "Lock the cell, so it doesn't move when you fill down", "Make it bold", "Delete the cell"], "a": 1, "why": "$ makes an absolute reference: it stays the same when you fill down."}, {"level": "SOME", "ask": "Why plan your tests BEFORE you build?", "options": ["You don't need to", "To make the file bigger", "So you know what \"working\" looks like, and design the checks in from the start", "Excel needs it"], "a": 2, "why": "A test plan says what should happen. You build to match it, then test against it."}], "exit": [{"level": "ALL", "ask": "In =VLOOKUP(G2,'Ticket Types'!$A$4:$B$6,2,FALSE), what does the 2 mean?", "options": ["Look in row 2", "Add 2", "Find 2 matches", "Bring back the 2nd column of the table (the price)"], "a": 3, "why": "The 2 tells VLOOKUP which column of the table to bring back."}, {"level": "ALL", "ask": "=IF(J2=\"Yes\",\"Successful\",\"Unsuccessful\"). J2 is \"No\". What do you see?", "options": ["Successful", "Unsuccessful", "Yes", "An error"], "a": 1, "why": "The test J2=\"Yes\" is FALSE, so IF gives the second answer."}, {"level": "MOST", "ask": "VLOOKUP shows #N/A. What is the most likely reason?", "options": ["The price is too high", "The sheet is too long", "The ticket type is spelled differently from the price table", "The column is too narrow"], "a": 2, "why": "#N/A means \"not found\". Check spelling and spaces."}, {"level": "MOST", "ask": "H2 is 10/12/2026. What does =EDATE(H2,12) give?", "options": ["10/12/2027", "22/12/2026", "12", "10/12/2038"], "a": 0, "why": "EDATE adds 12 months: the same day, one year later."}, {"level": "SOME", "ask": "On row 5, what does =\"FC-\"&TEXT(ROW()-1,\"000\") give?", "options": ["FC-5", "FC-005", "FC-004", "FC-000"], "a": 2, "why": "ROW() is 5, minus 1 is 4, and TEXT makes it 3 digits: 004."}, {"level": "SOME", "ask": "Successful, requested area blank. Seats left: North 3, South 5, East 2, West 4. Allocated area?", "options": ["North", "South", "East", "Blank"], "a": 1, "why": "With no request, the formula gives the stand with the most seats left: South."}]}, "NAMES": {"Ealing": ["Abdirahman Abdelle", "Abdirazaq Yusuf", "Alexander Burchell", "Amra Vasili", "Angelo Cassam", "Anyeris", "Aria Sedeeqi", "Avner Fernandes", "Barkat Elmi", "Iker Benavides", "Imen Hammouche", "Jayden Shobowale", "Mazen Alotaibi", "Mohamed Hassan", "Mohamed Osman", "Nour Kanaan", "Sabayyal Noor", "Sharaf Shifar", "Sohaib Alkoumi", "Stefan", "Taj Sandhu", "Vitalii Yura", "Yaro Salih"], "Southall": ["Ahmed Abdulsalam", "Andrew Abi Antoun", "Anikas Kana", "Azlan Awais", "Deepak", "Faduma Abdirahman Hussein", "Fatimah Abshir", "Habib Ur Rehman", "Jaskirath Kohli", "Kanish Madkaikar", "Manpreet Singh", "Mariam Guenedy", "Mohammed Omar Sanan", "Muzamil Raiskhan", "Nicholas Stefanidesz", "Siraj Ul Afzaal Awais", "Sonsoles Mele"]}, "BRONZE": 6, "N": 10};
+
+const KEY=CFG.KEY, AKEY='u9-a11y', TARGETS=CFG.TARGETS, QUIZ=CFG.QUIZ, BRONZE=CFG.BRONZE;
+function load(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load(KEY); S.steps=S.steps||{}; S.stuck=S.stuck||{}; S.gold=S.gold||{}; S.tB=S.tB||[]; S.tA=S.tA||[];
+let A=load(AKEY), cur=1;
+const $=id=>document.getElementById(id);
+const steps=[...document.querySelectorAll('.step')], N=steps.length;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const RATE=['😟 Not yet','🙂 A bit','😎 I can do this'];
+const CONF=['😟 Guessing','🙂 Fairly sure','😎 Very sure'];
+function setSync(t){$('sync').textContent=t;}
+
+/* accessibility */
+function applyA(){const b=document.body;b.classList.toggle('dark',A.theme==='dark');b.classList.remove('t1','t2');if(A.size==='1')b.classList.add('t1');if(A.size==='2')b.classList.add('t2');
+ ['easy','hc','reader','still'].forEach(f=>b.classList.toggle(f,!!A[f]));
+ document.querySelectorAll('[data-set]').forEach(g=>g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===(g.dataset.set==='theme'?(A.theme||'light'):(A.size||'0')))));
+ document.querySelectorAll('[data-flag]').forEach(x=>x.checked=!!A[x.dataset.flag]);}
+function saveA(){try{localStorage.setItem(AKEY,JSON.stringify(A))}catch(e){}applyA();}
+$('aaBtn').onclick=()=>$('aaDlg').showModal();$('aaClose').onclick=()=>$('aaDlg').close();$('aaReset').onclick=()=>{A={};saveA();};
+document.querySelectorAll('[data-set] button').forEach(b=>b.onclick=()=>{A[b.parentNode.dataset.set]=b.dataset.v;saveA();});
+document.querySelectorAll('[data-flag]').forEach(x=>x.onchange=()=>{A[x.dataset.flag]=x.checked;saveA();});
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(b.closest('.step').innerText.replace(/🔊 Read aloud/g,'').replace(/\s+/g,' ')));
+applyA();
+
+/* tabs */
+function showTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));S.tab=t;save();window.scrollTo(0,0);if(t==='build')showStep(cur);}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(!b.disabled)showTab(b.dataset.tab);});
+
+/* start: pick campus, then name */
+$('sGroup').onchange=()=>{const c=$('sGroup').value,sn=$('sName');
+ sn.innerHTML=c?'<option value="">Choose your name…</option>'+CFG.NAMES[c].map(n=>'<option>'+esc(n)+'</option>').join(''):'<option value="">Choose your campus first</option>';
+ sn.disabled=!c;okStart();};
+$('sName').onchange=okStart;
+function okStart(){$('startBtn').disabled=!($('sGroup').value&&$('sName').value);}
+$('startBtn').onclick=()=>{S.campus=$('sGroup').value;S.name=$('sName').value;S.startedAt=new Date().toISOString();save();begin(false);};
+function begin(returning){$('loginCard').style.display='none';$('targetCard').style.display='block';
+ $('who').innerHTML='👤 <b>'+esc(S.name)+'</b> · '+esc(S.campus)+' <button class="reset" onclick="notMe()">Not you?</button>';
+ drawRate('rateBefore','tB');drawQuiz('entry');drawQuiz('exit');cur=firstOpen();render();if(returning&&S.tab)showTab(S.tab);}
+function notMe(){if(confirm('Clear this page for a different student?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload();}}
+
+/* ratings */
+function drawRate(boxId,key){const box=$(boxId);if(!box)return;box.innerHTML='';
+ TARGETS.forEach((o,i)=>{const lv=o.split(':')[0],txt=o.split(':').slice(1).join(':').trim();const d=document.createElement('div');d.className='row';
+  d.innerHTML='<p><span class="lvl '+lv+'">'+lv+'</span>'+esc(txt)+'</p><div class="opts">'+RATE.map((r,j)=>'<button type="button" data-j="'+(j+1)+'">'+r+'</button>').join('')+'</div>';
+  d.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',S[key][i]===+b.dataset.j);
+   b.onclick=()=>{S[key][i]=+b.dataset.j;save();d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render();if(key==='tA'&&window._exitCheck)window._exitCheck();};});
+  box.appendChild(d);});}
+$('toEntry').onclick=()=>showTab('entry');
+
+/* quizzes: marked on this page, answers shown straight away */
+function drawQuiz(kind){const Q=QUIZ[kind],box=$(kind+'Quiz');
+ if(S[kind]){box.innerHTML=feedbackHTML(kind);return;}
+ let h='';Q.forEach((q,i)=>{h+='<div class="q" data-i="'+i+'"><p><span class="lvl '+q.level+'">'+q.level+'</span>'+(i+1)+'. '+esc(q.ask)+' <button type="button" class="speak" data-say="'+i+'">🔊</button></p>'+
+  q.options.map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div>';});
+ h+='<h3>How sure were you about your answers?</h3><div class="conf" data-conf>'+CONF.map(c=>'<button type="button" style="font-size:15px">'+c+'</button>').join('')+'</div>';
+ if(kind==='exit')h+='<h3>Now rate today\'s targets again. Be honest.</h3><div class="rate" id="rateAfter"></div>';
+ h+='<button class="go" data-submit disabled>Submit</button> <span class="sync" data-msg></span>';box.innerHTML=h;
+ if(kind==='exit')drawRate('rateAfter','tA');
+ box.querySelectorAll('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();const q=Q[+b.dataset.say];speak(q.ask+'. Options: '+q.options.join('. '));});
+ const ans=new Array(Q.length).fill(null);let conf='';
+ box.querySelectorAll('.q').forEach(qd=>qd.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{qd.querySelectorAll('button[data-j]').forEach(x=>{x.style.background='';x.style.fontWeight=''});
+  b.style.background=document.body.classList.contains('dark')?'#1e3a8a':'#dbeafe';b.style.fontWeight='700';ans[+qd.dataset.i]=+b.dataset.j;check();}));
+ box.querySelectorAll('[data-conf] button').forEach(b=>b.onclick=()=>{conf=b.textContent;box.querySelectorAll('[data-conf] button').forEach(x=>x.classList.toggle('on',x===b));check();});
+ const sub=box.querySelector('[data-submit]'),msg=box.querySelector('[data-msg]');
+ function check(){const left=ans.filter(a=>a===null).length,rl=kind==='exit'?TARGETS.length-S.tA.filter(Boolean).length:0;
+  sub.disabled=!!left||!conf||rl>0;msg.textContent=left?left+' question(s) left':(!conf?'Choose how sure you were':(rl>0?'Rate all 3 targets':''));}
+ if(kind==='exit')window._exitCheck=check;check();
+ sub.onclick=()=>{const fb=Q.map((q,i)=>({right:ans[i]===q.a,picked:q.options[ans[i]],answer:q.options[q.a],why:q.why}));
+  S[kind]={score:fb.filter(f=>f.right).length,total:Q.length,feedback:fb,conf};save();box.innerHTML=feedbackHTML(kind);render();};}
+function feedbackHTML(kind){const Q=QUIZ[kind],X=S[kind];
+ let h='<p class="lockmsg">You scored '+X.score+'/'+X.total+'. Read why for any ❌.'+(kind==='entry'?' Then go to <b>2 · Steps</b>.':' See <b>My progress</b>.')+'</p>';
+ Q.forEach((q,i)=>{const f=X.feedback[i];h+='<div class="q"><p><span class="lvl '+q.level+'">'+q.level+'</span>'+(i+1)+'. '+esc(q.ask)+'</p><div class="fb">'+(f.right?'✅ <b>Correct.</b> ':'❌ You picked: '+esc(f.picked||'')+'<br><b>Answer: '+esc(f.answer)+'.</b> ')+esc(f.why)+'</div></div>';});
+ if(kind==='entry')h+='<div class="navrow"><span></span><button class="go" onclick="showTab(\'build\')">Go to the steps ➜</button></div>';
+ else h+='<div class="navrow"><span></span><button class="go" onclick="showTab(\'mine\')">See my progress ➜</button></div>';return h;}
+
+/* steps: you can move on if you tick a step OR mark it stuck */
+function passed(n){return !!(S.steps[n]||S.stuck[n]);}
+function firstOpen(){for(let n=1;n<=N;n++)if(!passed(n))return n;return N;}
+function showStep(n){cur=Math.max(1,Math.min(N,n));steps.forEach(s=>s.classList.toggle('show',+s.dataset.step===cur));
+ $('prevStep').style.visibility=cur>1?'visible':'hidden';const nx=$('nextStep'),ok=passed(cur);
+ if(cur<N){nx.textContent=ok?'Next step ➜':'Tick this step (or press I\'m stuck) to go on';nx.disabled=!ok;}
+ else{nx.textContent=ok?'Done! Go to the Stretch tab ➜':'Tick this step to finish';nx.disabled=!ok;}renderStrip();}
+$('prevStep').onclick=()=>{showStep(cur-1);window.scrollTo(0,0);};
+$('nextStep').onclick=()=>{if(cur<N){showStep(cur+1);window.scrollTo(0,0);}else showTab('stretch');};
+function renderStrip(){const open=firstOpen();$('strip').innerHTML=steps.map(s=>{const n=+s.dataset.step;
+ return '<button type="button" data-n="'+n+'" class="'+(S.steps[n]?'done ':'')+(n===cur?'cur ':'')+(S.stuck[n]&&!S.steps[n]?'stuckon':'')+'"'+(n>open?' disabled':'')+'>'+n+'</button>';}).join('');
+ $('strip').querySelectorAll('button').forEach(b=>b.onclick=()=>showStep(+b.dataset.n));}
+steps.forEach(s=>{const n=s.dataset.step,cb=s.querySelector('.check input');
+ cb.addEventListener('change',()=>{S.steps[n]=cb.checked;if(cb.checked)S.stuck[n]=false;save();render();showStep(+n);});
+ const b=document.createElement('button');b.className='stuck';b.type='button';
+ b.onclick=()=>{S.stuck[n]=!S.stuck[n];save();render();showStep(+n);};s.appendChild(b);});
+document.querySelectorAll('[data-gold]').forEach(cb=>cb.addEventListener('change',()=>{S.gold[cb.dataset.gold]=cb.checked;save();render();}));
+function tier(){const d=n=>!!S.steps[n];let b=true,all=true;for(let n=1;n<=N;n++){if(!d(n)){all=false;if(n<=BRONZE)b=false;}}
+ const g=Object.values(S.gold).filter(Boolean).length;return all&&g>=2?'Gold':all?'Silver':b?'Bronze':'Working';}
+
+function render(){const en=!!S.entry,ex=!!S.exit,done=Object.values(S.steps).filter(Boolean).length,rated=S.tB.filter(Boolean).length>=TARGETS.length;
+ $('toEntry').disabled=!rated;$('toEntry').textContent=rated?'Next: entry quiz ➜':'Rate all 3 targets first';
+ const lock={entry:!(S.name&&rated),build:!en,stretch:!en,exit:!en,mine:!S.name};
+ document.querySelectorAll('.tab').forEach(b=>{const t=b.dataset.tab;if(t!=='start')b.disabled=lock[t];
+  b.classList.toggle('done',t==='start'?rated:t==='entry'?en:t==='build'?done===N:t==='stretch'?tier()==='Gold':t==='exit'?ex:false);});
+ $('entryBadge').textContent=en?'✓ '+S.entry.score+'/'+S.entry.total:'Not done';$('exitBadge').textContent=ex?'✓ '+S.exit.score+'/'+S.exit.total:'Not done';
+ steps.forEach(s=>{const n=s.dataset.step,cb=s.querySelector('.check input');cb.checked=!!S.steps[n];s.classList.toggle('done',cb.checked);
+  const b=s.querySelector('.stuck');b.classList.toggle('on',!!S.stuck[n]);b.textContent=S.stuck[n]?'🙋 Marked as stuck – click when sorted':"🙋 I'm stuck on this step";b.style.display=cb.checked?'none':'';});
+ document.querySelectorAll('[data-gold]').forEach(cb=>cb.checked=!!S.gold[cb.dataset.gold]);
+ $('stretchNote').innerHTML=done===N?'Tick each one when it\'s done. Do <b>2 or more</b> for Gold.':'You can start these any time, but <b>Gold needs all '+N+' steps first</b> ('+done+'/'+N+' done).';
+ const t=tier(),tb=$('tierBadge');tb.textContent=t==='Working'?'Working… '+done+'/'+N:t;tb.className='badge '+t.toLowerCase();
+ $('mEntry').textContent=en?S.entry.score+'/'+S.entry.total:'–';$('mSteps').textContent=done+'/'+N;$('mTier').textContent=t==='Working'?'–':t;$('mExit').textContent=ex?S.exit.score+'/'+S.exit.total:'–';
+ const g=en&&ex?S.exit.score-S.entry.score:null;
+ const stuckList=Object.keys(S.stuck).filter(k=>S.stuck[k]&&!S.steps[k]);
+ $('mMsg').innerHTML=(g==null?(en?'Keep going. Start the exit quiz 10 minutes before the end.':''):g>0?'🚀 You improved by '+g+'. That is real progress.':g===0?'Same score as the start. Look again at the questions you got wrong.':'Lower than the start. Read the answers to the questions you missed, then ask your teacher next lesson.')+
+  (stuckList.length?'<br>🙋 Still stuck on step '+stuckList.join(', ')+'. Show this to your teacher next lesson.':'');
+ $('mTargets').innerHTML=TARGETS.map((o,i)=>'<p><span class="lvl '+o.split(':')[0]+'">'+o.split(':')[0]+'</span>'+esc(o.split(':').slice(1).join(':').trim())+'<br>'+(S.tB[i]?RATE[S.tB[i]-1]:'–')+' → '+(S.tA[i]?RATE[S.tA[i]-1]:'–')+'</p>').join('');
+ setSync('Saved on this computer');}
+if(S.name)begin(true);
+
+</script>
+</body>
+</html>
